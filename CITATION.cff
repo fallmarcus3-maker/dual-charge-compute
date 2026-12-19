@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or criticise this work, please cite it as below."
+title: "Dual charge compute: an inference chip that reads its weights in place"
+type: software
+authors:
+  - family-names: Fall
+    given-names: Marcus A.
+date-released: 2026-12-19
+url: "https://dual-charge-compute.vercel.app"
+repository-code: "https://github.com/fallmarcus3-maker/dual-charge-compute"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "A design study, in simulation only, of an inference chip that stores model weights as ions in stacked oxide cells and the conversation as electrons, and reads both by passing current through them. Nothing has been built. Offered for criticism."
+keywords:
+  - in-memory computing
+  - analog computing
+  - electrochemical memory
+  - language model inference

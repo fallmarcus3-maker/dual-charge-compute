@@ -1,0 +1,24 @@
+name: Evidence
+description: A measurement, a data set or a paper that bears on the design, for or against.
+title: "Evidence: "
+labels: ["evidence"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is it?
+      description: A measurement of your own, a published paper, a thesis, a data sheet. Give a link or a full citation if it is published.
+    validations:
+      required: true
+  - type: textarea
+    id: bears
+    attributes:
+      label: Which part of the design does it bear on?
+      description: For example cell size, retention, read noise, converters, heat, the attention circuit, model accuracy.
+    validations:
+      required: true
+  - type: textarea
+    id: says
+    attributes:
+      label: What does it show?
+      description: Numbers and conditions if you have them. Please do not post anything confidential.

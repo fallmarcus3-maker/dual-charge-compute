@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dual charge inference chip in 3D</title>
+<meta name="claude:search" content="An interactive 3D model of a proposed inference chip that stores neural network weights as ions in stacked oxide cells and holds the running conversation as electrons in a second kind of stacked cell that computes attention in place, all above ordinary logic. Drag to orbit and scroll to zoom from the whole 8 by 12 millimetre die down to single cells 16 nanometres across, with a live scale bar, an exploded view of the layers, a slice through the cells, layer toggles and hover details. A side panel gives the dimensions, capacity and speed at each level and marks which numbers are simulated, taken from papers or design choices. Also called a chip cross-section viewer, crossbar memory stack explorer or gain cell attention memory model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* One visual world: a dark inspection bench. Layout: full-screen 3D view, control panel on the left, scale bar bottom right. */
+:root{
+  color-scheme:dark;
+  --bg:#0a0e13; --panel:#111922; --ink:#e7edf3; --mute:#93a4b5; --line:#263442;
+  --accent:#ffb454; --cool:#5aa9ff;
+  --sim:#58c38b; --paper:#5aa9ff; --design:#e8a23d;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);overflow:hidden}
+#view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+#panel{position:fixed;top:12px;left:12px;bottom:12px;width:min(350px,calc(100vw - 24px));background:color-mix(in srgb,var(--panel) 94%,transparent);
+  border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(6px)}
+#panel header{padding:14px 16px 10px;border-bottom:1px solid var(--line);position:relative}
+h1{font-size:19px;line-height:1.2;margin:0 0 4px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);font-size:13.5px;margin:0}
+#scroll{overflow-y:auto;padding:12px 16px 16px;display:grid;gap:16px;align-content:start}
+h2{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;font-weight:600}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lv{font-size:13px;color:var(--mute);margin:10px 0 5px}
+h2 + .lv{margin-top:0}
+button{font:600 13px var(--sans);color:var(--ink);background:#18222d;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:4px 2px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--accent);color:#1a1206;border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+#collapse{display:none}
+label.row{display:grid;grid-template-columns:18px 14px minmax(0,1fr);gap:8px;align-items:center;font-size:14px;padding:3px 0;cursor:pointer}
+label.row i{width:14px;height:14px;border-radius:3px;display:block;border:1px solid #0006}
+label.row.plain{grid-template-columns:18px minmax(0,1fr)}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);margin:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.slab{display:flex;justify-content:space-between;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute);padding-right:10px;width:44%}
+td:last-child{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font:600 10.5px var(--sans);letter-spacing:.03em;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px;color:#0b0f14}
+.tag.s{background:var(--sim)}.tag.p{background:var(--paper)}.tag.a{background:var(--design)}
+.note{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+.note b{color:var(--ink);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mute)}
+#picked{font-size:13.5px;color:var(--mute);margin:0}
+#picked b{display:block;color:var(--ink);font-size:14.5px}
+#picked code,#tip code{font-family:var(--mono);font-size:12px;color:var(--accent);display:block}
+#tip{position:fixed;pointer-events:none;background:#05080bee;border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:300px;font-size:13px;opacity:0;transition:opacity .1s;z-index:5}
+#tip b{display:block;font-size:14px}#tip span.w{display:block;color:var(--mute)}
+#scale{position:fixed;right:18px;bottom:16px;text-align:right;font:600 13px var(--mono);pointer-events:none}
+#bar{height:6px;border:2px solid var(--ink);border-top:0;margin:4px 0 0 auto}
+#hint{position:fixed;right:18px;top:14px;font-size:13px;color:var(--mute);text-align:right;pointer-events:none}
+.lab{position:fixed;transform:translate(-50%,-50%);font:600 12px var(--sans);color:var(--ink);background:#05080bcc;border:1px solid var(--line);border-radius:6px;padding:1px 7px;pointer-events:none;white-space:nowrap}
+.lab.l{transform:translate(-100%,-50%)}
+#err{position:fixed;right:16px;bottom:60px;max-width:360px;background:#3a1414;border:1px solid #a33;border-radius:8px;padding:10px 12px;display:none;z-index:6}
+@media (max-width:720px){
+  #panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:46%}
+  #panel.shut{max-height:58px}
+  #collapse{display:block;position:absolute;right:10px;top:9px;min-height:36px;padding:0 10px}
+  h1{padding-right:64px}
+  #scale{bottom:calc(46% + 16px)} #hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D model of the chip. Drag to rotate, scroll to zoom, shift-drag to move."></canvas>
+<div id="labels"></div>
+
+<aside id="panel">
+  <header>
+    <h1>Dual charge inference chip</h1>
+    <p class="sub">Ions store the weights, electrons hold the conversation, ordinary logic underneath does the rest. Everything is drawn to scale.</p>
+    <button id="collapse" type="button" aria-expanded="true">Hide</button>
+  </header>
+  <div id="scroll">
+    <section>
+      <h2>Zoom to</h2>
+      <p class="lv">Many chips, one model</p>
+      <div class="levels" id="levelsS">
+        <button type="button" data-sys="1">System</button>
+      </div>
+      <p class="lv">Weights, held by ions</p>
+      <div class="levels" id="levels">
+        <button type="button" data-l="0">Die</button>
+        <button type="button" data-l="1" aria-label="Ion block">Block</button>
+        <button type="button" data-l="2" aria-label="Ion stack">Stack</button>
+        <button type="button" data-l="3" aria-label="Ion layers">Layers</button>
+        <button type="button" data-l="4" aria-label="Ion cell">Cell</button>
+      </div>
+      <p class="lv">Conversation, held by electrons</p>
+      <div class="levels" id="levelsE">
+        <span></span>
+        <button type="button" data-l="1" data-e="1" aria-label="Electron block">Block</button>
+        <button type="button" data-l="2" data-e="1" aria-label="Electron stack">Stack</button>
+        <button type="button" data-l="3" data-e="1" aria-label="Electron layers">Layers</button>
+        <button type="button" data-l="4" data-e="1" aria-label="Electron cell">Cell</button>
+      </div>
+    </section>
+    <section>
+      <h2 id="specTitle">Die</h2>
+      <table><tbody id="spec"></tbody></table>
+      <p class="note" id="specNote"></p>
+      <div class="key" style="margin-top:8px"><span><span class="tag s">sim</span> from my simulations</span><span><span class="tag p">paper</span> measured device</span><span><span class="tag a">design</span> my choice or estimate</span></div>
+    </section>
+    <section>
+      <h2>Picked part</h2>
+      <p id="picked">Point at any part to see what it is. Click to keep it here.</p>
+    </section>
+    <section>
+      <h2>Open it up</h2>
+      <div class="slab"><span>Pull the layers apart</span><span id="exv">off</span></div>
+      <input type="range" id="explode" min="0" max="100" value="0" aria-label="Pull the layers apart">
+      <label class="row plain" for="slice"><input type="checkbox" id="slice" checked><span>Slice the front row of cells open</span></label>
+    </section>
+    <section>
+      <h2>Show</h2>
+      <div id="legend"></div>
+    </section>
+  </div>
+</aside>
+
+<div id="hint">Drag: rotate · Scroll: zoom · Shift-drag: move · Double-click: centre</div>
+<div id="scale"><span id="scaleTxt"></span><div id="bar"></div></div>
+<div id="tip"></div>
+<div id="err"></div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+/* ============================== dimensions (micrometres) ==============================
+   The same numbers as architecture.py. Origin: the front-left corner of the inspected
+   tile's cell area, at the silicon surface. Z is up. */
+const P = 0.06;                       // cell pitch
+const ROWS = 256, COLS = 265;         // 256 outputs + 8 reference columns + calibration column
+const NL = 8;                         // cell layers per stack
+const AX = COLS * P, AY = ROWS * P;   // cell area 15.90 x 15.36
+const STEP = 0.2, STAIR = NL * STEP;  // each layer's lines run 0.2 um further out than the layer below
+const LH = 0.20;                      // one cell layer: row line 60 nm, pillar 60, column line 60, seal 20
+const SX0 = -STAIR, SX1 = AX + STAIR, SY0 = 0, SY1 = AY + STAIR;   // stack footprint 19.10 x 16.96
+const SPX = 19.6, SPY = 17.5;         // stack pitch inside a block (0.5 um trenches between stacks)
+const NSX = 16, NSY = 16;             // stacks per block
+const CORE = 40;                      // block digital strip
+const BW = NSX * SPX + CORE, BD = NSY * SPY;      // block 353.6 x 280
+const NBX = 22, NBY = 24;             // ion blocks per die
+const NEX = 12, NEY = 10, EBAND = NEY * BD;       // electron blocks, in a band between the ion blocks and the digital core
+const BX0 = SX0 - (SPX - (SX1 - SX0)) / 2, BY0 = -(SPY - (SY1 - SY0)) / 2;
+const DIG = 2000, EDGE = 150;         // digital band depth, die edge margin
+const DX0 = BX0 - EDGE, DX1 = BX0 + NBX * BW + EDGE, DY0 = BY0 - EDGE, DY1 = BY0 + NBY * BD + EBAND + DIG + EDGE;
+const Z = {fet:[0,0.06], m1:[0.06,0.36], m2:[0.36,0.86], m3:[0.86,1.46], shield:[1.46,1.52], barrier:[1.52,2.12],
+           heater:[2.12,2.17], base:[2.17,2.20], cells:2.20};
+Z.cap = [Z.cells + NL * LH, Z.cells + NL * LH + 0.06]; Z.pass = [Z.cap[1], Z.cap[1] + 0.10];
+const TOP = Z.pass[1];
+const NP = 20;                        // cells drawn one by one along each edge of the inspected corner
+const PX = NP * P;
+
+/* conversation memory: electron tiles (architecture.py, electron()) */
+const EPX = 0.12, EPY = 0.06;         // cell: a read pillar and a write pillar side by side
+const EROWS = 256, ECOLS = 258, EKEYS = 129;      // tokens per tile; 128 key columns + trim column, then 128 value columns + reference column
+const EAX = ECOLS * EPX, EAY = EROWS * EPY;       // cell area 30.96 x 15.36
+const ELH = 0.285;                    // one cell layer: row line 40 nm, read pillar 55, read column line 55, write gate 35, write column line 55, gaps and seal 45
+const ESPX = 34.7, ESPY = SPY;        // stack pitch
+const EBW = NSX * ESPX + CORE;        // block 595.2 x 280
+const EY0 = BY0 + NBY * BD;           // the band starts where the ion blocks end
+const EO = [BX0 + (ESPX - (EAX + 2 * STAIR)) / 2 + STAIR, EY0 + (ESPY - (EAY + STAIR)) / 2];   // front-left corner of the inspected electron tile
+const EZ = Z.shield[1] + 0.03;        // no heater or thermal barrier here: cells start on a nitride floor over the shield
+const ETOP = EZ + NL * ELH;           // 3.83, so the finished top is level with the ion stacks
+const NPX = 10, NPY = 20;             // electron cells drawn one by one: 10 along a row, 20 rows
+const EX1 = NPX * EPX, EY1 = NPY * EPY;
+
+const WEIGHTS_STACK = ROWS * 256 * NL, WEIGHTS_BLOCK = WEIGHTS_STACK * NSX * NSY, WEIGHTS_DIE = WEIGHTS_BLOCK * NBX * NBY;
+
+/* ============================== materials ============================== */
+const MATS = {
+  si:      {c:0x232c37, label:'Silicon'},
+  fet:     {c:0x3f6ea5, label:'Driver and converter circuits'},
+  sum:     {c:0xe6a23c, label:'Sum lines (adder bus)'},
+  beol:    {c:0x56657a, label:'Logic wiring (10 metal levels)'},
+  shield:  {c:0xc9793f, label:'Grounded copper shield'},
+  barrier: {c:0xa9c1d9, label:'Thermal barrier', o:0.22},
+  heater:  {c:0xe2533a, label:'Tungsten heater'},
+  w:       {c:0x9fb0c2, label:'Row and column lines (tungsten)'},
+  taox:    {c:0xffb454, label:'Channel pillars (tantalum oxide)'},
+  ysz:     {c:0xe2f6ff, label:'Electrolyte shells (zirconia)'},
+  res:     {c:0xd9774a, label:'Reservoir rings (tantalum oxide)'},
+  tun:     {c:0x6fd3c1, label:'Tunnel barriers (silicon oxide)'},
+  gate:    {c:0xa78bfa, label:'Gate lines'},
+  chan:    {c:0xff7eb6, label:'Transistor pillars (oxide semiconductor)'},
+  stor:    {c:0xb8e04a, label:'Storage nodes (hold the electrons)'},
+  gnd:     {c:0x4f86c6, label:'Ground plates'},
+  hik:     {c:0xf3ecd2, label:'High-k insulator'},
+  sin:     {c:0x33b3a1, label:'Nitride seals', o:0.14},
+  slab:    {c:0x7b6f8f, label:'Cell layers, undetailed part'},
+  near:    {c:0x4b5d72, label:'Neighbouring stacks and blocks'},
+  dig:     {c:0x2f6f8f, label:'Digital core'},
+  pad:     {c:0xd9b85a, label:'Bond pads'},
+  port:    {c:0x38bdf8, label:'Link ports and links between chips'},
+};
+const METAL = ['w', 'shield', 'heater', 'gate', 'pad', 'stor', 'gnd', 'sum', 'port'];
+const mat = {}, dmat = {}, emat = {}; // dmat, emat: the one-by-one ion and electron cells, which the slice can cut
+const slicePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -P / 2);
+const slicePlaneE = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(EO[1] + EPY / 2));
+for (const [k, m] of Object.entries(MATS)) {
+  mat[k] = new THREE.MeshStandardMaterial({color:m.c, roughness:0.62, metalness:METAL.includes(k) ? 0.55 : 0.08,
+    transparent:!!m.o, opacity:m.o ?? 1, depthWrite:!m.o});
+  for (const [set, plane] of [[dmat, slicePlane], [emat, slicePlaneE]]) {
+    set[k] = mat[k].clone(); set[k].side = THREE.DoubleSide; set[k].clippingPlanes = [plane]; set[k].userData.plane = plane; }
+}
+
+/* ============================== scene ============================== */
+const canvas = document.getElementById('view');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, logarithmicDepthBuffer:true}); }
+catch (e) { const el = document.getElementById('err'); el.style.display = 'block'; el.textContent = 'This browser could not start 3D graphics (WebGL). Try another browser, or turn on hardware acceleration.'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x0a0e13);
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32, 1, 0.01, 1e5); cam.up.set(0, 0, 1);
+scene.add(new THREE.HemisphereLight(0xdfe9f5, 0x1a2028, 1.15));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); scene.add(sun); scene.add(sun.target);
+
+const pick = [];                 // things the pointer can hit
+const exploders = [];            // parts of the inspected stack that move when the layers are pulled apart
+const unit = new THREE.BoxGeometry(1, 1, 1);
+
+function reg(o, key, info, eg) {
+  o.userData.info = info; o.userData.key = key;
+  pick.push(o);
+  if (eg !== undefined) { o.userData.eg = eg; o.userData.z0 = o.position.z; exploders.push(o); }
+  scene.add(o); return o;
+}
+function box(x, y, z, key, info, eg, m) {
+  const o = new THREE.Mesh(unit, m || mat[key]);
+  o.scale.set(x[1] - x[0], y[1] - y[0], z[1] - z[0]);
+  o.position.set((x[0] + x[1]) / 2, (y[0] + y[1]) / 2, (z[0] + z[1]) / 2);
+  return reg(o, key, info, eg);
+}
+function inst(geo, key, list, info, eg, m) {      // list of {p:[x,y,z], s:[sx,sy,sz]}
+  const o = new THREE.InstancedMesh(geo, m || mat[key], list.length);
+  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
+  list.forEach((it, i) => { p.set(...it.p); s.set(...it.s); M.compose(p, q, s); o.setMatrixAt(i, M); });
+  o.instanceMatrix.needsUpdate = true; o.computeBoundingSphere();
+  return reg(o, key, info, eg);
+}
+const I = (name, what, size, tag) => ({name, what, size, tag});
+const nm = v => Math.round(v * 1000) + ' nm';
+const um2 = (x, y) => ((x[1] - x[0]) * (y[1] - y[0])).toFixed(1) + ' µm²';
+
+/* textures that hint at structure too fine to draw everywhere */
+function tex(draw, n = 256) {
+  const c = document.createElement('canvas'); c.width = c.height = n; draw(c.getContext('2d'), n);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const stackTex = tex((g, n) => {
+  g.fillStyle = '#4b5d72'; g.fillRect(0, 0, n, n);
+  const a = STAIR / (SX1 - SX0) * n, b = STAIR / (SY1 - SY0) * n;
+  g.fillStyle = '#7b6f8f'; g.fillRect(a, b, n - 2 * a, n - b);            // cell area (canvas y runs downward)
+  g.fillStyle = '#9fb0c2';
+  for (let i = 1; i < NL; i++) { g.fillRect(a * i / NL, b, 1, n); g.fillRect(n - a * i / NL, b, 1, n); g.fillRect(a, b * i / NL, n - 2 * a, 1); }
+});
+const blockTex = tex((g, n) => {
+  g.fillStyle = '#1d2733'; g.fillRect(0, 0, n, n);
+  const w = n * (NSX * SPX) / BW;
+  for (let i = 0; i < NSX; i++) for (let j = 0; j < NSY; j++) { g.fillStyle = (i + j) % 2 ? '#56667b' : '#4b5d72'; g.fillRect(i * w / NSX + 1, j * n / NSY + 1, w / NSX - 2, n / NSY - 2); }
+  g.fillStyle = '#2f6f8f'; g.fillRect(w, 0, n - w, n);
+});
+const stackTexE = tex((g, n) => {
+  g.fillStyle = '#3f6a66'; g.fillRect(0, 0, n, n);
+  const a = STAIR / (EAX + 2 * STAIR) * n, b = STAIR / (EAY + STAIR) * n;
+  g.fillStyle = '#6f8f7b'; g.fillRect(a, b, n - 2 * a, n - b);
+  g.fillStyle = '#577a6a'; g.fillRect(a, b, (n - 2 * a) * EKEYS / ECOLS, n - b);      // key half a shade darker than the value half
+  g.fillStyle = '#9fb0c2';
+  for (let i = 1; i < NL; i++) { g.fillRect(a * i / NL, b, 1, n); g.fillRect(n - a * i / NL, b, 1, n); g.fillRect(a, b * i / NL, n - 2 * a, 1); }
+});
+const blockTexE = tex((g, n) => {
+  g.fillStyle = '#1b2a2a'; g.fillRect(0, 0, n, n);
+  const w = n * (NSX * ESPX) / EBW;
+  for (let i = 0; i < NSX; i++) for (let j = 0; j < NSY; j++) { g.fillStyle = (i + j) % 2 ? '#4f8076' : '#437268'; g.fillRect(i * w / NSX + 1, j * n / NSY + 1, w / NSX - 2, n / NSY - 2); }
+  g.fillStyle = '#2f6f8f'; g.fillRect(w, 0, n - w, n);
+});
+const nearStackE = new THREE.MeshStandardMaterial({map:stackTexE, roughness:0.7, metalness:0.05});
+const nearBlockE = new THREE.MeshStandardMaterial({map:blockTexE, roughness:0.7, metalness:0.05});
+const nearStack = new THREE.MeshStandardMaterial({map:stackTex, roughness:0.7, metalness:0.05});
+const nearBlock = new THREE.MeshStandardMaterial({map:blockTex, roughness:0.7, metalness:0.05});
+
+/* ---------------- die ---------------- */
+const DIE_MM = [((DX1 - DX0) / 1000).toFixed(1), ((DY1 - DY0) / 1000).toFixed(1)];
+box([DX0, DX1], [DY0, DY1], [-50, 0], 'si', I('Silicon die', 'Thinned to 50 µm. Transistors sit on its top surface.', `${DIE_MM[0]} × ${DIE_MM[1]} mm`, 'a'));
+{ // all other blocks
+  const list = [];
+  for (let i = 0; i < NBX; i++) for (let j = 0; j < NBY; j++) if (i || j) list.push({p:[BX0 + (i + .5) * BW, BY0 + (j + .5) * BD, TOP / 2], s:[BW - 4, BD - 4, TOP]});
+  inst(unit, 'near', list, I('Ion tile block', `16 × 16 tile stacks plus a digital strip. ${(WEIGHTS_BLOCK / 1e6).toFixed(0)} million weights.`, `${BW.toFixed(0)} × ${BD} µm`, 'a'), undefined, nearBlock);
+}
+{ // all other electron blocks, and the strip beside them
+  const list = [];
+  for (let i = 0; i < NEX; i++) for (let j = 0; j < NEY; j++) if (i || j) list.push({p:[BX0 + (i + .5) * EBW, EY0 + (j + .5) * BD, TOP / 2], s:[EBW - 4, BD - 4, TOP]});
+  inst(unit, 'near', list, I('Electron tile block', '16 × 16 electron stacks plus a digital strip. Holds 768 tokens of one conversation, for all 80 layers of the model. A conversation takes as many blocks as it needs.', `${EBW.toFixed(0)} × ${BD} µm`, 'a'), undefined, nearBlockE);
+  const x = [BX0 + NEX * EBW + 8, BX0 + NBX * BW - 8], y = [EY0 + 8, EY0 + EBAND - 8];
+  box(x, y, [0, 1.5], 'dig', I('Ramp and pulse timing generators', 'Makes the logarithm-shaped voltage ramps and the 0.1 ns timing steps that every electron block uses, so all blocks of one conversation count time the same way.', `${((x[1] - x[0]) / 1000).toFixed(2)} × ${((y[1] - y[0]) / 1000).toFixed(2)} mm`, 'a'));
+}
+{ // digital band
+  const y0 = BY0 + NBY * BD + EBAND + 30, x0 = BX0, W = NBX * BW, parts = [
+    ['Normalisation, rotation and division engine', 0.36, 'Exact arithmetic the arrays cannot do: layer norm, the position rotation applied to keys and queries, adding up the three ramp results and dividing by the reference.'],
+    ['Conversation copy interface', 0.24, 'Sends each new token\'s keys and values to ordinary memory beside the chip, and reads them back about three times a second to top the electron cells up: about 2.5 GB/s per conversation, 0.3% of one stacked-memory link. Also parks a whole conversation and brings it back in about a millisecond.'],
+    ['Working memory (SRAM)', 0.16, 'Scratch space for numbers in flight between blocks.'],
+    ['Token input and output, control', 0.14, 'Feeds tokens in, reads results out, schedules which stacks read when.'],
+    ['Clock, power and reload controller', 0.10, 'Also sequences the heaters during a weight reload.']];
+  let x = x0;
+  for (const [n, f, what] of parts) { box([x + 8, x + W * f - 8], [y0, y0 + DIG - 60], [0, 1.5], 'dig', I(n, what, `${(W * f / 1000).toFixed(2)} × ${((DIG - 60) / 1000).toFixed(2)} mm`, 'a')); x += W * f; }
+}
+{ // pads
+  const list = [], pp = 120;
+  for (let x = DX0 + 90; x < DX1 - 60; x += pp) { list.push({p:[x, DY0 + 55, 0.8], s:[60, 60, 1.6]}); list.push({p:[x, DY1 - 55, 0.8], s:[60, 60, 1.6]}); }
+  for (let y = DY0 + 210; y < DY1 - 180; y += pp) { list.push({p:[DX0 + 55, y, 0.8], s:[60, 60, 1.6]}); list.push({p:[DX1 - 55, y, 0.8], s:[60, 60, 1.6]}); }
+  inst(unit, 'pad', list, I('Bond pad', 'Power and signals. For illustration: the pad layout is not designed.', '60 × 60 µm', 'a'));
+}
+
+/* ---------------- link ports, and the other five chips of a six-chip system ---------------- */
+const SYS_AT = 36000;                  // camera distance beyond which the panel describes the system
+const GAP = 100, DW = DX1 - DX0, DH = DY1 - DY0, YD0 = BY0 + NBY * BD + EBAND + 30, DCX = (DX0 + DX1) / 2;
+const PORTS = {                        // one advanced-package link module each: 0.39 mm of die edge, 1 mm deep
+  W: [[BX0 + 20, BX0 + 1020], [YD0 + 775, YD0 + 1165]],
+  E: [[BX0 + NBX * BW - 1020, BX0 + NBX * BW - 20], [YD0 + 775, YD0 + 1165]],
+  N: [[DCX - 195, DCX + 195], [YD0 + 920, YD0 + 1920]],
+  L: [[DCX + 600, DCX + 990], [YD0 + 920, YD0 + 1920]]};
+const sysLabels = [];
+{
+  const shortInfo = I('Short link port', 'One of three: left, right, and across to the chip facing this one. 64 lanes of 32 Gbit/s over wires under 2 mm long, at about 0.3 pJ per bit. What crosses is one list of numbers per token, never weights or currents. For a 16,384-wide model that is 131,200 bits, across in 66 ns.', '0.39 × 1.0 mm, 2 Tbit/s', 'a');
+  const longInfo = I('Long link port', 'Reaches the next double row of chips, the next slab, or the host computer: metres instead of millimetres, at about 5 pJ per bit and 5 ns per metre. New weights also arrive here during a reload.', '0.39 × 1.0 mm', 'a');
+  const linkInfo = I('Link between two chips', 'Wires across the 0.1 mm gap between two chips left side by side on the wafer. A token\'s list of 16,384 numbers crosses in 66 ns; six hops add 0.2% to the time per token.', 'under 0.5 mm long', 'a');
+  const ringInfo = I('Link that closes the ring', 'The last chip picks the next token and hands it straight back to the first chip, which sits across the gap. The same wires give a second path if a chip in the ring fails.', 'under 0.5 mm long', 'a');
+  const band = (t, nx, ny) => { const c = t.clone(); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(nx, ny); c.needsUpdate = true; return new THREE.MeshStandardMaterial({map:c, roughness:0.7, metalness:0.05}); };
+  const ionBand = band(blockTex, NBX, NBY), elecBand = band(blockTexE, NEX, NEY);
+  const place = (c, r) => (x, y) => [x.map(v => (r ? DX0 + DX1 - v : v) + c * (DW + GAP)).sort((a, b) => a - b), y.map(v => r ? DY0 + DY1 - v + DH + GAP : v).sort((a, b) => a - b)];
+  const ports = T => { for (const k of 'WEN') box(...T(...PORTS[k]), [1.5, 3], 'port', shortInfo); box(...T(...PORTS.L), [1.5, 3], 'port', longInfo); };
+  ports(place(0, 0));
+  const chain = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]], per = 21;         // Llama 3.1 405B: 126 layers on 6 chips
+  chain.forEach(([c, r], n) => {
+    const T = place(c, r), a = n * per + 1, b = (n + 1) * per, name = `Chip ${n + 1}`;
+    sysLabels.push([`${name} · layers ${a}–${b}` + (n ? '' : ' · zoom into this one'), [DCX + c * (DW + GAP), (DY0 + DY1) / 2 + r * (DH + GAP), 6]]);
+    if (!n) return;
+    const what = `Holds layers ${a} to ${b} of a 126-layer model, with its own weights, its own conversation memory for those layers and its own calibration.` + (n === 5 ? ' Also holds the output matrix and picks the next token.' : '');
+    box(...T([DX0, DX1], [DY0, DY1]), [-50, 0], 'si', I(name, what + (r ? ' Turned half round, so its digital core faces the chip below.' : ''), `${DIE_MM[0]} × ${DIE_MM[1]} mm`, 'a'));
+    box(...T([BX0, BX0 + NBX * BW], [BY0, BY0 + NBY * BD]), [0, TOP], 'near', I(`${name}: ion tile blocks`, `The weights of layers ${a} to ${b}. Same ${NBX * NBY} blocks as the chip you can zoom into.`, `${(NBX * BW / 1000).toFixed(1)} × ${(NBY * BD / 1000).toFixed(1)} mm`, 'a'), undefined, ionBand);
+    box(...T([BX0, BX0 + NEX * EBW], [EY0, EY0 + EBAND]), [0, TOP], 'near', I(`${name}: electron tile blocks`, `The conversation memory for layers ${a} to ${b}: each layer's keys and values stay on the chip that holds the layer. With 21 layers a chip holds 337,920 tokens.`, `${(NEX * EBW / 1000).toFixed(1)} × ${(EBAND / 1000).toFixed(1)} mm`, 'a'), undefined, elecBand);
+    box(...T([BX0 + NEX * EBW + 8, BX0 + NBX * BW - 8], [EY0 + 8, EY0 + EBAND - 8]), [0, 1.5], 'dig', I(`${name}: ramp and pulse timing generators`, 'As on the chip you can zoom into.', '', 'a'));
+    box(...T([BX0 + 8, BX0 + NBX * BW - 8], [YD0, YD0 + DIG - 60]), [0, 1.5], 'dig', I(`${name}: digital core`, 'Arithmetic, control, and the router that receives a list from one port, runs it through this chip\'s layers and sends it out of another.', `${(NBX * BW / 1000).toFixed(1)} × ${((DIG - 60) / 1000).toFixed(2)} mm`, 'a'));
+    ports(T);
+  });
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) {       // links along each row
+    const x = [PORTS.E[0][1] + c * (DW + GAP), PORTS.W[0][0] + (c + 1) * (DW + GAP)];      // the ports sit mirrored, so both rows use the same gaps
+    const [, y] = place(0, r)([0, 0], [PORTS.E[1][0] + 60, PORTS.E[1][1] - 60]);
+    box(x, y, [1.5, 3], 'port', linkInfo);
+  }
+  for (let c = 0; c < 3; c++) {                                    // links between facing chips
+    const x = [DCX - 135 + c * (DW + GAP), DCX + 135 + c * (DW + GAP)], y0 = PORTS.N[1][1];
+    box(x, [y0, DY0 + DY1 - y0 + DH + GAP], [1.5, 3], 'port', c ? linkInfo : ringInfo);
+  }
+}
+
+/* ---------------- inspected block ---------------- */
+{ const list = [];
+  for (let i = 0; i < NSX; i++) for (let j = 0; j < NSY; j++) if (i || j) list.push({p:[SX0 + i * SPX + (SX1 - SX0) / 2, j * SPY + (SY1 - SY0) / 2, TOP / 2], s:[SX1 - SX0, SY1 - SY0, TOP]});
+  inst(unit, 'near', list, I('Tile stack', `8 layers of 256 × 256 weights sharing one set of drivers. The 32 stacks in a line share sum lines and a bank of 16 converters. ${(WEIGHTS_STACK / 1e3).toFixed(0)} thousand weights.`, `${(SX1 - SX0).toFixed(2)} × ${(SY1 - SY0).toFixed(2)} × ${TOP.toFixed(2)} µm`, 'a'), undefined, nearStack);
+  box([BX0 + NSX * SPX + 2, BX0 + BW - 2], [BY0 + 2, BY0 + BD - 2], [0, 1.5], 'dig', I('Block digital strip', 'Turns each input number into a timed pulse for the rows, applies the activation, keeps one gain and offset per result, and passes results to the next block. The partial results of the stacks are added before conversion, as currents on the sum lines under the stacks.', `${CORE - 4} × ${BD - 4} µm`, 'a'));
+}
+
+/* ---------------- inspected stack: everything below the cell layers ---------------- */
+const FX = [SX0, SX1], FY = [SY0, SY1], CA = [[0, AX], [0, AY]];
+box(FX, FY, Z.m1, 'beol', I('Local wiring, metal 1–4', 'Connects the transistors underneath.', nm(Z.m1[1] - Z.m1[0]) + ' tall', 'a'), 1);
+box(FX, FY, Z.m2, 'beol', I('Intermediate wiring, metal 5–8', 'Carries input pulses in from the block strip, and the sum lines: one line per column, shared by the 32 stacks in a line.', nm(Z.m2[1] - Z.m2[0]) + ' tall', 'a'), 2);
+box(FX, FY, Z.m3, 'beol', I('Upper wiring, metal 9–10', 'Signals only. Power for the logic would have to come in from the back of the wafer, because the ion layers cover the front. Under a stack that is being rewritten this level reaches about 145 °C.', nm(Z.m3[1] - Z.m3[0]) + ' tall', 'a'), 3);
+box([-0.05, AX + 0.05], [0, AY + 0.05], Z.shield, 'shield', I('Grounded copper shield', 'A Faraday floor: fields from the logic below cannot pull on the ions above. It stops short of the staircases so the contacts can pass.', nm(0.06) + ' tall', 'a'), 4);
+box(...CA, Z.barrier, 'barrier', I('Thermal barrier', 'Porous oxide with air gaps. Lets the cells reach 400 °C for a rewrite while the transistors stay cool. About 0.02 W leaks down through it; three times that leaves along the metal lines.', nm(0.6) + ' tall', 'a'), 5);
+box(...CA, Z.heater, 'heater', I('Tungsten heater', 'On only during a weight reload. The oxide cells move oxygen at 400 °C and are frozen when cool. A stack needs about 0.11 W to stay hot and heats up in microseconds.', nm(0.05) + ' tall', 'a'), 6);
+box(...CA, Z.base, 'sin', I('Nitride floor', 'Bottom of the sealed vault. Keeps oxygen in the cells and out of the logic.', nm(0.03) + ' tall', 'a'), 6.5);
+box(...CA, Z.cap, 'sin', I('Nitride cap', 'Top of the sealed vault. The measured oxide device needs a controlled atmosphere, so the seal matters.', nm(0.06) + ' tall', 'a'), 7 + NL + 0.4);
+
+{ // circuits under the stack: an area budget, not a designed layout
+  const g = 0.06, L = [0, 8.4], parts = [
+    ['Row buffers and layer-select switches', [SX0, -g], [0, AY], '256 buffers put timed input pulses on the rows of whichever layer is being read; 2,048 switches pick the layer.'],
+    ['Column layer-select switches', [0, AX], [AY + g, SY1], '2,120 switches connect the columns of the layer being read.'],
+    ['Gate write drivers and layer-select switches', [8.48, SX1], [0, AY], '256 drivers at about 4.6 V and 2,048 high-voltage switches. Used only during a reload, yet the largest block here, because high-voltage transistors are big.'],
+    ['Shared converter (this stack\'s half)', L, [0, 8.93], 'Turns a held total into an 8-bit number. One converter of about today\'s size (150 µm²) for every two stacks; a bank of 16 serves a line of 32 stacks. It converts totals, not single tiles, so 41 times fewer conversions are needed. Before the adder bus this budget needed 16 converters per stack, each 100 times smaller than any measured.'],
+    ['Heater switch', L, [9.03, 9.63], 'One power switch per stack.'],
+    ['Tile control and timing', L, [9.73, 10.92], 'Sequences reads, writes and checking passes.'],
+    ['Sum-line amplifiers and hold capacitors', L, [11.02, 11.98], 'One amplifier per sum line for each line of 32 stacks (this is one stack\'s share). It collects the total current during the 100 ns read, subtracts the averaged reference, and holds the result until a converter is free.'],
+    ['Sum-line switches', L, [12.08, 12.4], 'Cut each sum line at this stack or let it run on, so a group can be 32 stacks long (8,192 inputs) or 112 (28,672 inputs).'],
+    ['Column buffers', L, [12.5, 13.45], 'One per column. Holds the column line at a fixed voltage while the tile is read and passes its current to the sum line. Assumed to draw 2 µA each while reading; they are now the largest part of the read energy.']];
+  for (const [n, x, y, what] of parts) box(x, y, Z.fet, 'fet', I(n, what, um2(x, y) + ' budget', 'a'), 0);
+  const bars = [];           // the sum lines ride on top of the intermediate wiring; 16 bars stand for 258 lines
+  for (let i = 0; i < 16; i++) bars.push({p:[(i + 0.5) * AX / 16, (SY0 + SY1) / 2, Z.m2[1] + 0.03], s:[0.45, SY1 - SY0 + 0.5, 0.06]});
+  inst(unit, 'sum', bars, I('Sum lines (adder bus)', 'One line for every column, running under all 32 stacks in this line. Each stack puts its column current on the line, so the line carries the total of 32 tiles, 8,192 inputs, to one amplifier and one conversion. Drawn as 16 bars; there are 258. Pull the layers apart to see them.', '0.56 mm long (1.96 mm for the 28,672-input matrices)', 'a'), 2);
+}
+
+/* ---------------- inspected stack: cell layers ---------------- */
+const cyl = new THREE.CylinderGeometry(0.5, 0.5, 1, 14); cyl.rotateX(Math.PI / 2);
+const INFO = {
+  row: I('Row line (input)', 'Carries one input, as a timed 0.2 V pulse, to the foot of every pillar along it. About 8 Ω per cell of length.', '30 nm wide, 60 nm tall, 60 nm pitch', 'a'),
+  via: I('Staircase contact', 'Drops from the end of a row line to its switch in the logic wiring. These contacts and the lines carry away most of the heat during a rewrite.', '30 nm square', 'a'),
+  pillar: I('Channel pillar', 'Tantalum oxide. Its oxygen content sets how well it conducts, and that conductance is the stored weight: 16 levels between 2.5 and 100 nS. Read current runs from the row line up through the pillar to the column line.', '16 nm across, 60 nm tall, about 12,000 movable oxygen sites', 'p'),
+  electrolyte: I('Electrolyte shell', 'Zirconia. Passes oxygen ions between pillar and reservoir when hot and blocks electrons. Not thinner than 5 nm: by my tunnelling estimate a 4 nm shell lets a hot cell slip half a level in seconds.', '5 nm thick, 46 nm tall', 'p'),
+  reservoir: I('Reservoir ring', 'Holds the oxygen the pillar gives up. One per cell, touching no wire. Without that isolation, cells sharing a gate line and a row line are wired in parallel like batteries and level each other out in about 0.1 s while hot.', '4 nm thick, 38 nm tall', 'a'),
+  tunnel: I('Tunnel barrier', 'Silicon oxide, as in a flash cell. Shut at low voltage, so the reservoir stays isolated. At about 4.6 V on the gate, electrons tunnel through it and oxygen ions follow through the electrolyte to balance them.', '4 nm thick, 34 nm tall', 'a'),
+  gate: I('Gate line (write)', 'Wraps every cell in its row. A pulse here writes the cells whose column lines are held low; at half the voltage the tunnel current is a trillion times smaller, so the others are untouched.', '48 nm wide, 30 nm tall, 12 nm gaps', 'a'),
+  col: I('Column line (output)', 'Collects the current from every pillar along it. That sum is the multiply-and-add.', '30 nm wide, 60 nm tall, 60 nm pitch', 'a'),
+};
+for (let k = 0; k < NL; k++) {
+  const zb = Z.cells + k * LH, eg = 7 + k, ext = (k + 1) * STEP, of = `layer ${k + 1} of ${NL}`;
+  // the rest of the layer, drawn as one slab around the detailed corner
+  const sInfo = I(`Cell layer ${k + 1}`, '256 × 265 cells drawn as one slab: 256 weight columns, then 8 reference columns and a calibration column at the right. Zoom into the front-left corner to see single cells.', `${AX.toFixed(2)} × ${AY.toFixed(2)} µm, ${nm(0.18)} tall`, 'a');
+  box([PX, AX], [0, AY], [zb, zb + 0.18], 'slab', sInfo, eg + 0.33);
+  box([0, PX], [PX, AY], [zb, zb + 0.18], 'slab', sInfo, eg + 0.33);
+  box([0, AX], [0, AY], [zb + 0.18, zb + LH], 'sin', I('Nitride seal', 'Separates this layer from the next and closes the cells in.', nm(0.02) + ' tall', 'a'), eg + 0.9);
+  // staircases: every layer reaches further out than the one below, so its contacts drop straight down past it
+  box([-ext, 0], [PX, AY], [zb, zb + 0.06], 'w', I(`Row staircase, ${of}`, 'The ends of 256 row lines, drawn as one plate. Each reaches past the layer below so a contact can drop to its switch.', `reaches ${ext.toFixed(1)} µm out`, 'a'), eg);
+  box([AX, AX + ext], [0, AY], [zb + 0.075, zb + 0.105], 'gate', I(`Gate staircase, ${of}`, 'The ends of 256 gate lines, on the opposite side from the rows.', `reaches ${ext.toFixed(1)} µm out`, 'a'), eg + 0.33);
+  box([0, AX], [AY, AY + ext], [zb + 0.12, zb + 0.18], 'w', I(`Column staircase, ${of}`, 'The ends of 265 column lines, at the back.', `reaches ${ext.toFixed(1)} µm out`, 'a'), eg + 0.66);
+  // the detailed corner
+  const rows = [], vias = [], gates = [], cols = [], pil = [], shl = [], res = [], tun = [];
+  for (let r = 0; r < NP; r++) {
+    const y = (r + .5) * P;
+    rows.push({p:[(PX - ext) / 2, y, zb + 0.03], s:[PX + ext, 0.03, 0.06]});
+    vias.push({p:[-ext + STEP / 2, y, (Z.m3[1] + zb) / 2], s:[0.03, 0.03, zb - Z.m3[1]]});
+    gates.push({p:[PX / 2, y, zb + 0.09], s:[PX, 0.048, 0.03]});
+    for (let c = 0; c < NP; c++) { const p = [(c + .5) * P, y, zb + 0.09];
+      pil.push({p, s:[0.016, 0.016, 0.064]}); shl.push({p, s:[0.026, 0.026, 0.046]});
+      res.push({p, s:[0.034, 0.034, 0.038]}); tun.push({p, s:[0.042, 0.042, 0.034]}); }
+  }
+  for (let c = 0; c < NP; c++) cols.push({p:[(c + .5) * P, PX / 2, zb + 0.15], s:[0.03, PX, 0.06]});
+  inst(unit, 'w', rows, INFO.row, eg, dmat.w);
+  inst(unit, 'w', vias, INFO.via, eg);
+  inst(cyl, 'taox', pil, INFO.pillar, eg + 0.33, dmat.taox);
+  inst(cyl, 'ysz', shl, INFO.electrolyte, eg + 0.33, dmat.ysz);
+  inst(cyl, 'res', res, INFO.reservoir, eg + 0.33, dmat.res);
+  inst(cyl, 'tun', tun, INFO.tunnel, eg + 0.33, dmat.tun);
+  inst(unit, 'gate', gates, INFO.gate, eg + 0.33, dmat.gate);
+  inst(unit, 'w', cols, INFO.col, eg + 0.66, dmat.w);
+  // flat faces on the slice plane, so the cut through the front row reads as solid material
+  const T = 0.0002, cells = [...Array(NP).keys()].map(c => (c + .5) * P);
+  const face = (key, info, e, order, list) => { const o = inst(unit, key, list.map(([x, z, w, h]) => ({p:[x, P / 2 - T * order, z], s:[w, T, h]})), info, e); o.userData.cap = true; };
+  face('w', INFO.row, eg, 1, [[(PX - ext) / 2, zb + 0.03, PX + ext, 0.06]]);
+  face('gate', INFO.gate, eg + 0.33, 1, [[PX / 2, zb + 0.09, PX, 0.03]]);
+  face('tun', INFO.tunnel, eg + 0.33, 2, cells.map(x => [x, zb + 0.09, 0.042, 0.034]));
+  face('res', INFO.reservoir, eg + 0.33, 3, cells.map(x => [x, zb + 0.09, 0.034, 0.038]));
+  face('ysz', INFO.electrolyte, eg + 0.33, 4, cells.map(x => [x, zb + 0.09, 0.026, 0.046]));
+  face('taox', INFO.pillar, eg + 0.33, 5, cells.map(x => [x, zb + 0.09, 0.016, 0.06]));
+  face('w', INFO.col, eg + 0.66, 1, cells.map(x => [x, zb + 0.15, 0.03, 0.06]));
+}
+box(FX, FY, Z.pass, 'sin', I('Passivation', 'Final protective coat.', nm(0.1) + ' tall', 'a'), 7 + NL + 0.8);
+
+/* ============================== conversation memory: one electron block, one stack, its cells ============================== */
+const eb = (x, y, z, key, info, eg, m) => box([EO[0] + x[0], EO[0] + x[1]], [EO[1] + y[0], EO[1] + y[1]], z, key, info, eg, m);
+const ei = (geo, key, list, info, eg, m) => inst(geo, key, list.map(it => ({p:[EO[0] + it.p[0], EO[1] + it.p[1], it.p[2]], s:it.s})), info, eg, m);
+const EFX = [-STAIR, EAX + STAIR], EFY = [0, EAY + STAIR], ECA = [[0, EAX], [0, EAY]];
+{ const list = [];
+  for (let i = 0; i < NSX; i++) for (let j = 0; j < NSY; j++) if (i || j) list.push({p:[-STAIR + i * ESPX + (EAX + 2 * STAIR) / 2, j * ESPY + (EAY + STAIR) / 2, TOP / 2], s:[EAX + 2 * STAIR, EAY + STAIR, TOP]});
+  ei(unit, 'near', list, I('Electron tile stack', '8 layers of 256 × 258 electron cells sharing one set of comparators and converters. Each layer holds the keys and values of 256 tokens for one attention head of one model layer.', `${(EAX + 2 * STAIR).toFixed(2)} × ${(EAY + STAIR).toFixed(2)} × ${TOP.toFixed(2)} µm`, 'a'), undefined, nearStackE);
+  box([BX0 + NSX * ESPX + 2, BX0 + EBW - 2], [EY0 + 2, EY0 + BD - 2], [0, 1.5], 'dig', I('Block digital strip', 'Turns each query number into a timed pulse, makes the write voltages for a new token, adds up the ramp results from its stacks and passes the totals to the digital core for the final division.', `${CORE - 4} × ${BD - 4} µm`, 'a'));
+}
+eb(EFX, EFY, Z.m1, 'beol', I('Local wiring, metal 1–4', 'Connects the transistors underneath.', nm(Z.m1[1] - Z.m1[0]) + ' tall', 'a'), 1);
+eb(EFX, EFY, Z.m2, 'beol', I('Intermediate wiring, metal 5–8', 'Carries query pulses in from the block strip and results back out. The score capacitors are built in these levels, from the same kind of high-k film as the cells.', nm(Z.m2[1] - Z.m2[0]) + ' tall', 'a'), 2);
+eb(EFX, EFY, Z.m3, 'beol', I('Upper wiring, metal 9–10', 'Signals only. Nothing here gets hot: electron cells are written at operating temperature.', nm(Z.m3[1] - Z.m3[0]) + ' tall', 'a'), 3);
+eb([-0.05, EAX + 0.05], [0, EAY + 0.05], Z.shield, 'shield', I('Grounded copper shield', 'Keeps switching noise from the logic below off the storage nodes, which hold only about 1,500 electrons each.', nm(0.06) + ' tall', 'a'), 4);
+eb(...ECA, [Z.shield[1], EZ], 'sin', I('Nitride floor', 'Insulates the first layer of row lines from the shield. No heater and no thermal barrier are needed under electron cells.', nm(0.03) + ' tall', 'a'), 4.5);
+eb(...ECA, [ETOP, ETOP + 0.03], 'sin', I('Nitride cap', 'Closes the top layer.', nm(0.03) + ' tall', 'a'), 5 + NL + 0.4);
+eb(EFX, EFY, [ETOP + 0.03, TOP], 'sin', I('Passivation', 'Final protective coat. Its top is level with the ion stacks.', nm(TOP - ETOP - 0.03) + ' tall', 'a'), 5 + NL + 0.8);
+{ // circuits under the stack: an area budget, not a designed layout
+  const parts = [
+    ['Score capacitors and comparators', [-STAIR, 9.6], [0, EAY], 'One capacitor and one comparator for each of the 256 token rows, shared by the 8 layers. The positive half of the query charges the capacitor; it is then turned round and the negative half takes charge off again. What is left is the token\'s score. The comparator switches the token on when the falling ramp reaches that score. The least proven budget here: no comparator this small has been shown to hold 1 mV.'],
+    ['Row drivers and layer-select switches', [26, EAX + STAIR], [0, EAY], '256 drivers for the value-side row lines and the write gate lines, and 6,144 switches that pick the layer in use.'],
+    ['Column switches and key pulse buffers', [9.7, 25.9], [14.2, EAY + STAIR], '4,128 layer-select switches, and 128 buffers that put the query pulses on the key columns.'],
+    ['Value column capacitors', [9.7, 25.9], [11.7, 14.1], 'Three capacitors per value column, one for each ramp, hold that column\'s charge until a converter is free.'],
+    ['Tile control and timing', [14.5, 19.5], [9.5, 11.5], 'Sequences writes, queries and top-ups.']];
+  for (const [n, x, y, what] of parts) eb(x, y, Z.fet, 'fet', I(n, what, um2(x, y) + ' budget', 'a'), 0);
+  const conv = []; for (let i = 0; i < 4; i++) conv.push({p:[10.2 + i * 1.1, 10.6, 0.03], s:[1, 1.5, 0.06]});
+  ei(unit, 'fet', conv, I('Converter (1 of 4)', 'Turns a held column charge into an 8-bit number. The reference column is converted the same way and sets the range.', '1.5 µm² budget each', 'a'), 0);
+}
+const EINFO = {
+  row: I('Row line', 'One per token. Its left half is the score line: it collects current from the 128 key cells of its token while the query pulses run. Its right half is the drive line: it switches that token\'s value cells on for a time set by the token\'s score.', '30 nm wide, 40 nm tall, 60 nm pitch', 'a'),
+  via: I('Staircase contact', 'Drops from the end of a row line to its capacitor and comparator in the logic below.', '30 nm square', 'a'),
+  rp: I('Read pillar', 'A vertical transistor between the row line and the read column line. The charge on the ring around it sets how much current it passes, up to about 100 nA. It acts as a current source, so resistance in the wires matters much less than in the ion tiles.', '16 nm across, 55 nm tall', 'a'),
+  ox: I('High-k insulator', 'Gate insulator of the two transistors. The same kind of film, 4 nm thick, separates the storage plate from the ground plates.', '3–4 nm thick', 'a'),
+  ring: I('Storage ring', 'The gate of the read transistor and part of the storage node. Nothing reaches it except through the write transistor.', '6 nm thick, 44 nm tall', 'a'),
+  plate: I('Storage plate', 'With the ring, this is where a number lives: about 1,500 electrons separate the lowest of 32 levels from the highest. Heat motion freezes an error of 0.6% of the range into every write, which is why this size cannot hold more than about 40 levels.', '62 × 44 nm, 10 nm thick; 0.5 fF with the ring', 'a'),
+  gnd: I('Ground plate', 'One below the storage plate and a shorter one above it. Together with the plate they form the capacitor.', '44 nm wide, 10 nm thick', 'a'),
+  rcol: I('Read column line', 'One per number in a key or a value. On the key side it carries the query pulse for that number. On the value side it collects current from every token that is switched on, and that sum is the attention result.', '30 nm wide, 55 nm tall, 120 nm pitch', 'a'),
+  wp: I('Write pillar', 'A vertical oxide-semiconductor transistor from the write column line down to the storage plate. Chosen because it leaks so little when off: published cells of this kind hold a bit for over 400 s at room temperature and write in under 10 ns.', '16 nm across, 144 nm tall', 'p'),
+  wg: I('Write gate line', 'Opens the write transistors of one token row. A whole row is written at once when a new token arrives, and again about three times a second to top the charge up.', '44 nm wide, 35 nm tall', 'a'),
+  wcol: I('Write column line', 'Carries the voltage to store, one of 32 levels, past every cell in its column. Only the row whose write gate is open takes it.', '30 nm wide, 55 nm tall, 120 nm pitch', 'a'),
+};
+for (let k = 0; k < NL; k++) {
+  const zb = EZ + k * ELH, eg = 5 + k, ext = (k + 1) * STEP, of = `layer ${k + 1} of ${NL}`;
+  const sInfo = I(`Electron cell layer ${k + 1}`, '256 token rows × 258 columns drawn as one slab: 128 key columns and a trim column on the left, then 128 value columns and a reference column. Zoom into the front-left corner to see single cells.', `${EAX.toFixed(2)} × ${EAY.toFixed(2)} µm, ${nm(0.27)} tall`, 'a');
+  eb([EX1, EAX], [0, EAY], [zb, zb + 0.27], 'slab', sInfo, eg + 0.35);
+  eb([0, EX1], [EY1, EAY], [zb, zb + 0.27], 'slab', sInfo, eg + 0.35);
+  eb([0, EAX], [0, EAY], [zb + 0.27, zb + ELH], 'sin', I('Nitride seal', 'Separates this layer from the next.', nm(0.015) + ' tall', 'a'), eg + 0.9);
+  // staircases, the same idea as on the ion stacks; the write lines sit higher and reach half a step further than the read lines
+  eb([-ext, 0], [EY1, EAY], [zb, zb + 0.04], 'w', I(`Score-line staircase, ${of}`, 'The left ends of 256 row lines, drawn as one plate. Each drops to its capacitor and comparator.', `reaches ${ext.toFixed(1)} µm out`, 'a'), eg);
+  eb([EAX, EAX + ext - 0.1], [0, EAY], [zb, zb + 0.04], 'w', I(`Drive-line staircase, ${of}`, 'The right ends of the row lines. Every row line is cut in the middle: the left half collects a score, the right half drives the values.', `reaches ${(ext - 0.1).toFixed(1)} µm out`, 'a'), eg);
+  eb([EAX, EAX + ext], [0, EAY], [zb + 0.165, zb + 0.2], 'gate', I(`Write-gate staircase, ${of}`, 'The ends of 256 write gate lines.', `reaches ${ext.toFixed(1)} µm out`, 'a'), eg + 0.55);
+  eb([0, EAX], [EAY, EAY + ext - 0.1], [zb + 0.095, zb + 0.15], 'w', I(`Read-column staircase, ${of}`, 'The ends of 258 read column lines, at the back.', `reaches ${(ext - 0.1).toFixed(1)} µm out`, 'a'), eg + 0.45);
+  eb([0, EAX], [EAY, EAY + ext], [zb + 0.215, zb + 0.27], 'w', I(`Write-column staircase, ${of}`, 'The ends of 258 write column lines.', `reaches ${ext.toFixed(1)} µm out`, 'a'), eg + 0.7);
+  // the detailed corner
+  const rows = [], vias = [], rp = [], rox = [], ring = [], plate = [], gnd = [], rcol = [], wp = [], wox = [], wg = [], wcol = [];
+  for (let r = 0; r < NPY; r++) {
+    const y = (r + .5) * EPY;
+    rows.push({p:[(EX1 - ext) / 2, y, zb + 0.02], s:[EX1 + ext, 0.03, 0.04]});
+    vias.push({p:[-ext + STEP / 2, y, (Z.m3[1] + zb) / 2], s:[0.03, 0.03, zb - Z.m3[1]]});
+    wg.push({p:[EX1 / 2, y, zb + 0.1825], s:[EX1, 0.044, 0.035]});
+    for (let c = 0; c < NPX; c++) { const x = c * EPX;
+      rp.push({p:[x + 0.03, y, zb + 0.0675], s:[0.016, 0.016, 0.059]});
+      rox.push({p:[x + 0.03, y, zb + 0.068], s:[0.022, 0.022, 0.046]});
+      ring.push({p:[x + 0.03, y, zb + 0.068], s:[0.034, 0.034, 0.044]});
+      plate.push({p:[x + 0.073, y, zb + 0.068], s:[0.062, 0.044, 0.01]});
+      gnd.push({p:[x + 0.081, y, zb + 0.054], s:[0.062, 0.044, 0.01]}, {p:[x + 0.063, y, zb + 0.082], s:[0.026, 0.044, 0.01]});
+      wp.push({p:[x + 0.09, y, zb + 0.145], s:[0.016, 0.016, 0.144]});
+      wox.push({p:[x + 0.09, y, zb + 0.1825], s:[0.024, 0.024, 0.039]}); }
+  }
+  for (let c = 0; c < NPX; c++) { rcol.push({p:[c * EPX + 0.03, EY1 / 2, zb + 0.1225], s:[0.03, EY1, 0.055]}); wcol.push({p:[c * EPX + 0.09, EY1 / 2, zb + 0.2425], s:[0.03, EY1, 0.055]}); }
+  ei(unit, 'w', rows, EINFO.row, eg, emat.w);
+  ei(unit, 'w', vias, EINFO.via, eg);
+  ei(cyl, 'chan', rp, EINFO.rp, eg + 0.2, emat.chan);
+  ei(cyl, 'hik', rox, EINFO.ox, eg + 0.2, emat.hik);
+  ei(cyl, 'stor', ring, EINFO.ring, eg + 0.2, emat.stor);
+  ei(unit, 'stor', plate, EINFO.plate, eg + 0.2, emat.stor);
+  ei(unit, 'gnd', gnd, EINFO.gnd, eg + 0.2, emat.gnd);
+  ei(unit, 'w', rcol, EINFO.rcol, eg + 0.45, emat.w);
+  ei(cyl, 'chan', wp, EINFO.wp, eg + 0.5, emat.chan);
+  ei(cyl, 'hik', wox, EINFO.ox, eg + 0.55, emat.hik);
+  ei(unit, 'gate', wg, EINFO.wg, eg + 0.55, emat.gate);
+  ei(unit, 'w', wcol, EINFO.wcol, eg + 0.7, emat.w);
+  // flat faces on the slice plane, so the cut through the front row reads as solid material
+  const T = 0.0002, xs = [...Array(NPX).keys()].map(c => c * EPX);
+  const face = (key, info, e, order, list) => { const o = ei(unit, key, list.map(([x, z, w, h]) => ({p:[x, EPY / 2 - T * order, z], s:[w, T, h]})), info, e); o.userData.cap = true; };
+  face('w', EINFO.row, eg, 1, [[(EX1 - ext) / 2, zb + 0.02, EX1 + ext, 0.04]]);
+  face('gnd', EINFO.gnd, eg + 0.2, 1, xs.flatMap(x => [[x + 0.081, zb + 0.054, 0.062, 0.01], [x + 0.063, zb + 0.082, 0.026, 0.01]]));
+  face('stor', EINFO.plate, eg + 0.2, 2, xs.map(x => [x + 0.0755, zb + 0.068, 0.057, 0.01]));
+  face('stor', EINFO.ring, eg + 0.2, 2, xs.map(x => [x + 0.03, zb + 0.068, 0.034, 0.044]));
+  face('hik', EINFO.ox, eg + 0.2, 3, xs.map(x => [x + 0.03, zb + 0.068, 0.022, 0.046]));
+  face('chan', EINFO.rp, eg + 0.2, 4, xs.map(x => [x + 0.03, zb + 0.0675, 0.016, 0.055]));
+  face('w', EINFO.rcol, eg + 0.45, 1, xs.map(x => [x + 0.03, zb + 0.1225, 0.03, 0.055]));
+  face('gate', EINFO.wg, eg + 0.55, 1, [[EX1 / 2, zb + 0.1825, EX1, 0.035]]);
+  face('hik', EINFO.ox, eg + 0.55, 2, xs.map(x => [x + 0.09, zb + 0.1825, 0.024, 0.039]));
+  face('chan', EINFO.wp, eg + 0.5, 3, xs.map(x => [x + 0.09, zb + 0.144, 0.016, 0.142]));
+  face('w', EINFO.wcol, eg + 0.7, 1, xs.map(x => [x + 0.09, zb + 0.2425, 0.03, 0.055]));
+}
+
+/* ============================== labels ============================== */
+const labels = [];
+function label(text, pos, lo, hi, left, eg) {
+  const el = document.createElement('div'); el.className = 'lab' + (left ? ' l' : ''); el.textContent = text;
+  document.getElementById('labels').appendChild(el); labels.push({el, pos:new THREE.Vector3(...pos), z0:pos[2], lo, hi, eg});
+}
+for (const [text, pos] of sysLabels) label(text, pos, SYS_AT, 1e9);
+label(`${NBX * NBY} ion tile blocks · the weights`, [BX0 + NBX * BW / 2, BY0 + NBY * BD / 2, 4], 3000, SYS_AT);
+label(`${NEX * NEY} electron tile blocks · the conversation`, [BX0 + NEX * EBW / 2, EY0 + EBAND / 2, 4], 3000, SYS_AT);
+label('Digital core', [BX0 + NBX * BW / 2, EY0 + EBAND + DIG / 2, 4], 3000, SYS_AT);
+label('Inspected electron block', [BX0 + EBW / 2, EY0 + BD / 2, 6], 900, 8000);
+label('16 × 16 electron stacks', [BX0 + NSX * ESPX / 2, EY0 + BD / 2, 5], 150, 900);
+label('Inspected electron stack', [EO[0] + EAX / 2, EO[1] + EAY / 2, TOP + 0.5], 40, 150);
+label('128 key columns, trim', [EO[0] + EAX / 4, EO[1] + EAY / 2, TOP + 0.3], 12, 40);
+label('128 value columns, reference', [EO[0] + EAX * 3 / 4, EO[1] + EAY / 2, TOP + 0.3], 12, 40);
+for (const [t, z, eg] of [['Comparators, capacitors, converters', 0.03, 0], ['Logic wiring', 0.76, 2], ['Copper shield', 1.49, 4]]) label(t, [EO[0] - STAIR - 0.15, EO[1], z], 3, 22, true, eg);
+label('8 electron cell layers', [EO[0] - STAIR - 0.15, EO[1], EZ + NL * ELH / 2], 9, 22, true, 5 + NL / 2);
+for (let k = 0; k < NL; k++) label('Cell layer ' + (k + 1), [EO[0] - (k + 1) * STEP - 0.08, EO[1], EZ + k * ELH + 0.135], 1.2, 9, true, 5 + k + 0.35);
+{ const zb = EZ + (NL - 1) * ELH, eg = 5 + NL - 1, x = EO[0] - 0.012, y = EO[1] + EPY / 2;     // beside the first cell of the sliced front row
+  label('Row line (score)', [x, y, zb + 0.02], 0, 1.2, true, eg);
+  label('Storage ring and plate', [x, y, zb + 0.068], 0, 1.2, true, eg + 0.2);
+  label('Read column lines', [x, y, zb + 0.1225], 0, 1.2, true, eg + 0.45);
+  label('Write gate line', [x, y, zb + 0.1825], 0, 1.2, true, eg + 0.55);
+  label('Write column lines', [x, y, zb + 0.2425], 0, 1.2, true, eg + 0.7); }
+label('Inspected block', [BX0 + BW / 2, BY0 + BD / 2, 6], 900, 8000);
+label('16 × 16 tile stacks', [BX0 + NSX * SPX / 2, BY0 + BD / 2, 5], 150, 900);
+label('Block digital strip', [BX0 + NSX * SPX + CORE / 2, BY0 + BD / 2, 3], 150, 900);
+label('Inspected stack', [AX / 2, AY / 2, TOP + 0.5], 40, 150);
+const side = [['Driver and converter circuits', 0.03, 0], ['Logic wiring', 0.76, 2], ['Copper shield', 1.49, 4], ['Thermal barrier', 1.82, 5], ['Heater', 2.145, 6]];
+for (const [t, z, eg] of side) label(t, [SX0 - 0.15, 0, z], 3, 22, true, eg);
+label('8 cell layers', [SX0 - 0.15, 0, Z.cells + NL * LH / 2], 9, 22, true, 7 + NL / 2);
+for (let k = 0; k < NL; k++) label('Cell layer ' + (k + 1), [-(k + 1) * STEP - 0.08, 0, Z.cells + k * LH + 0.09], 1.2, 9, true, 7 + k + 0.33);
+{ const zb = Z.cells + (NL - 1) * LH, eg = 7 + NL - 1, x = 5 * P;     // in the gap between two cells of the sliced front row
+  label('Row line (in)', [x, P / 2, zb + 0.03], 0, 1.2, false, eg);
+  label('Gate line (write)', [x, P / 2, zb + 0.09], 0, 1.2, false, eg + 0.33);
+  label('Column lines (out)', [x, P / 2, zb + 0.165], 0, 1.2, false, eg + 0.66); }
+
+/* ============================== camera control ============================== */
+const st = {t:new THREE.Vector3(), d:1, az:0, po:1};
+const VIEWS = [
+  {t:[(DX0 + DX1) / 2, (DY0 + DY1) / 2 - 300, 0], d:26000, az:-0.5, po:0.86},
+  {t:[BX0 + BW / 2, BY0 + BD / 2, 2], d:760, az:-0.55, po:0.95},
+  {t:[AX / 2, AY / 2 - 1, 2], d:52, az:-0.6, po:1.05},
+  {t:[0.15, 0.1, 2.8], d:7.6, az:-0.42, po:1.36},
+  {t:[0.33, 0.03, Z.cells + (NL - 1) * LH + 0.085], d:0.56, az:-0.16, po:1.44}];
+const EVIEWS = [VIEWS[0],
+  {t:[BX0 + EBW / 2, EY0 + BD / 2, 2], d:1150, az:-0.55, po:0.95},
+  {t:[EO[0] + EAX / 2, EO[1] + EAY / 2 - 1, 2], d:86, az:-0.6, po:1.05},
+  {t:[EO[0] - 0.55, EO[1] + 0.1, 2.7], d:8.4, az:-0.42, po:1.36},
+  {t:[EO[0] + 0.1, EO[1] + 0.03, EZ + (NL - 1) * ELH + 0.135], d:0.9, az:-0.16, po:1.44}];
+const SYSVIEW = {t:[DCX + DW + GAP, DY1 + GAP / 2 - 800, 0], d:68000, az:-0.42, po:0.72};
+const inE = () => st.t.y > EY0 - 10 && st.t.y < EY0 + EBAND + 10;      // is the camera looking at the electron band?
+const LEVEL_AT = [3000, 150, 12, 1.2];             // camera distance where one level hands over to the next
+const levelOf = d => { let l = 0; while (l < 4 && d < LEVEL_AT[l]) l++; return l; };
+const clampD = d => Math.min(160000, Math.max(0.08, d));
+let anim = null, dirty = true, explode = 0;
+function setView(v, instant) {
+  const to = {t:new THREE.Vector3(...v.t), d:v.d, az:v.az, po:v.po};
+  if (instant || matchMedia('(prefers-reduced-motion:reduce)').matches) { st.t.copy(to.t); st.d = to.d; st.az = to.az; st.po = to.po; anim = null; dirty = true; return; }
+  anim = {from:{t:st.t.clone(), d:st.d, az:st.az, po:st.po}, to, t0:performance.now(), ms:1400};
+  dirty = true;
+}
+function applyCam() {
+  const s = Math.sin(st.po);
+  cam.position.set(st.t.x + st.d * s * Math.sin(st.az), st.t.y - st.d * s * Math.cos(st.az), st.t.z + st.d * Math.cos(st.po));
+  cam.near = st.d * 0.02; cam.far = st.d * 60 + 30000; cam.updateProjectionMatrix(); cam.lookAt(st.t); cam.updateMatrixWorld();
+  sun.position.copy(cam.position).add(new THREE.Vector3(-st.d * 0.4, -st.d * 0.2, st.d * 0.9)); sun.target.position.copy(st.t);
+}
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function hit(ev) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set((ev.clientX - r.left) / r.width * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, cam);
+  const sliced = document.getElementById('slice').checked;
+  for (const h of ray.intersectObjects(pick.filter(o => o.visible), false)) {
+    if (sliced && h.object.material.clippingPlanes?.length && h.object.material.clippingPlanes[0].distanceToPoint(h.point) < -1e-6) continue;   // that part is cut away
+    return h;
+  }
+}
+const ptr = new Map(); let pinch = 0, moved = 0;
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, e); anim = null; moved = 0; pinch = 0; });
+canvas.addEventListener('pointerup', e => { if (ptr.size === 1 && moved < 6) { const h = hit(e); if (h?.object.userData.info) showPicked(h.object.userData.info); } ptr.delete(e.pointerId); });
+canvas.addEventListener('pointercancel', e => ptr.delete(e.pointerId));
+function pan(dx, dy) {
+  const k = 2 * st.d * Math.tan(cam.fov * Math.PI / 360) / canvas.clientHeight;
+  const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+  st.t.addScaledVector(right, -dx * k).addScaledVector(up, dy * k);
+}
+canvas.addEventListener('pointermove', e => {
+  const prev = ptr.get(e.pointerId);
+  if (!prev) { hover(e); return; }
+  const dx = e.clientX - prev.clientX, dy = e.clientY - prev.clientY; ptr.set(e.pointerId, e); moved += Math.abs(dx) + Math.abs(dy);
+  if (ptr.size === 2) {
+    const [a, b] = [...ptr.values()], dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    if (pinch) st.d = clampD(st.d * pinch / dist);
+    pinch = dist; pan(dx / 2, dy / 2);
+  } else if (e.shiftKey || e.buttons === 2 || e.buttons === 4) pan(dx, dy);
+  else { st.az -= dx * 0.006; st.po = Math.min(Math.PI / 2 + 0.25, Math.max(0.04, st.po - dy * 0.006)); }
+  dirty = true; tip.style.opacity = 0;
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault(); anim = null;
+  const nd = clampD(st.d * Math.exp(e.deltaY * (e.deltaMode ? 0.04 : 0.0014)));
+  const h = nd < st.d ? hit(e) : null;
+  if (h) st.t.lerp(h.point, 1 - nd / st.d);             // zoom toward what is under the pointer
+  st.d = nd; dirty = true;
+}, {passive:false});
+canvas.addEventListener('dblclick', e => { const h = hit(e); if (h) setView({t:h.point.toArray(), d:st.d * 0.6, az:st.az, po:st.po}); });
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key; let used = true;
+  if (k === '+' || k === '=') st.d = clampD(st.d * 0.8); else if (k === '-') st.d = clampD(st.d * 1.25);
+  else if (k === 'ArrowLeft') st.az += 0.08; else if (k === 'ArrowRight') st.az -= 0.08;
+  else if (k === 'ArrowUp') st.po = Math.max(0.04, st.po - 0.06); else if (k === 'ArrowDown') st.po = Math.min(Math.PI / 2 + 0.25, st.po + 0.06);
+  else if (k === '0') setView(SYSVIEW); else if (k >= '1' && k <= '5') setView(VIEWS[k - 1]); else if (k >= '6' && k <= '9') setView(EVIEWS[k - 5]); else used = false;
+  if (used) { e.preventDefault(); dirty = true; }
+});
+
+/* ============================== hover and pick ============================== */
+const tip = document.getElementById('tip'), TAG = {s:['sim', 's'], p:['paper', 'p'], a:['design', 'a']};
+const partHtml = i => `<b>${i.name} <span class="tag ${TAG[i.tag][1]}">${TAG[i.tag][0]}</span></b><code>${i.size}</code><span class="w">${i.what}</span>`;
+function showPicked(i) { document.getElementById('picked').innerHTML = partHtml(i); }
+let hoverT = 0;
+function hover(e) {
+  const now = performance.now(); if (now - hoverT < 40) return; hoverT = now;
+  const i = hit(e)?.object.userData.info;
+  if (!i) { tip.style.opacity = 0; return; }
+  tip.innerHTML = partHtml(i);
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 310) + 'px'; tip.style.top = Math.min(e.clientY + 14, innerHeight - 150) + 'px'; tip.style.opacity = 1;
+}
+canvas.addEventListener('pointerleave', () => tip.style.opacity = 0);
+
+/* ============================== panel ============================== */
+const t = (k, v, tag) => `<tr><td>${k}</td><td>${v}${tag ? ` <span class="tag ${tag}">${TAG[tag][0]}</span>` : ''}</td></tr>`;
+const SPEC = [
+  {title:'Die', rows:[
+     ['Size', `${DIE_MM[0]} × ${DIE_MM[1]} mm`, 'a'], ['Ion tile blocks', `${NBX} × ${NBY} = ${NBX * NBY}`, 'a'],
+     ['Weights stored', `${(WEIGHTS_DIE / 1e9).toFixed(1)} billion, 16 levels each`, 's'],
+     ['Electron tile blocks', `${NEX} × ${NEY} = ${NEX * NEY}`, 'a'], ['Conversation held', '92,160 tokens (11 × 8,192)', 'a'],
+     ['Speed, one conversation', '8,600 tokens/s', 'a'], ['If attention went through a memory link', '≈ 600 tokens/s', 'a'],
+     ['All 11 conversations together', '95,000 tokens/s', 'a'],
+     ['Energy per token', '0.06 mJ weights + 0.05 mJ attention', 'a'], ['Full weight reload', '≈ 2 hours at 200 W of heat', 's'],
+     ['Table stacks', '517 hold exact numbers (90 MB)', 'a'], ['Link ports', '3 short + 1 long, 2 Tbit/s each', 'a']],
+   note:'<b>Two kinds of charge.</b> Ions hold what rarely changes: the weights, written hot and frozen when cool. Electrons hold what changes with every token: the conversation, written in nanoseconds and topped up three times a second. <b>How it scales:</b> add ion blocks for a bigger model, electron blocks for more or longer conversations.'},
+  {title:'Block', rows:[
+     ['Size', `${BW.toFixed(0)} × ${BD} µm`, 'a'], ['Tile stacks', `${NSX} × ${NSY} = ${NSX * NSY}`, 'a'], ['Weights', `${(WEIGHTS_BLOCK / 1e6).toFixed(0)} million`, 'a'],
+     ['Digital strip', `${CORE} µm wide`, 'a'], ['Adder bus', '32 stacks in a line add their currents', 'a'], ['Calibration', '1 gain + offset per result', 's']],
+   note:'<b>The block</b> is the repeating unit. Its digital strip makes the input pulses, applies the activation and passes results on. <b>Modules:</b> the same cells are arranged for different jobs. Matrix tiles multiply. The adder bus adds the tiles\' results as currents before anything is converted. Table stacks hold exact numbers at 3 bits per cell, read one row at a time. <b>Tested and left out:</b> logic gates and adders made of cells work, but the logic underneath is hundreds of times faster; exact sums, residue numbers, paired cells and checksum columns cost more than they return.'},
+  {title:'Tile stack', rows:[
+     ['Footprint', `${(SX1 - SX0).toFixed(1)} × ${(SY1 - SY0).toFixed(1)} µm`, 'a'], ['Height above silicon', `${TOP.toFixed(2)} µm`, 'a'],
+     ['Cell layers', `${NL}, read one at a time`, 'a'], ['Cells per layer', `${ROWS} × ${COLS}`, 's'], ['Weights', `${(WEIGHTS_STACK / 1e3).toFixed(0)} thousand`, 'a'],
+     ['Circuits underneath', 'fill 91% of the footprint', 'a'], ['Converters', '16 per 32 stacks, 150 µm² each', 'a'],
+     ['Reference columns', '8, averaged', 's'], ['Time per read', '270 ns', 'a'],
+     ['Error of one result', '≈ 8% of its typical size', 's'], ['Signal lost in the wires', '1.9% (worst column 2.5%)', 's']],
+   note:'<b>Why 8 layers can share one set of circuits:</b> a network runs its layers one after another, so matrices that are never needed at the same moment go on different layers of the same stack. <b>Adder bus:</b> the 32 stacks that feed one result put their column currents on shared sum lines, so one conversion replaces 32. Converters of about today\'s size now fit; before, they had to be 100 times smaller. <b>Reference columns:</b> eight are averaged, because one alone added as much noise and error as the column it is subtracted from. <b>What is left:</b> each result is off by about 8% of its typical size, from thermal noise and cell error.'},
+  {title:'Layers', rows:[
+     ['Cell layer height', '200 nm', 'a'], ['Staircase step', '200 nm per layer', 'a'], ['Thermal barrier', '600 nm', 'a'],
+     ['Rewrite temperature', '400 °C', 'p'], ['Heat to keep a stack hot', '0.11 W', 'a'], ['Logic wiring below it', 'reaches ≈ 145 °C', 'a'],
+     ['Hold time when cool', 'years (extrapolated)', 'p']],
+   note:'<b>The vault:</b> nitride above, below and between the layers keeps oxygen in. The copper shield stops fields from the logic reaching the ions. Each layer\'s lines reach further out than the layer below, so every contact drops straight down.'},
+  {title:'Cell', rows:[
+     ['Pitch', '60 nm', 'a'], ['Channel pillar', '16 nm across, 60 nm tall', 'a'], ['Around it', '5 nm electrolyte, 4 nm reservoir, 4 nm tunnel barrier', 'a'],
+     ['Materials', 'TaOx on zirconia', 'p'], ['Movable oxygen sites', '≈ 12,000', 'a'], ['Levels', '16, spaced 7× the counting noise', 's'],
+     ['Conductance', '2.5–100 nS', 'a'], ['Write', '≈ 4.6 V on the gate at 400 °C', 'a'], ['Write step', '0.8 ms', 'p'], ['Read', '0.2 V for 100 ns', 'a']],
+   note:'<b>Nobody has built this cell.</b> The materials and how they behave come from a much larger flat device. The pillar shape, the separate reservoir ring and the tunnel barrier are my design. Untick materials under Show to peel a cell apart.'}];
+const SPEC_E = [null,
+  {title:'Electron block', rows:[
+     ['Size', `${EBW.toFixed(0)} × ${BD} µm`, 'a'], ['Electron stacks', '16 × 16: 240 in use, 16 spare', 'a'],
+     ['Holds', '768 tokens of one conversation, for all 80 model layers', 'a'], ['Numbers kept per token', '163,840', 'p'],
+     ['For 8,192 tokens', '11 blocks, 1.8 mm²', 'a'], ['Same memory as SRAM', '188 mm², about 100 times more', 'p']],
+   note:'<b>Why the conversation needs its own tier:</b> every new token re-reads all of it, 1.3 GB at 8,192 tokens. Through a memory link that caps the chip near 600 tokens a second. Here the numbers never leave the arrays: each stack compares the query with its 256 tokens and mixes their values in place.'},
+  {title:'Electron stack', rows:[
+     ['Footprint', `${(EAX + 2 * STAIR).toFixed(1)} × ${(EAY + STAIR).toFixed(1)} µm`, 'a'], ['Height above silicon', `${TOP.toFixed(2)} µm`, 'a'],
+     ['Cell layers', `${NL}, one in use at a time`, 'a'], ['Cells per layer', `${EROWS} tokens × ${ECOLS}`, 'a'],
+     ['Columns', '128 key, trim, 128 value, reference', 'a'], ['Circuits underneath', 'fill 66% of the footprint', 'a'],
+     ['One attention query', '43 ns', 'a'], ['· score every token', '19 ns', 'a'], ['· find the top score', '4 ns', 'a'], ['· three ramps', '20 ns', 'a'],
+     ['Per model layer', '8 queries in a row, 370 ns', 'a'],
+     ['Find one token among 8,192', '100% right (software 100%)', 's'], ['Same, with 8 near-copies', '96% right (software 99%)', 's'],
+     ['Majority among ≈ 1,000 tokens', '96% right (software 97%)', 's'], ['That task, scores not bounded', '48% right (software 97%)', 's']],
+   note:'<b>Attention in three moves.</b> 1: query pulses on the key columns charge and then discharge each token row\'s capacitor; what is left is its score. 2: a falling ramp switches each token on for a time that grows exponentially with its score. 3: every value column collects current from the tokens that are on; a reference column collects the total, and the ratio is the answer. <b>What the model must do:</b> keep its scores within a fixed range (16 nats here), a known method called query-key normalisation. The chip then reads a score to about 0.2 nats, which every test task tolerates. A model whose scores grow freely fails when it has to weigh a thousand tokens evenly.'},
+  {title:'Electron layers', rows:[
+     ['Cell layer height', '285 nm', 'a'], ['Staircase step', '200 nm per layer', 'a'], ['Under the cells', 'no heater, no thermal barrier', 'a'],
+     ['Written at', 'operating temperature, under 10 ns', 'p'], ['Supply sag at the far end of a line', '7–11 mV', 'a'],
+     ['Its effect after a fixed trim', '≈ 0.4%', 'a'], ['Energy per token row per query', '0.1 pJ', 'a']],
+   note:'<b>Two crossings per layer.</b> Read lines below, write lines above, so writing a new token never disturbs a read. The cells are current sources, so the wire resistance that costs the ion tiles 1.9% of their signal shows up here only as a small, fixed gain pattern.'},
+  {title:'Electron cell', rows:[
+     ['Size', '120 × 60 nm', 'a'], ['Storage', '0.5 fF, ≈ 1,500 electrons full range', 'a'], ['Levels', '32 (5 bits)', 's'],
+     ['Error frozen into each write', '0.6% of range', 'a'], ['Write', 'under 10 ns', 'p'], ['Read current', 'up to 100 nA', 'a'],
+     ['Write transistor leak', '3 × 10⁻¹⁹ A per µm, room temperature', 'p'], ['Assumed at 85 °C', '100 times that', 'a'],
+     ['Drifts half a level in', '1.3 s at 85 °C (134 s at room temperature)', 'a'], ['Topped up every', '0.34 s, from a digital copy', 'a']],
+   note:'<b>Closer to proven than the ion cell.</b> Two-transistor cells with an oxide-semiconductor write transistor have been built, hold a bit for minutes and store 3 bits. Computing attention in them has been simulated at circuit level by another group, not built. The two-pillar vertical layout, 32 levels and the leak at 85 °C are my assumptions. Untick materials under Show to peel a cell apart.'}];
+const SPEC_SYS = {title:'System: six chips, one model', rows:[
+     ['Model', 'Llama 3.1 405B: 126 layers, 16,384 wide', 'p'], ['Chips', '6 in a ring, 21 layers each', 'a'],
+     ['What crosses a link', '16,384 numbers per token (131 kbit)', 'a'], ['One hop', '66 ns; all six are 0.2% of a token', 'a'],
+     ['Link energy', '0.3 pJ per bit, under 1 mW in all', 'p'],
+     ['Speed, one conversation', '4,400 tokens/s', 'a'], ['Conversation held', '337,920 tokens (41 × 8,192)', 'a'],
+     ['All 41 conversations together', '181,000 tokens/s at 59 W', 'a'], ['Energy per token', '0.33 mJ', 'a'],
+     ['1 trillion weights', '15 chips, 5,300 tokens/s', 'a'], ['10 trillion weights', '140 chips, 1,700 tokens/s', 'a'],
+     ['One slab of uncut wafer', '468 chips, 33 trillion weights', 'a']],
+   note:'<b>The rule:</b> cut the model only between layers, where it is a single list of numbers per token. Weights, column currents and conversation memory never leave a chip, so every chip calibrates itself and any chip can take any layers. <b>The layout:</b> two rows face each other, so every hop is under a millimetre and the last chip sits beside the first. <b>What sets the speed:</b> depth. A wider model needs more chips but no more time per layer, up to a width of about 35,000; beyond that a chip needs extra reads. <b>Not tested:</b> a trained model at this depth. In a stack of random layers the error grows slowly with depth: 14% of the stream at 80 layers, 16% at 126, 19% at 320.'};
+let shown = '';
+function showSpec(l) {
+  const sys = l === 's', e = !sys && l > 0 && inE(), id = l + (e ? 'e' : '');
+  if (id === shown) return; shown = id;
+  const S = sys ? SPEC_SYS : e ? SPEC_E[l] : SPEC[l];
+  document.getElementById('specTitle').textContent = S.title;
+  document.getElementById('spec').innerHTML = S.rows.map(r => t(...r)).join('');
+  document.getElementById('specNote').innerHTML = S.note;
+  document.querySelectorAll('.levels button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sys ? sys : !sys && +b.dataset.l === l && !!b.dataset.e === e));
+}
+document.querySelectorAll('.levels button').forEach(b => b.addEventListener('click', () => setView(b.dataset.sys ? SYSVIEW : (b.dataset.e ? EVIEWS : VIEWS)[+b.dataset.l])));
+const legend = document.getElementById('legend'), ex = document.getElementById('explode'), sl = document.getElementById('slice');
+legend.innerHTML = Object.entries(MATS).map(([k, m]) => `<label class="row" for="show-${k}"><input type="checkbox" id="show-${k}" data-k="${k}" checked><i style="background:#${m.c.toString(16).padStart(6, '0')}"></i><span>${m.label}</span></label>`).join('');
+const hidden = new Set();
+function refreshVis() { for (const o of pick) o.visible = !hidden.has(o.userData.key) && (!o.userData.cap || sl.checked); dirty = true; }
+legend.addEventListener('change', e => { hidden[e.target.checked ? 'delete' : 'add'](e.target.dataset.k); refreshVis(); });
+function setExplode(v) {
+  explode = v; const gap = Math.pow(v / 100, 1.6) * 1.4;
+  for (const o of exploders) o.position.z = o.userData.z0 + gap * o.userData.eg;
+  for (const L of labels) if (L.eg !== undefined) L.pos.z = L.z0 + gap * L.eg;
+  document.getElementById('exv').textContent = v ? `${(gap * 1000).toFixed(0)} nm apart` : 'off'; dirty = true;
+}
+function setSlice(on) { for (const m of [...Object.values(dmat), ...Object.values(emat)]) { m.clippingPlanes = on ? [m.userData.plane] : []; m.needsUpdate = true; } refreshVis(); }
+ex.addEventListener('input', () => setExplode(+ex.value));
+sl.addEventListener('change', () => setSlice(sl.checked));
+const col = document.getElementById('collapse'), panel = document.getElementById('panel');
+col.addEventListener('click', () => { const s = panel.classList.toggle('shut'); col.textContent = s ? 'Show' : 'Hide'; col.setAttribute('aria-expanded', !s); dirty = true; });
+
+/* ============================== frame ============================== */
+const scaleTxt = document.getElementById('scaleTxt'), bar = document.getElementById('bar'), v3 = new THREE.Vector3();
+let lastW = 0, lastH = 0, lastOff = '';
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (anim) {
+    const u = Math.min(1, (now - anim.t0) / anim.ms), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, a = anim.from, b = anim.to;
+    st.t.lerpVectors(a.t, b.t, a.d > b.d ? Math.min(1, e * 1.6) : Math.max(0, e * 1.6 - 0.6));     // aim first when diving in, last when pulling out
+    st.d = Math.exp(Math.log(a.d) + (Math.log(b.d) - Math.log(a.d)) * e); st.az = a.az + (b.az - a.az) * e; st.po = a.po + (b.po - a.po) * e;
+    if (u >= 1) anim = null; dirty = true;
+  }
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  // keep the model centred in the part of the screen the panel leaves free
+  const pr = panel.getBoundingClientRect(), wide = innerWidth > 720;
+  const ox = wide ? -Math.round((pr.right + 12) / 2) : 0, oy = wide ? 0 : Math.round((h - pr.top) / 2), off = ox + ',' + oy;
+  if (w !== lastW || h !== lastH || off !== lastOff) {
+    lastW = w; lastH = h; lastOff = off;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, ox, oy, w, h); dirty = true;
+  }
+  if (!dirty || !w || !h) return; dirty = false;
+  applyCam(); renderer.render(scene, cam); showSpec(st.d >= SYS_AT ? 's' : levelOf(st.d));
+  // scale bar
+  const pxPerUm = h / (2 * st.d * Math.tan(cam.fov * Math.PI / 360)); let L = Math.pow(10, Math.floor(Math.log10(130 / pxPerUm)));
+  for (const m of [5, 2]) if (L * m * pxPerUm <= 130) { L *= m; break; }
+  bar.style.width = L * pxPerUm + 'px';
+  scaleTxt.textContent = L >= 1000 ? L / 1000 + ' mm' : L >= 1 ? L + ' µm' : Math.round(L * 1000) + ' nm';
+  // labels
+  for (const lb of labels) {
+    let on = st.d >= lb.lo && st.d < lb.hi && lb.pos.distanceTo(st.t) < st.d * 4;   // not labels of a far-off part that happens to line up
+    if (on) { v3.copy(lb.pos).project(cam); on = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+      if (on) { lb.el.style.left = (v3.x + 1) / 2 * w + 'px'; lb.el.style.top = (1 - v3.y) / 2 * h + 'px'; } }
+    lb.el.style.display = on ? '' : 'none';
+  }
+}
+addEventListener('resize', () => dirty = true);
+
+/* keep the view through a page update */
+const hot = self.claude?.hot;
+const snap = () => ({t:st.t.toArray(), d:st.d, az:st.az, po:st.po, ex:explode, slice:sl.checked, off:[...hidden]});
+function start(s) {
+  if (s && s.t) { setView(s, true); ex.value = s.ex || 0; setExplode(+ex.value);
+    if (s.slice === false) { sl.checked = false; setSlice(false); }
+    for (const k of s.off || []) { const i = document.getElementById('show-' + k); if (i) { i.checked = false; hidden.add(k); } }
+    refreshVis(); }
+  else setView(VIEWS[0], true);
+  requestAnimationFrame(frame);
+}
+hot?.snapshot?.(snap);
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+</script>
+</body>
+</html>

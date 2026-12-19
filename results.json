@@ -1,0 +1,214 @@
+{
+ "budget_um2": 64.0,
+ "physics": [
+  {
+   "side_nm": 100,
+   "ions": 139200,
+   "open_loop_bits": 6.48,
+   "verified_bits": 8.9,
+   "verified_levels": 1024
+  },
+  {
+   "side_nm": 20,
+   "ions": 5568,
+   "open_loop_bits": 4.24,
+   "verified_bits": 8.9,
+   "verified_levels": 1024
+  },
+  {
+   "side_nm": 5,
+   "ions": 348,
+   "open_loop_bits": 2.44,
+   "verified_bits": 8.43,
+   "verified_levels": 349
+  }
+ ],
+ "chips": [
+  {
+   "name": "SRAM-8b (N2, digital)",
+   "kind": "digital baseline",
+   "hidden": 6,
+   "weights": 444,
+   "cells": 3657,
+   "count_bits_per_cell": 1.0,
+   "species_bits_per_cell": 0.0,
+   "total_bits": 3657,
+   "float_acc": 0.6362,
+   "acc": {
+    "fresh": 0.6355,
+    "1 day": 0.6355,
+    "1 year": 0.6355
+   },
+   "acc_std": {
+    "fresh": 0.0229,
+    "1 day": 0.0229,
+    "1 year": 0.0229
+   }
+  },
+  {
+   "name": "SRAM-4b (N2, digital)",
+   "kind": "digital baseline",
+   "hidden": 12,
+   "weights": 888,
+   "cells": 3657,
+   "count_bits_per_cell": 1.0,
+   "species_bits_per_cell": 0.0,
+   "total_bits": 3657,
+   "float_acc": 0.8976,
+   "acc": {
+    "fresh": 0.8423,
+    "1 day": 0.8423,
+    "1 year": 0.8423
+   },
+   "acc_std": {
+    "fresh": 0.0038,
+    "1 day": 0.0038,
+    "1 year": 0.0038
+   }
+  },
+  {
+   "name": "ION-PAIR (2 cells/weight)",
+   "kind": "ion count",
+   "hidden": 43,
+   "weights": 3182,
+   "cells": 6400,
+   "count_bits_per_cell": 4.69,
+   "species_bits_per_cell": 0.0,
+   "total_bits": 30042,
+   "float_acc": 0.9769,
+   "acc": {
+    "fresh": 0.9749,
+    "1 day": 0.9747,
+    "1 year": 0.9674
+   },
+   "acc_std": {
+    "fresh": 0.0015,
+    "1 day": 0.0021,
+    "1 year": 0.0017
+   }
+  },
+  {
+   "name": "ION-REF (1 cell + reference column)",
+   "kind": "ion count",
+   "hidden": 86,
+   "weights": 6364,
+   "cells": 6400,
+   "count_bits_per_cell": 4.69,
+   "species_bits_per_cell": 0.0,
+   "total_bits": 30042,
+   "float_acc": 0.9793,
+   "acc": {
+    "fresh": 0.9781,
+    "1 day": 0.9787,
+    "1 year": 0.9773
+   },
+   "acc_std": {
+    "fresh": 0.0007,
+    "1 day": 0.0006,
+    "1 year": 0.0001
+   }
+  },
+  {
+   "name": "ION-REF+CONSERVE (row shares one reservoir)",
+   "kind": "ion count",
+   "hidden": 86,
+   "weights": 6364,
+   "cells": 6400,
+   "count_bits_per_cell": 4.69,
+   "species_bits_per_cell": 0.0,
+   "total_bits": 30042,
+   "float_acc": 0.98,
+   "acc": {
+    "fresh": 0.9788,
+    "1 day": 0.9782,
+    "1 year": 0.9767
+   },
+   "acc_std": {
+    "fresh": 0.0004,
+    "1 day": 0.0005,
+    "1 year": 0.001
+   }
+  },
+  {
+   "name": "ION-IDENT (shared reservoir)",
+   "kind": "ion count x species",
+   "hidden": 86,
+   "weights": 6364,
+   "cells": 6400,
+   "count_bits_per_cell": 4.69,
+   "species_bits_per_cell": 1.58,
+   "total_bits": 40185,
+   "float_acc": 0.9793,
+   "acc": {
+    "fresh": 0.979,
+    "1 day": 0.3898,
+    "1 year": 0.1058
+   },
+   "acc_std": {
+    "fresh": 0.0004,
+    "1 day": 0.057,
+    "1 year": 0.0
+   },
+   "total_bits_by_time": {
+    "fresh": 40185,
+    "1 day": 40185,
+    "1 year": 30042
+   }
+  },
+  {
+   "name": "ION-IDENT (selective reservoirs)",
+   "kind": "ion count x species",
+   "hidden": 86,
+   "weights": 6364,
+   "cells": 6400,
+   "count_bits_per_cell": 4.69,
+   "species_bits_per_cell": 1.58,
+   "total_bits": 40185,
+   "float_acc": 0.9793,
+   "acc": {
+    "fresh": 0.979,
+    "1 day": 0.9788,
+    "1 year": 0.974
+   },
+   "acc_std": {
+    "fresh": 0.0004,
+    "1 day": 0.0004,
+    "1 year": 0.0019
+   },
+   "total_bits_by_time": {
+    "fresh": 40185,
+    "1 day": 40185,
+    "1 year": 40185
+   }
+  },
+  {
+   "name": "ION-STACK8 (pairs, 20 nm, 8 layers)",
+   "kind": "ion count",
+   "hidden": 2162,
+   "weights": 159988,
+   "cells": 320000,
+   "count_bits_per_cell": 4.69,
+   "species_bits_per_cell": 0.0,
+   "total_bits": 1502079,
+   "float_acc": 0.9859,
+   "acc": {
+    "fresh": 0.9856,
+    "1 day": 0.9857,
+    "1 year": 0.9848
+   },
+   "acc_std": {
+    "fresh": 0.0005,
+    "1 day": 0.0006,
+    "1 year": 0.0001
+   }
+  }
+ ],
+ "emf_read_disturb": {
+  "ions_in_cell": 139200,
+  "dc_read_ions_moved": 514981,
+  "dc_fraction_of_cell": 3.7,
+  "cap_read_ions_moved": 936,
+  "cap_reads_to_move_1pct": 1.5
+ },
+ "johnson_sigma_cell": 0.0005056438872771436
+}

@@ -1,0 +1,70 @@
+{
+ "cell": "oxide",
+ "wires": true,
+ "tiles": 4,
+ "array_um2": 2621.4400000000005,
+ "bits_per_cell": 6.1771891275848185,
+ "weights": 136192,
+ "steps": [
+  {
+   "label": "program model A",
+   "acc": null,
+   "time": "45 s",
+   "pulses": "2,496,868",
+   "passes": 12,
+   "heater": "9.3 J"
+  },
+  {
+   "label": "run, fresh",
+   "acc": 0.962
+  },
+  {
+   "label": "after 30 days at 85 C, no refresh (recalibrated)",
+   "acc": 0.963
+  },
+  {
+   "label": "after 1 year at 85 C, no refresh (recalibrated)",
+   "acc": 0.963
+  },
+  {
+   "label": "after 10 years at 85 C, no refresh (recalibrated)",
+   "acc": 0.963
+  },
+  {
+   "label": "refresh, then run",
+   "acc": 0.964,
+   "time": "11 s",
+   "pulses": "246,634",
+   "drift_before": "0.21 steps"
+  },
+  {
+   "label": "swap in model B (software 97.8%)",
+   "acc": 0.965,
+   "time": "1 minutes",
+   "heater": "12.4 J"
+  }
+ ],
+ "per_inference": {
+  "energy_j": 1.1329861808069736e-09,
+  "adc_j": 1.0107999999999999e-09,
+  "cell_j": 1.2218618080697366e-10,
+  "time_s": 2.1999999999999998e-07,
+  "conversions": 532.0
+ },
+ "sram": {
+  "bits": 149796.57142857145,
+  "weight_bits": 1,
+  "hidden": 563,
+  "acc": 0.936
+ },
+ "meter": {
+  "mvms": 25536,
+  "conversions": 3396288,
+  "adc_j": 6.4529472000000015e-06,
+  "cell_j": 7.810664633641545e-07,
+  "cell_reads": 9474048,
+  "write_pulses": 5704549,
+  "write_s": 116.06880000000001,
+  "heater_j": 23.961057361920002
+ }
+}

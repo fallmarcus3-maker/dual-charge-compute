@@ -1,0 +1,53 @@
+What one chip brings
+   weights it can hold beside its own tables      70.60 billion
+   token rows of conversation memory               59.0 million (one row = one token, one head, one layer)
+   link ports                                      3 short + 1 long, 2048 Gbit/s each, 0.39 mm of die edge each, 1.6 mm2 in all = 10% of the digital band
+   widest model one chip reads in 4 reads a layer  hidden 35,505 (5 reads: 50,212); wider ones take more passes
+   a port running flat out                         0.61 W
+   sum line settling time by length                32 stacks 0.2 ns, 112 stacks 2.2 ns, 128 stacks 2.8 ns, 384 stacks 25.3 ns   -> at most 128 stacks (32,768 inputs) per line
+
+One slab (215 mm square of an uncut wafer): 26 x 18 = 468 chips, 33.0 trillion weights; one double row = 52 chips, 3.67 trillion
+
+Models
+   model             weights  chips  layers per chip  reads  tok/s one  memory, tokens   hops  hop ns hop time %  bits/hop
+   Llama 3 70B          71 B      1      80    80.00      4      8,631          92,160      1      34       0.03    65,664
+   Llama 3.1 405B      406 B      6     126    21.00      4      4,412         337,920      6      66       0.17   131,200
+   1 trillion          1.0 T     15     130     8.67      4      5,272         245,760     15      98       0.78   196,736
+   10 trillion         9.9 T    140     320     2.29      5      1,734         399,360    140     194       4.71   393,344
+   100 trillion       99.9 T   1416     456     0.32     26        188       1,413,120  1,416     514      36.74 1,048,704
+
+   with conversations of 8,192 tokens
+   model            conversations  tok/s all  mJ/token  weights attention    links   watts  W/chip
+   Llama 3 70B                 11     94,946      0.10     0.06      0.05  0.00002     9.6    9.60
+   Llama 3.1 405B              41    180,909      0.33     0.28      0.05  0.00024    59.1    9.85
+   1 trillion                  30    158,161      0.75     0.65      0.09  0.00089   118.1    7.87
+   10 trillion                 48     83,210      6.78     6.39      0.37  0.01652   563.9    4.03
+   100 trillion               172     32,297     64.55    62.63      0.73  1.20046  2084.9    1.47
+
+   with conversations of 131,072 tokens
+   model            conversations  tok/s all  mJ/token  weights attention    links   watts  W/chip
+   Llama 3 70B                  0          0      0.77     0.06      0.71  0.00002     0.0    0.00
+   Llama 3.1 405B               2      8,825      1.05     0.28      0.77  0.00024     9.2    1.54
+   1 trillion                   1      5,272      2.15     0.65      1.50  0.00089    11.4    0.76
+   10 trillion                  3      5,201     11.63     6.39      5.22  0.01652    60.5    0.43
+   100 trillion                10      1,878     74.07    62.63     10.24  1.20046   139.1    0.10
+
+   wide models
+   Llama 3 70B     hidden   8,192: sum-line groups per result 1 (hidden-wide inputs), 1 (mlp-wide inputs); widest read needs 7,168 stacks at once, 4 reads a layer; reading a prompt 345,258 tokens/s, 23 Gbit/s on the busiest link
+   Llama 3.1 405B  hidden  16,384: sum-line groups per result 1 (hidden-wide inputs), 2 (mlp-wide inputs); widest read needs 26,624 stacks at once, 4 reads a layer; reading a prompt 277,982 tokens/s, 36 Gbit/s on the busiest link
+   1 trillion      hidden  24,576: sum-line groups per result 1 (hidden-wide inputs), 3 (mlp-wide inputs); widest read needs 64,512 stacks at once, 4 reads a layer; reading a prompt 342,682 tokens/s, 67 Gbit/s on the busiest link
+   10 trillion     hidden  49,152: sum-line groups per result 2 (hidden-wide inputs), 6 (mlp-wide inputs); widest read needs 258,048 stacks at once, 5 reads a layer; reading a prompt 346,709 tokens/s, 136 Gbit/s on the busiest link
+   100 trillion    hidden 131,072: sum-line groups per result 4 (hidden-wide inputs), 14 (mlp-wide inputs); widest read needs 1,835,008 stacks at once, 26 reads a layer; reading a prompt 278,282 tokens/s, 1021 Gbit/s on the busiest link
+
+   what a wrong cut would cost: one list between layers is 66 kbit (Llama 3 70B), 131 kbit (Llama 3.1 405B), 197 kbit (1 trillion); one layer of weights is 3.4 to 31 Gbit
+
+   reload: every chip writes its own weights, 1.9 hours whatever the size of the system; all at once that is 0.2 kW (Llama 3 70B), 1.2 kW (Llama 3.1 405B), 3.0 kW (1 trillion), 28.0 kW (10 trillion), 283.2 kW (100 trillion)
+
+   link errors at 1 in 10^15 bits: one every 2 hours (Llama 3.1 405B), 0.1 hours (10 trillion); each list carries a check and is sent again
+   between slabs or boards: 4.63 pJ per bit, 5 ns per metre
+
+Does the error pile up with depth? Random layers, every matrix result off by a share of its typical size (57 s)
+   layers:                   1      20      80     126     320     456     912
+    8.4% per result:      2.1%    8.5%   13.8%   15.8%   19.3%   20.5%   23.1%   (how far the stream ends from the exact one)
+   11.2% per result:      2.8%   11.3%   18.4%   21.0%   25.6%   27.2%   30.6%   (how far the stream ends from the exact one)
+   per-result error that keeps 320 layers where 80 are today: 6.0%   (modules.py: 7.0% at a 200 ns read, 6.1% at 400 ns)

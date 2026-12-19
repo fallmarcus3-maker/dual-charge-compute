@@ -1,0 +1,95 @@
+<svg viewBox='0 0 760 286' role='img' aria-label='One block repeats from a 60 nm cell to a row of chips' fontSize='13'>
+<text data-claude-text-id='title' x='24' y='28' fontSize='15' fontWeight='600' fill='var(--cds-text-primary)'>One block repeats from a 60 nm cell to a row of chips</text>
+<g data-claude-anchor='steps' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.5'>
+<path d='M194 100l8 7l-8 7'/>
+<path d='M376 100l8 7l-8 7'/>
+<path d='M558 100l8 7l-8 7'/>
+</g>
+<g data-claude-anchor='cell'>
+<rect x='24' y='46' width='166' height='122' rx='8' fill='none' stroke='var(--cds-chart-grid)' strokeWidth='1.25'/>
+<line x1='52' y1='66' x2='162' y2='66' stroke='var(--cds-chart-axis)' strokeWidth='2'/>
+<line x1='52' y1='148' x2='162' y2='148' stroke='var(--cds-chart-axis)' strokeWidth='2'/>
+<rect x='97' y='66' width='20' height='82' fill='var(--cds-chart-categorical-2)' fillOpacity='0.18' stroke='var(--cds-chart-categorical-2)' strokeWidth='2'/>
+<circle cx='104' cy='82' r='2.5' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='111' cy='98' r='2.5' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='103' cy='114' r='2.5' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='110' cy='130' r='2.5' fill='var(--cds-chart-categorical-2)'/>
+<rect x='89' y='80' width='8' height='54' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' strokeWidth='1'/>
+<rect x='117' y='80' width='8' height='54' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' strokeWidth='1'/>
+<rect x='71' y='80' width='18' height='54' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='125' y='80' width='18' height='54' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<text data-claude-text-id='cell-name' x='24' y='190' fontWeight='600' fill='var(--cds-text-primary)'>Cell, 60 nm pitch</text>
+<text data-claude-text-id='cell-a' x='24' y='208' fontSize='11.5' fill='var(--cds-text-secondary)'>Ion count in a 16 nm pillar</text>
+<text data-claude-text-id='cell-b' x='24' y='224' fontSize='11.5' fill='var(--cds-text-secondary)'>sets its conductance:</text>
+<text data-claude-text-id='cell-c' x='24' y='240' fontSize='11.5' fill='var(--cds-text-secondary)'>16 levels, 2.5 to 100 nS</text>
+</g>
+<g data-claude-anchor='stack'>
+<rect x='206' y='46' width='166' height='122' rx='8' fill='none' stroke='var(--cds-chart-grid)' strokeWidth='1.25'/>
+<rect x='239' y='58' width='100' height='7' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-2)' strokeWidth='1'/>
+<rect x='239' y='68' width='100' height='7' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-2)' strokeWidth='1'/>
+<rect x='239' y='78' width='100' height='7' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-2)' strokeWidth='1'/>
+<rect x='239' y='88' width='100' height='7' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-2)' strokeWidth='1'/>
+<rect x='239' y='98' width='100' height='7' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-2)' strokeWidth='1'/>
+<rect x='239' y='108' width='100' height='7' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-2)' strokeWidth='1'/>
+<rect x='239' y='118' width='100' height='7' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-2)' strokeWidth='1'/>
+<rect x='239' y='128' width='100' height='7' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-2)' strokeWidth='1'/>
+<rect x='231' y='141' width='116' height='16' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<text data-claude-text-id='stack-name' x='206' y='190' fontWeight='600' fill='var(--cds-text-primary)'>Stack, 19.6 × 17.5 µm</text>
+<text data-claude-text-id='stack-a' x='206' y='208' fontSize='11.5' fill='var(--cds-text-secondary)'>8 layers of 256 × 265 cells</text>
+<text data-claude-text-id='stack-b' x='206' y='224' fontSize='11.5' fill='var(--cds-text-secondary)'>over their own circuits:</text>
+<text data-claude-text-id='stack-c' x='206' y='240' fontSize='11.5' fill='var(--cds-text-secondary)'>524,288 weights</text>
+</g>
+<g data-claude-anchor='die'>
+<rect x='388' y='46' width='166' height='122' rx='8' fill='none' stroke='var(--cds-chart-grid)' strokeWidth='1.25'/>
+<rect x='433' y='52' width='76' height='110' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='436' y='55' width='70' height='62' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3'/>
+<rect x='436' y='120' width='70' height='24' fill='var(--cds-chart-categorical-1)' fillOpacity='0.3'/>
+<rect x='436' y='147' width='70' height='12' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' strokeWidth='1'/>
+<text data-claude-text-id='die-name' x='388' y='190' fontWeight='600' fill='var(--cds-text-primary)'>Die, 8.1 × 11.8 mm</text>
+<text data-claude-text-id='die-a' x='388' y='208' fontSize='11.5' fill='var(--cds-text-secondary)'>Ions: 70.9 billion weights</text>
+<text data-claude-text-id='die-b' x='388' y='224' fontSize='11.5' fill='var(--cds-text-secondary)'>Electrons: 92,160 tokens</text>
+<text data-claude-text-id='die-c' x='388' y='240' fontSize='11.5' fill='var(--cds-text-secondary)'>Logic band and link ports</text>
+</g>
+<g data-claude-anchor='system'>
+<rect x='570' y='46' width='166' height='122' rx='8' fill='none' stroke='var(--cds-chart-grid)' strokeWidth='1.25'/>
+<rect x='596' y='56' width='34' height='44' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='636' y='56' width='34' height='44' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='676' y='56' width='34' height='44' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='596' y='114' width='34' height='44' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='636' y='114' width='34' height='44' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='676' y='114' width='34' height='44' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='598' y='58' width='30' height='24' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3'/>
+<rect x='638' y='58' width='30' height='24' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3'/>
+<rect x='678' y='58' width='30' height='24' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3'/>
+<rect x='598' y='132' width='30' height='24' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3'/>
+<rect x='638' y='132' width='30' height='24' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3'/>
+<rect x='678' y='132' width='30' height='24' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3'/>
+<rect x='598' y='84' width='30' height='7' fill='var(--cds-chart-categorical-1)' fillOpacity='0.3'/>
+<rect x='638' y='84' width='30' height='7' fill='var(--cds-chart-categorical-1)' fillOpacity='0.3'/>
+<rect x='678' y='84' width='30' height='7' fill='var(--cds-chart-categorical-1)' fillOpacity='0.3'/>
+<rect x='598' y='123' width='30' height='7' fill='var(--cds-chart-categorical-1)' fillOpacity='0.3'/>
+<rect x='638' y='123' width='30' height='7' fill='var(--cds-chart-categorical-1)' fillOpacity='0.3'/>
+<rect x='678' y='123' width='30' height='7' fill='var(--cds-chart-categorical-1)' fillOpacity='0.3'/>
+<g fill='none' stroke='var(--cds-chart-categorical-1)' strokeWidth='2'>
+<path d='M630 96H636'/>
+<path d='M670 96H676'/>
+<path d='M630 118H636'/>
+<path d='M670 118H676'/>
+<path d='M613 100V114'/>
+<path d='M653 100V114'/>
+<path d='M693 100V114'/>
+</g>
+<text data-claude-text-id='system-name' x='570' y='190' fontWeight='600' fill='var(--cds-text-primary)'>System</text>
+<text data-claude-text-id='system-a' x='570' y='208' fontSize='11.5' fill='var(--cds-text-secondary)'>Chips in two facing rows,</text>
+<text data-claude-text-id='system-b' x='570' y='224' fontSize='11.5' fill='var(--cds-text-secondary)'>model cut between layers:</text>
+<text data-claude-text-id='system-c' x='570' y='240' fontSize='11.5' fill='var(--cds-text-secondary)'>6 chips hold 405 billion</text>
+</g>
+<g data-claude-anchor='key'>
+<rect x='24' y='260' width='12' height='12' fill='var(--cds-chart-categorical-2)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-2)' strokeWidth='1'/>
+<text data-claude-text-id='key-ions' x='42' y='270' fontSize='11.5' fill='var(--cds-text-secondary)'>ion cells: the weights</text>
+<rect x='190' y='260' width='12' height='12' fill='var(--cds-chart-categorical-1)' fillOpacity='0.3' stroke='var(--cds-chart-categorical-1)' strokeWidth='1'/>
+<text data-claude-text-id='key-electrons' x='208' y='270' fontSize='11.5' fill='var(--cds-text-secondary)'>electron cells and links: the conversation</text>
+<rect x='452' y='260' width='12' height='12' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' strokeWidth='1'/>
+<text data-claude-text-id='key-logic' x='470' y='270' fontSize='11.5' fill='var(--cds-text-secondary)'>ordinary logic</text>
+</g>
+</svg>

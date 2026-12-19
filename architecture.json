@@ -1,0 +1,956 @@
+{
+ "geometry": {
+  "active_um": [
+   15.900000000000004,
+   15.360000000000003
+  ],
+  "footprint_um": [
+   19.100000000000005,
+   16.96
+  ],
+  "footprint_um2": 323.93600000000004,
+  "stack_pitch_um": [
+   19.6,
+   17.5
+  ],
+  "block_um": [
+   353.6,
+   280.0
+  ],
+  "die_mm": [
+   8.079200000000002,
+   9.019999999999998
+  ],
+  "die_mm2": 72.874384,
+  "layer_h_nm": 200.0,
+  "stack_cells_h_um": 1.6000000000000003,
+  "weights_stack": 524288,
+  "weights_block": 134217728,
+  "weights_die": 70866960384,
+  "stacks": 135168,
+  "tile_layers": 1081344
+ },
+ "cell": {
+  "pillar_nm3": 12063.715789784805,
+  "mobile_sites": 12063.715789784805,
+  "reservoir_nm3": 14325.662500369455,
+  "outer_diameter_nm": 42.0,
+  "gate_gap_nm": 12.0,
+  "channel_s_per_cm_at_top": 0.2984155182973038,
+  "g_range_ns": [
+   2.5,
+   100.0
+  ],
+  "levels": 16,
+  "bits": 4.0,
+  "count_noise_pct": 0.9104570254933991,
+  "level_spacing_pct": 6.666666666666667,
+  "spacing_over_noise": 7.322329862910152
+ },
+ "wires": {
+  "ohm_per_segment": 8.333333333333332,
+  "row_line_ohm": 2208.333333333333,
+  "estimate_loss_pct": 1.931555555555555,
+  "solved_loss_pct": 1.9125270054240584,
+  "worst_column_loss_pct": 2.4536867423573745,
+  "column_full_scale_ua": 5.12,
+  "thermal_noise_pct_of_full": 0.022250576685600685,
+  "converter_step_pct": 0.390625,
+  "typical_column_signal_na": 18.72,
+  "thermal_noise_na": 1.1392295263027552,
+  "thermal_noise_pct_of_typical": 6.454783039876734,
+  "thermal_noise_pct_of_typical_one_reference": 8.606377386502313
+ },
+ "speed": {
+  "read_ns": 270.0,
+  "reads_in_sequence": 320,
+  "token_us": 86.4,
+  "tokens_per_s_one_stream": 11574.074074074075,
+  "conversions_per_token": 6853888,
+  "conversions_per_token_before_bus": 278986752,
+  "times_fewer_conversions": 40.70488925409928,
+  "converter_mj_per_token": 0.0130223872,
+  "converter_mj_per_token_before_bus": 0.5300748288,
+  "buffer_mj_per_token": 0.03438673919999999,
+  "bus_amplifier_mj_per_token": 0.003426944,
+  "cell_mj_per_token": 0.00484257562624,
+  "analog_mj_per_token": 0.05567864602623999,
+  "analog_w_one_stream": 0.6444287734518517,
+  "converter_w_one_stream": 0.15072207407407406,
+  "streams_interleaved": 40,
+  "tokens_per_s_all_streams": 462962.962962963,
+  "converter_w_all_streams": 6.028882962962962,
+  "mac_per_s_one_stream": 820219448888888.9
+ },
+ "heat": {
+  "lines": 6216,
+  "down_w": 0.020792043243243255,
+  "lines_w": 0.06827399232748738,
+  "side_w": 0.014539392000000003,
+  "up_w": 0.008887503111229662,
+  "per_hot_stack_w": 0.11249293068196028,
+  "logic_wiring_top_c": 144.59459459459458,
+  "warmup_us": 2.188384554545862,
+  "warmup_uj": 0.24617779200000015,
+  "program_s_per_layer": 11.25,
+  "hot_s_per_stack": 90.0,
+  "stacks_hot_at_once": 1777.8894974781967,
+  "reload_mj": 1.3684900008977285,
+  "reload_hours_at_budget": 1.9006805568024008,
+  "heat_budget_w": 200.0
+ },
+ "isolation": {
+  "cell_charge_fc": 3.865214539047052,
+  "hot_seconds_per_stack": 90.0,
+  "no_barrier_seconds_to_half_level": 0.10666666666666665,
+  "ionic_resistance_hot_ohm": 20697428096636.41,
+  "barrier_seconds_to_half_level": 3177881.09954262,
+  "barrier_write_a_per_cm2": 0.0011903405572755417,
+  "barrier_write_field_mv_per_cm": 9.589520002605282,
+  "gate_write_volts": 4.5837905612453245,
+  "half_select_current_ratio": 2.74242963775794e-12,
+  "electrolyte_seconds_to_half_level": {
+   "3 nm": 0.0015188761822127865,
+   "4 nm": 5.664130471082507,
+   "5 nm": 19802.289331469325,
+   "6 nm": 66461293.25205898
+  }
+ },
+ "budget": {
+  "items": [
+   {
+    "name": "Converters (8-bit), 16 per 32 stacks",
+    "count": 0.5,
+    "each_um2": 150.0,
+    "um2": 75.0,
+    "note": "about today's size"
+   },
+   {
+    "name": "Column buffers",
+    "count": 265,
+    "each_um2": 0.03,
+    "um2": 7.949999999999999,
+    "note": "hold each column line still and pass its current to the sum line"
+   },
+   {
+    "name": "Sum-line switches",
+    "count": 265,
+    "each_um2": 0.01,
+    "um2": 2.65,
+    "note": "cut the sum lines so that a group is 32 or 112 stacks long"
+   },
+   {
+    "name": "Sum-line amplifiers, hold capacitors",
+    "count": 8.0625,
+    "each_um2": 1.0,
+    "um2": 8.0625,
+    "note": "one per sum line per group: collects the total and holds it until a converter is free"
+   },
+   {
+    "name": "Row buffers",
+    "count": 256,
+    "each_um2": 0.02,
+    "um2": 5.12,
+    "note": "input pulses come from the block strip, shared by all stacks in line"
+   },
+   {
+    "name": "Row layer-select switches",
+    "count": 2048,
+    "each_um2": 0.01,
+    "um2": 20.48,
+    "note": ""
+   },
+   {
+    "name": "Column layer-select switches",
+    "count": 2120,
+    "each_um2": 0.01,
+    "um2": 21.2,
+    "note": ""
+   },
+   {
+    "name": "Gate write drivers (5 V)",
+    "count": 256,
+    "each_um2": 0.15,
+    "um2": 38.4,
+    "note": "used only during a reload"
+   },
+   {
+    "name": "Gate layer-select switches (5 V)",
+    "count": 2048,
+    "each_um2": 0.05,
+    "um2": 102.4,
+    "note": "high-voltage devices are larger"
+   },
+   {
+    "name": "Heater switch",
+    "count": 1,
+    "each_um2": 5.0,
+    "um2": 5.0,
+    "note": ""
+   },
+   {
+    "name": "Tile control and timing",
+    "count": 1,
+    "each_um2": 10.0,
+    "um2": 10.0,
+    "note": ""
+   }
+  ],
+  "used_um2": 296.2625,
+  "footprint_um2": 323.93600000000004,
+  "fill_pct": 91.45710881161709,
+  "converters_per_stack": 0.5,
+  "converter_um2": 150.0,
+  "converter_um2_that_fills_the_footprint": 205.3470000000001,
+  "before_bus": {
+   "converters_per_stack": 16,
+   "converter_um2": 1.5,
+   "fill_pct": 79.768843228292,
+   "fill_pct_with_todays_converters": 813.247061147881
+  }
+ },
+ "modules": {
+  "bus": {
+   "sum_lines_per_group": 258,
+   "converters_per_group": 16,
+   "reference_columns": 8,
+   "8192_inputs": {
+    "stacks": 32,
+    "line_mm": 0.56,
+    "line_ohm": 1568.0,
+    "line_ff": 112.0,
+    "settle_ns": 0.175616
+   },
+   "28672_inputs": {
+    "stacks": 112,
+    "line_mm": 1.96,
+    "line_ohm": 5488.0,
+    "line_ff": 392.00000000000006,
+    "settle_ns": 2.1512960000000003
+   },
+   "conversions_per_token": 6853888,
+   "conversions_per_token_before": 278986752,
+   "times_fewer": 40.70488925409928
+  },
+  "table": {
+   "levels": 8,
+   "bits_per_cell": 3.0,
+   "row_read_us": 25.599999999999998,
+   "correction_numbers_mb": 27.382784,
+   "trim_numbers_mb": 62.91456,
+   "stacks": 517,
+   "spare_stacks_on_die": 600,
+   "mm2": 0.177331,
+   "as_2nm_memory_mm2": 18.96007223097113,
+   "mb_per_s_per_stack": 3.75,
+   "model_weights_billion": 70.552387584
+  },
+  "sim": {
+   "bus": {
+    "rows": {
+     "as built: every tile converted (8 bits), added digitally": 11.191931491418636,
+     "adder bus: currents added first, one 8-bit conversion": 11.170817781424129,
+     "adder bus, 6-bit conversion": 12.053520993352098,
+     "adder bus, 5-bit conversion": 14.698054801211647,
+     "adder bus, 10-bit conversion": 11.113499737787723,
+     "adder bus, 2 reference columns": 9.520168088407152,
+     "adder bus, 4 reference columns": 8.701372974329754,
+     "adder bus, 8 reference columns": 8.38068676390905,
+     "adder bus, read for 200 ns": 9.273721603713987,
+     "adder bus, read for 400 ns": 8.147324897209796,
+     "adder bus, 200 ns and 2 reference columns": 7.896654568889158,
+     "adder bus, 200 ns and 8 reference columns": 6.959071798279072,
+     "adder bus, 400 ns and 8 reference columns": 6.139396709314844,
+     "parts: no thermal noise, perfect converter (cells and wires only)": 6.612975092318889,
+     "parts: same, every tile corrected on its own": 6.609188823403252,
+     "parts: thermal noise only": 8.52309385097338,
+     "parts: thermal noise only, 8 reference columns": 6.533350623490398,
+     "parts: 8-bit converter only, on the bus": 1.2108485116045453,
+     "parts: 8-bit converters only, one per tile column": 1.2791667894936634,
+     "parts: stored cell error only": 6.441593820410008,
+     "inputs all positive: as built": 10.540091131709826,
+     "inputs all positive: adder bus": 10.595272516544291,
+     "112 tiles (28,672 inputs): as built": 11.667990392928605,
+     "112 tiles (28,672 inputs): adder bus": 11.644816292628636,
+     "112 tiles (28,672 inputs): adder bus, 8 reference columns": 8.652694220512872
+    },
+    "typical_column_signal_na": 18.72,
+    "column_thermal_noise_na": 1.1390847417353989,
+    "column_full_scale_na": 5120.0,
+    "level_step_error_pct": 9.622504486493764
+   },
+   "toy": {
+    "software": 0.9824,
+    "rows": [
+     {
+      "g_top_ns": 1000.0,
+      "t_read_ns": 100.0,
+      "as_built": 0.9827333333333333,
+      "bus": 0.9814666666666666,
+      "bus_8_references": 0.9819999999999999
+     },
+     {
+      "g_top_ns": 100.0,
+      "t_read_ns": 100.0,
+      "as_built": 0.9796666666666667,
+      "bus": 0.9793333333333334,
+      "bus_8_references": 0.9794666666666667
+     },
+     {
+      "g_top_ns": 100.0,
+      "t_read_ns": 200.0,
+      "as_built": 0.9815333333333335,
+      "bus": 0.9806666666666667,
+      "bus_8_references": 0.9806
+     },
+     {
+      "g_top_ns": 100.0,
+      "t_read_ns": 400.0,
+      "as_built": 0.9821333333333332,
+      "bus": 0.9812666666666666,
+      "bus_8_references": 0.9815333333333333
+     }
+    ]
+   },
+   "table": {
+    "rows": [
+     {
+      "levels": 2,
+      "read_us": 0.09999999999999999,
+      "p_wrong": 8.935846394999472e-10
+     },
+     {
+      "levels": 2,
+      "read_us": 0.39999999999999997,
+      "p_wrong": 1.5165514227258114e-32
+     },
+     {
+      "levels": 2,
+      "read_us": 1.5999999999999999,
+      "p_wrong": 4.898060794304526e-109
+     },
+     {
+      "levels": 2,
+      "read_us": 6.3999999999999995,
+      "p_wrong": 4.0418036301373227e-289
+     },
+     {
+      "levels": 2,
+      "read_us": 25.599999999999998,
+      "p_wrong": 0.0
+     },
+     {
+      "levels": 4,
+      "read_us": 0.09999999999999999,
+      "p_wrong": 0.0336940516751365
+     },
+     {
+      "levels": 4,
+      "read_us": 0.39999999999999997,
+      "p_wrong": 6.100915066171271e-05
+     },
+     {
+      "levels": 4,
+      "read_us": 1.5999999999999999,
+      "p_wrong": 1.1496245305166244e-13
+     },
+     {
+      "levels": 4,
+      "read_us": 6.3999999999999995,
+      "p_wrong": 7.329723817509812e-34
+     },
+     {
+      "levels": 4,
+      "read_us": 25.599999999999998,
+      "p_wrong": 3.263047280426512e-57
+     },
+     {
+      "levels": 8,
+      "read_us": 0.09999999999999999,
+      "p_wrong": 0.34133718513301353
+     },
+     {
+      "levels": 8,
+      "read_us": 0.39999999999999997,
+      "p_wrong": 0.07986006077476775
+     },
+     {
+      "levels": 8,
+      "read_us": 1.5999999999999999,
+      "p_wrong": 0.0013584203102615167
+     },
+     {
+      "levels": 8,
+      "read_us": 6.3999999999999995,
+      "p_wrong": 1.855529249094405e-07
+     },
+     {
+      "levels": 8,
+      "read_us": 25.599999999999998,
+      "p_wrong": 7.727144528987425e-12
+     },
+     {
+      "levels": 16,
+      "read_us": 0.09999999999999999,
+      "p_wrong": 0.6453452396251658
+     },
+     {
+      "levels": 16,
+      "read_us": 0.39999999999999997,
+      "p_wrong": 0.40373418946298817
+     },
+     {
+      "levels": 16,
+      "read_us": 1.5999999999999999,
+      "p_wrong": 0.13098221919588182
+     },
+     {
+      "levels": 16,
+      "read_us": 6.3999999999999995,
+      "p_wrong": 0.014499613900539002
+     },
+     {
+      "levels": 16,
+      "read_us": 25.599999999999998,
+      "p_wrong": 0.0013584418292340564
+     }
+    ],
+    "levels": 8,
+    "bits_per_cell": 3.0,
+    "read_us": 25.599999999999998,
+    "p_wrong": 7.727144528987425e-12,
+    "calibration_mb": 27.382784,
+    "trim_mb": 62.91456,
+    "stacks": 517,
+    "share_of_stacks_pct": 0.38248697916666663,
+    "mm2": 0.17371199999999998,
+    "sram_mm2_at_38_mbit": 18.96007223097113,
+    "read_whole_table_s_one_stack": 0.0524288,
+    "results_per_layer": 83968,
+    "mb_per_s_per_stack": 3.75,
+    "spare_stacks": 600
+   },
+   "gates": {
+    "rows": [
+     {
+      "inputs": 3,
+      "floor": 1.2569184031175045e-111,
+      "read_ns": 3.4736377005333043
+     },
+     {
+      "inputs": 5,
+      "floor": 7.408090378060056e-68,
+      "read_ns": 6.2386256084659975
+     },
+     {
+      "inputs": 9,
+      "floor": 1.2673947610222632e-38,
+      "read_ns": 13.292375579801863
+     },
+     {
+      "inputs": 17,
+      "floor": 2.292925897202144e-21,
+      "read_ns": 39.68972230586746
+     },
+     {
+      "inputs": 31,
+      "floor": 1.534517084035549e-12,
+      "read_ns": null
+     },
+     {
+      "inputs": 63,
+      "floor": 4.979739134887479e-07,
+      "read_ns": null
+     },
+     {
+      "inputs": 127,
+      "floor": 0.0002846554712418736,
+      "read_ns": null
+     },
+     {
+      "inputs": 255,
+      "floor": 0.007512277804392939,
+      "read_ns": null
+     }
+    ],
+    "logic_gate_ps": 10.0,
+    "logic_majority3_um2": 0.04,
+    "comparator_um2": 0.5,
+    "largest_exact_fan_in": 17
+   },
+   "exact": {
+    "rows": [
+     {
+      "read_ns": 100.0,
+      "rows_at_once": 20,
+      "reads_per_product": 56,
+      "time_vs_analog": 56.0
+     },
+     {
+      "read_ns": 400.0,
+      "rows_at_once": 51,
+      "reads_per_product": 24,
+      "time_vs_analog": 96.0
+     },
+     {
+      "read_ns": 1600.0,
+      "rows_at_once": 58,
+      "reads_per_product": 24,
+      "time_vs_analog": 384.0
+     }
+    ],
+    "cells_per_weight": 4
+   },
+   "residue": [
+    {
+     "modulus": 3,
+     "error_of_one_product": 0.03641828101973597,
+     "cells_per_exact_sum": 3
+    },
+    {
+     "modulus": 4,
+     "error_of_one_product": 0.08194113229440593,
+     "cells_per_exact_sum": 0
+    },
+    {
+     "modulus": 5,
+     "error_of_one_product": 0.14567312407894387,
+     "cells_per_exact_sum": 0
+    },
+    {
+     "modulus": 7,
+     "error_of_one_product": 0.3277645291776237,
+     "cells_per_exact_sum": 0
+    },
+    {
+     "modulus": 16,
+     "error_of_one_product": 2.048528307360148,
+     "cells_per_exact_sum": 0
+    }
+   ],
+   "pair": {
+    "weight_error_one_cell_pct": 10.644993775214234,
+    "weight_error_pair_pct": 0.8098807405589764,
+    "toy_chip_accuracy_16_levels": 0.961,
+    "toy_chip_accuracy_100_levels": 0.953,
+    "weights_on_die_billion": 35.433480192
+   },
+   "checksum": {
+    "per_read_signal_over_noise": 0.010030668335169505,
+    "reads_with_a_sum_per_row": 248473.60860755938,
+    "reads_without": 4939130733.957007,
+    "seconds_with": 2.6162277882563645,
+    "hours_without": 14.445856877498501,
+    "sums_needed_billion": 0.276824064,
+    "direct_self_test_ms_per_stack": 6.553599999999999
+   }
+  }
+ },
+ "compare": {
+  "gbit": 283.467841536,
+  "gbyte": 35.433480192,
+  "gbit_per_mm2_die": 3.889814581979862,
+  "weights_per_um2_active": 2146.750524109014,
+  "sram_n2_mm2_cells_only": 4960.68722688,
+  "nand_gbit_per_mm2_from_memory": 25.0
+ },
+ "context": {
+  "numbers_per_token": 163840,
+  "context_tokens": 8192,
+  "context_gb": 1.34217728,
+  "read_tb_per_s_at_ion_speed": 15.53445925925926,
+  "digital_band_mm2": 15.5584,
+  "on_die_memory_mb": 16.669714285714285,
+  "on_die_context_tokens": 101.74386160714286,
+  "tokens_per_s_one_memory_link": 596.0464477539062
+ },
+ "electron": {
+  "cell": {
+   "cell_nm": [
+    120.00000000000001,
+    60.00000000000001
+   ],
+   "layer_h_nm": 285.0,
+   "c_from_geometry_ff": 0.49655584970823585,
+   "c_used_in_sim_ff": 0.5,
+   "electrons_full_swing": 1560.5493133583022,
+   "write_noise_pct": 0.6289025361691587,
+   "levels_at_4_sigma": 40,
+   "levels": 32,
+   "leak_a_at_85c": 3.0000000000000002e-18,
+   "hold_s_half_level": 1.3440860215053765,
+   "hold_s_room_temperature": 134.40860215053766,
+   "score_line_noise_mv": 1.1287157156107408
+  },
+  "geometry": {
+   "active_um": [
+    30.960000000000004,
+    15.360000000000003
+   ],
+   "footprint_um": [
+    34.16,
+    16.96
+   ],
+   "footprint_um2": 579.3536,
+   "stack_pitch_um": [
+    34.7,
+    17.5
+   ],
+   "stack_cells_h_um": 2.2800000000000002,
+   "block_um": [
+    595.2,
+    280.0
+   ],
+   "band_mm": [
+    7.1424,
+    2.7999999999999994
+   ],
+   "band_mm2": 19.99872,
+   "die_with_memory_mm": [
+    8.079200000000002,
+    11.819999999999997
+   ],
+   "die_with_memory_mm2": 95.496144,
+   "die_growth_pct": 31.042128603104203
+  },
+  "capacity": {
+   "numbers_per_token": 163840,
+   "rows_per_token": 640,
+   "tokens_per_block": 768,
+   "blocks": 120,
+   "stacks": 30720,
+   "tokens_on_die": 92160,
+   "conversations_of_8192": 11.25,
+   "blocks_per_8192": 11,
+   "cells": 16231956480,
+   "mm2_per_8192_tokens": 1.777664,
+   "sram_mm2_per_8192_tokens_8bit": 187.90481920000002,
+   "cells_per_um2_active": 1111.1111111111109,
+   "times_denser_than_sram": 105.70322580645163
+  },
+  "speed": {
+   "score_capacitor_ff": 48.0,
+   "score_charge_fc": 15.36,
+   "score_electrons": 95880.14981273409,
+   "charge_units_per_pass": 17.0,
+   "key_pulse_longest_ns": 9.03529411764706,
+   "key_pulse_step_ps": 143.4173669467787,
+   "score_ns": 19.07058823529412,
+   "find_top_ns": 4.0,
+   "ramps_ns": 19.900000000000002,
+   "ramp_reach_nats": 12.311621143518215,
+   "query_ns": 43.47058823529412,
+   "queries_in_sequence": 8,
+   "attention_ns_per_layer": 367.764705882353,
+   "layer_ns": 1447.7647058823532,
+   "token_us": 115.82117647058826,
+   "tokens_per_s_one_stream": 8633.999674955305,
+   "tokens_per_s_without_attention": 11574.074074074075,
+   "tokens_per_s_through_memory_link": 596.0464477539062,
+   "times_faster_than_memory_link": 14.485447749065493,
+   "streams_by_memory": 11,
+   "tokens_per_s_all_streams": 94973.99642450835,
+   "prompt_tokens_per_s": 345359.98699821223
+  },
+  "energy": {
+   "row_reads_per_token": 41943040,
+   "rows_uj": 4.194304,
+   "conversions_per_token": 21795840,
+   "converters_uj": 41.412096,
+   "total_uj": 45.6064,
+   "watts_one_stream": 0.3937656427758816,
+   "ion_converters_uj": 13.0223872,
+   "ion_analog_uj": 55.67864602623999
+  },
+  "refresh": {
+   "refresh_every_s": 0.3360215053763441,
+   "droop_at_refresh_pct_of_range": 0.4032258064516129,
+   "copy_gb_per_8192_tokens": 0.8388608,
+   "refresh_gb_per_s": 2.4964497407999997,
+   "share_of_one_memory_link_pct": 0.31205621759999996,
+   "new_token_bytes": 102400.0,
+   "park_or_restore_ms": 1.0485760000000002,
+   "row_writes_per_stack_per_s": 6094.847999999999,
+   "stack_busy_refreshing_pct": 0.006094847999999999
+  },
+  "sag": {
+   "value_row_far_end_mv": 10.400625,
+   "key_column_far_end_mv": 14.894545454545453,
+   "value_gain_error_far_end_pct": 8.320500000000001,
+   "key_gain_error_far_end_pct": 11.915636363636361,
+   "left_after_fixed_trim_pct": 0.4304523636363636,
+   "key_side_after_trim_and_averaging_pct": 0.05380654545454545,
+   "capacitor_mismatch_used_in_sim_pct": 0.3,
+   "pass_mismatch_used_in_sim_pct": 0.3
+  },
+  "needs": {
+   "score_bound_nats": 16.0,
+   "sharpest_one_in_8192": 1084.7302881479336,
+   "sharpest_one_in_all_tokens": 96.4204700575941,
+   "bound_for_1000_to_1_over_all_tokens": 18.339036754911856,
+   "token_rows_on_die": 62914560,
+   "trim_table_mb": 62.91456
+  },
+  "budget": {
+   "items": [
+    {
+     "name": "Score capacitor (48 fF per row)",
+     "count": 256,
+     "each_um2": 0.17,
+     "um2": 43.52,
+     "note": "same high-k film as the cells, four plates deep"
+    },
+    {
+     "name": "Turn-round switches",
+     "count": 1024,
+     "each_um2": 0.01,
+     "um2": 10.24,
+     "note": "put the capacitor on the score line either way round"
+    },
+    {
+     "name": "Comparators with offset cancelling",
+     "count": 256,
+     "each_um2": 0.5,
+     "um2": 128.0,
+     "note": "no measured comparator this small holds 1 mV"
+    },
+    {
+     "name": "Row drive and write-line drivers",
+     "count": 256,
+     "each_um2": 0.15,
+     "um2": 38.4,
+     "note": ""
+    },
+    {
+     "name": "Row layer-select switches",
+     "count": 6144,
+     "each_um2": 0.01,
+     "um2": 61.44,
+     "note": "score line, drive line, write line"
+    },
+    {
+     "name": "Key column pulse buffers",
+     "count": 129,
+     "each_um2": 0.02,
+     "um2": 2.58,
+     "note": "pulses come from the block strip"
+    },
+    {
+     "name": "Value column capacitors (3 ramps)",
+     "count": 129,
+     "each_um2": 0.3,
+     "um2": 38.699999999999996,
+     "note": ""
+    },
+    {
+     "name": "Column layer-select switches",
+     "count": 4128,
+     "each_um2": 0.01,
+     "um2": 41.28,
+     "note": "read line and write line"
+    },
+    {
+     "name": "Converters (8-bit)",
+     "count": 4,
+     "each_um2": 1.5,
+     "um2": 6.0,
+     "note": "same assumed size as under the ion stacks"
+    },
+    {
+     "name": "Tile control and timing",
+     "count": 1,
+     "each_um2": 10.0,
+     "um2": 10.0,
+     "note": ""
+    }
+   ],
+   "used_um2": 380.15999999999997,
+   "footprint_um2": 579.3536,
+   "fill_pct": 65.61795766868454
+  },
+  "sim": {
+   "headline": {
+    "model trained the usual way": {
+     "lookup": {
+      "software": 0.9778645833333334,
+      "chip": 0.9733072916666666,
+      "weight_error": 0.01819419952031846,
+      "output_match": 0.9891270237664381,
+      "n": 512.0,
+      "token0_share": 9.4494984990135e-06,
+      "cap_max": 15.788671080271405,
+      "score_span_nats": 38.58156077067057,
+      "score_noise_nats": 0.44095171491305035,
+      "software_runs": [
+       0.93359375,
+       1.0,
+       1.0
+      ],
+      "chip_runs": [
+       0.919921875,
+       1.0,
+       1.0
+      ]
+     },
+     "confusable lookup": {
+      "software": 0.8502604166666666,
+      "chip": 0.814453125,
+      "weight_error": 0.12280114740133286,
+      "output_match": 0.9543866813182831,
+      "n": 512.0,
+      "token0_share": 4.347293485393114e-09,
+      "cap_max": 15.04102602005005,
+      "score_span_nats": 49.132581075032554,
+      "score_noise_nats": 0.6087873379389445,
+      "software_runs": [
+       0.849609375,
+       0.837890625,
+       0.86328125
+      ],
+      "chip_runs": [
+       0.8203125,
+       0.806640625,
+       0.81640625
+      ]
+     },
+     "group majority": {
+      "software": 0.9654947916666666,
+      "chip": 0.4765625,
+      "weight_error": 0.45949678619702655,
+      "output_match": 0.6189595262209574,
+      "n": 512.0,
+      "token0_share": 0.0001296723265795663,
+      "cap_max": 15.302115043004354,
+      "score_span_nats": 94.63270060221355,
+      "score_noise_nats": 1.2278571128845215,
+      "software_runs": [
+       0.9765625,
+       0.953125,
+       0.966796875
+      ],
+      "chip_runs": [
+       0.427734375,
+       0.470703125,
+       0.53125
+      ]
+     }
+    },
+    "model with scores bounded at 16 nats": {
+     "lookup": {
+      "software": 1.0,
+      "chip": 1.0,
+      "weight_error": 0.012757096783995317,
+      "output_match": 0.9952781697114309,
+      "n": 512.0,
+      "token0_share": 7.590169925760411e-06,
+      "cap_max": 15.298504988352455,
+      "score_span_nats": 15.171140352884928,
+      "score_noise_nats": 0.22696190079053244,
+      "software_runs": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "chip_runs": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "confusable lookup": {
+      "software": 0.9908854166666666,
+      "chip": 0.9641927083333334,
+      "weight_error": 0.08509056859960158,
+      "output_match": 0.9820743029316267,
+      "n": 512.0,
+      "token0_share": 4.703939628332894e-06,
+      "cap_max": 14.88343022664388,
+      "score_span_nats": 13.70177173614502,
+      "score_noise_nats": 0.22294025619824728,
+      "software_runs": [
+       0.986328125,
+       0.9921875,
+       0.994140625
+      ],
+      "chip_runs": [
+       0.958984375,
+       0.96875,
+       0.96484375
+      ]
+     },
+     "group majority": {
+      "software": 0.9739583333333334,
+      "chip": 0.9641927083333334,
+      "weight_error": 0.08499530330300331,
+      "output_match": 0.953391756862402,
+      "n": 512.0,
+      "token0_share": 0.00013208285319403026,
+      "cap_max": 14.872236680984495,
+      "score_span_nats": 13.940800348917643,
+      "score_noise_nats": 0.21702110767364502,
+      "software_runs": [
+       0.98046875,
+       0.970703125,
+       0.970703125
+      ],
+      "chip_runs": [
+       0.97265625,
+       0.966796875,
+       0.953125
+      ]
+     }
+    }
+   },
+   "tolerance": {
+    "model trained the usual way": {
+     "0": 0.970703125,
+     "0.1": 0.970703125,
+     "0.2": 0.970703125,
+     "0.3": 0.966796875,
+     "0.5": 0.947265625,
+     "0.75": 0.87109375,
+     "1.0": 0.677734375
+    },
+    "model with scores bounded at 16 nats": {
+     "0": 0.9765625,
+     "0.1": 0.97265625,
+     "0.2": 0.970703125,
+     "0.3": 0.966796875,
+     "0.5": 0.943359375,
+     "0.75": 0.8671875,
+     "1.0": 0.677734375
+    }
+   },
+   "loud": {
+    "share of attention the quiet tokens should get": {
+     "0": 0.9960736233430604,
+     "4": 0.8229894638061523,
+     "6": 0.38658126195271814,
+     "8": 0.07866501808166504,
+     "10": 0.011425872643788693
+    },
+    "one 8-bit ramp: 6.2 nats, 26 ns": {
+     "0": 0.09252643585205078,
+     "4": 0.10589540501435597,
+     "6": 0.17136797805627188,
+     "8": 0.07858323802550633,
+     "10": 0.011413423654933771
+    },
+    "2 8-bit ramps: 12.5 nats, 51 ns": {
+     "0": 0.09047430753707886,
+     "4": 0.10934359083573024,
+     "6": 0.11945145577192307,
+     "8": 0.01837872589627902,
+     "10": 0.0028308467008173466
+    },
+    "3 6-bit ramps: 12.3 nats, 19 ns": {
+     "0": 0.08807979772488277,
+     "4": 0.10067552328109741,
+     "6": 0.06574662029743195,
+     "8": 0.017438380668560665,
+     "10": 0.0027395987417548895
+    }
+   }
+  }
+ }
+}

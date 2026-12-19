@@ -1,0 +1,229 @@
+{
+ "thermal": {
+  "kt_j": 4.9447943935e-21,
+  "column_noise_na": 1.1390847417353989,
+  "typical_result_na": 18.72,
+  "thermal_error_pct": 6.453962702141247,
+  "thermal_error_one_reference_pct": 8.605283602854998,
+  "energy_per_weight_j": 1.8449999999999997e-17,
+  "energy_per_weight_kt": 3731.1965941906046,
+  "bound_kt_times_error_squared": 15.541789940828403,
+  "bound_j": {
+   "at this design's error": 1.845e-17,
+   "1%": 7.685095576436298e-16,
+   "0.1%": 7.6850955764363e-14
+  },
+  "single_cell_snr": 201.11334005177685,
+  "single_cell_bits": 7.651864970016889,
+  "landauer_j": 3.42747029230315e-21,
+  "energy_per_weight_in_landauer_units": 5382.978823020575,
+  "dial": {
+   "0.2 V, 100 ns": {
+    "thermal_error_pct": 6.453962702141247,
+    "cell_energy_times": 1.0
+   },
+   "0.2 V, 200 ns": {
+    "thermal_error_pct": 4.563640792209131,
+    "cell_energy_times": 2.0
+   },
+   "0.2 V, 400 ns": {
+    "thermal_error_pct": 3.2269813510706236,
+    "cell_energy_times": 4.0
+   },
+   "0.4 V, 100 ns": {
+    "thermal_error_pct": 3.2269813510706236,
+    "cell_energy_times": 4.0
+   },
+   "1.0 V, 100 ns": {
+    "thermal_error_pct": 1.2907925404282494,
+    "cell_energy_times": 25.0
+   }
+  }
+ },
+ "counting": {
+  "mobile_ions": 12063.715789784805,
+  "scatter_pct": 0.9104570254933994,
+  "margin_sigmas": 7.322329862910152,
+  "levels": 16,
+  "levels_formula": "sqrt(N) / margin + 1",
+  "result_error_pct": 4.828427525289871,
+  "by_pitch": {
+   "120 nm": {
+    "ions": 48254.86315913922,
+    "scatter_pct": 0.4552285127466997,
+    "levels_at_same_margin": 30,
+    "result_error_pct": 2.4142137626449354,
+    "weights_per_um2": 536.6876310272537
+   },
+   "60 nm": {
+    "ions": 12063.715789784805,
+    "scatter_pct": 0.9104570254933994,
+    "levels_at_same_margin": 15,
+    "result_error_pct": 4.828427525289871,
+    "weights_per_um2": 2146.750524109015
+   },
+   "30 nm": {
+    "ions": 3015.928947446201,
+    "scatter_pct": 1.8209140509867987,
+    "levels_at_same_margin": 8,
+    "result_error_pct": 9.656855050579741,
+    "weights_per_um2": 8587.00209643606
+   },
+   "15 nm": {
+    "ions": 753.9822368615503,
+    "scatter_pct": 3.6418281019735974,
+    "levels_at_same_margin": 4,
+    "result_error_pct": 19.313710101159483,
+    "weights_per_um2": 34348.00838574424
+   }
+  }
+ },
+ "budget": {
+  "parts_pct": {
+   "thermal": 6.453962702141247,
+   "stored": 4.828427525289871,
+   "converter": 1.2108485116045453,
+   "wires": 1.4957635590178084
+  },
+  "root_sum_square_pct": 8.286785243394919,
+  "simulated_pct": 8.38068676390905,
+  "rounding_to_16_levels_pct": 9.622504486493764,
+  "slow_noise_what_if": {
+   "0.5% of each cell's conductance": {
+    "adds_pct": 1.4807848400775685,
+    "result_error_pct": 8.510501417505546
+   },
+   "1% of each cell's conductance": {
+    "adds_pct": 2.961569680155137,
+    "result_error_pct": 8.88857725427273
+   },
+   "3% of each cell's conductance": {
+    "adds_pct": 8.884709040465411,
+    "result_error_pct": 12.213679436127679
+   }
+  }
+ },
+ "wires": {
+  "formula": "loss = (2/3) x ohm per segment x mean conductance x rows x columns",
+  "ohm_per_segment": 8.333333333333332,
+  "solved_loss_pct": 1.9125270054240584,
+  "by_tile": {
+   "128 x 128": 0.4664888888888888,
+   "256 x 256": 1.8659555555555551,
+   "512 x 512": 7.463822222222221,
+   "1024 x 1024": 29.855288888888882
+  },
+  "by_conductance": {
+   "10 nS top": 0.18659555555555554,
+   "100 nS top": 1.8659555555555551,
+   "1000 nS top": 18.659555555555553
+  },
+  "largest_tile_for_5pct": 419
+ },
+ "converters": {
+  "assumed_j": 1.9e-12,
+  "assumed_ns": 10.0,
+  "walden_fj_per_step": 7.421875,
+  "thermal_floor_j": 3.2573596631040002e-15,
+  "times_above_floor": 583.2945073647329,
+  "published_fit_j": 8.655360000000001e-13,
+  "area_um2": 150.0,
+  "conversions_per_token": 6853888,
+  "mj_per_token": 0.0130223872,
+  "free_um2_under_32_stacks": 3285.5520000000015,
+  "options": {
+   "assumed in the design": {
+    "um2": 150.0,
+    "ns_per_sample": 10.0,
+    "effective_bits": 8.0,
+    "pj_per_sample": 1.9,
+    "fit_under_32_stacks": 16,
+    "conversion_ns_per_read": 170.0,
+    "read_ns": 270.0,
+    "tokens_per_s": 8633.999674955307,
+    "converter_mj_per_token": 0.0130223872,
+    "result_error_pct": 8.38068676390905
+   },
+   "Yonar 2023, 5 nm, smallest published": {
+    "um2": 313,
+    "ns_per_sample": 0.8,
+    "effective_bits": 6.24,
+    "pj_per_sample": 1.52,
+    "fit_under_32_stacks": 10,
+    "conversion_ns_per_read": 20.8,
+    "read_ns": 120.8,
+    "tokens_per_s": 14689.210861029696,
+    "converter_mj_per_token": 0.01041790976,
+    "result_error_pct": 9.525550328781987
+   },
+   "Kull 2017, 14 nm, smallest with 8 effective bits": {
+    "um2": 1600,
+    "ns_per_sample": 0.6666666666666666,
+    "effective_bits": 8.03,
+    "pj_per_sample": 4.61,
+    "fit_under_32_stacks": 2,
+    "conversion_ns_per_read": 86.0,
+    "read_ns": 186.0,
+    "tokens_per_s": 11243.386243386243,
+    "converter_mj_per_token": 0.031596423680000006,
+    "result_error_pct": 8.38068676390905
+   }
+  }
+ },
+ "holding": {
+  "activation_ev": 1.1,
+  "slower_at_85c_than_400c": 17511555.11967106,
+  "write_step_s": 0.0008,
+  "same_step_at_85c_hours": 3.891456693260236,
+  "relax_time_400c_days": 9.491221581029905,
+  "relax_time_85c_years": 455012.7600982358,
+  "half_level_85c_years": 15167.092003274527,
+  "by_activation_ev": {
+   "0.6 eV": 7.735386104639908,
+   "0.8 eV": 160.49079415368246,
+   "1.0 eV": 3329.8008217882934,
+   "1.1 eV": 15167.092003274527
+  },
+  "hot_neighbour_s_without_barrier": 0.10666666666666665,
+  "hot_neighbour_s_with_barrier": 3177881.09954262,
+  "electrolyte_hold_s": {
+   "3 nm": 0.0015188761822127865,
+   "4 nm": 5.664130471082507,
+   "5 nm": 19802.289331469325,
+   "6 nm": 66461293.25205898
+  },
+  "hot_s_per_stack": 90.0
+ },
+ "charge": {
+  "capacitor_ff": 0.5,
+  "electrons": 1560.5493133583022,
+  "ktc_noise_mv": 3.144771658960313,
+  "swing_v": 0.5000552434456929,
+  "noise_pct_of_swing": 0.6288848482601388,
+  "levels_at_4_sigma": 39,
+  "levels_used": 32,
+  "capacitor_for_twice_the_levels_ff": 2.0,
+  "hold_s": 1.3440860215053765,
+  "leak_a": 3.0000000000000002e-18,
+  "electrons_per_s_leaking": 18.724522945966644
+ },
+ "speed": {
+  "read_ns": 270.0,
+  "integrate_ns": 100.0,
+  "convert_ns": 170.0,
+  "attention_ns": 367.764705882353,
+  "layer_ns": 1447.7647058823532,
+  "layer_ns_if_every_line_had_a_converter": 807.7647058823529,
+  "tokens_per_s": 8633.999674955305,
+  "tokens_per_s_if_every_line_had_a_converter": 15474.80337896883
+ },
+ "digital": {
+  "multiply_adds_per_token": 70552387584,
+  "mj_per_token_45nm": 16.227049144320002,
+  "analog_mj_per_token": 0.05567864602623999,
+  "attention_mj_per_token": 0.0456064,
+  "times_less_than_45nm_logic": 291.4411592672816,
+  "analog_fj_per_multiply_add": 0.7891815987084595,
+  "not_counted": "digital core, input pulse distribution, clocks, links, the conversation copy in ordinary memory"
+ }
+}

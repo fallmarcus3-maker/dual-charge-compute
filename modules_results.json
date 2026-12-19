@@ -1,0 +1,300 @@
+{
+ "bus": {
+  "rows": {
+   "as built: every tile converted (8 bits), added digitally": 11.191931491418636,
+   "adder bus: currents added first, one 8-bit conversion": 11.170817781424129,
+   "adder bus, 6-bit conversion": 12.053520993352098,
+   "adder bus, 5-bit conversion": 14.698054801211647,
+   "adder bus, 10-bit conversion": 11.113499737787723,
+   "adder bus, 2 reference columns": 9.520168088407152,
+   "adder bus, 4 reference columns": 8.701372974329754,
+   "adder bus, 8 reference columns": 8.38068676390905,
+   "adder bus, read for 200 ns": 9.273721603713987,
+   "adder bus, read for 400 ns": 8.147324897209796,
+   "adder bus, 200 ns and 2 reference columns": 7.896654568889158,
+   "adder bus, 200 ns and 8 reference columns": 6.959071798279072,
+   "adder bus, 400 ns and 8 reference columns": 6.139396709314844,
+   "parts: no thermal noise, perfect converter (cells and wires only)": 6.612975092318889,
+   "parts: same, every tile corrected on its own": 6.609188823403252,
+   "parts: thermal noise only": 8.52309385097338,
+   "parts: thermal noise only, 8 reference columns": 6.533350623490398,
+   "parts: 8-bit converter only, on the bus": 1.2108485116045453,
+   "parts: 8-bit converters only, one per tile column": 1.2791667894936634,
+   "parts: stored cell error only": 6.441593820410008,
+   "inputs all positive: as built": 10.540091131709826,
+   "inputs all positive: adder bus": 10.595272516544291,
+   "112 tiles (28,672 inputs): as built": 11.667990392928605,
+   "112 tiles (28,672 inputs): adder bus": 11.644816292628636,
+   "112 tiles (28,672 inputs): adder bus, 8 reference columns": 8.652694220512872
+  },
+  "typical_column_signal_na": 18.72,
+  "column_thermal_noise_na": 1.1390847417353989,
+  "column_full_scale_na": 5120.0,
+  "level_step_error_pct": 9.622504486493764
+ },
+ "toy": {
+  "software": 0.9824,
+  "rows": [
+   {
+    "g_top_ns": 1000.0,
+    "t_read_ns": 100.0,
+    "as_built": 0.9827333333333333,
+    "bus": 0.9814666666666666,
+    "bus_8_references": 0.9819999999999999
+   },
+   {
+    "g_top_ns": 100.0,
+    "t_read_ns": 100.0,
+    "as_built": 0.9796666666666667,
+    "bus": 0.9793333333333334,
+    "bus_8_references": 0.9794666666666667
+   },
+   {
+    "g_top_ns": 100.0,
+    "t_read_ns": 200.0,
+    "as_built": 0.9815333333333335,
+    "bus": 0.9806666666666667,
+    "bus_8_references": 0.9806
+   },
+   {
+    "g_top_ns": 100.0,
+    "t_read_ns": 400.0,
+    "as_built": 0.9821333333333332,
+    "bus": 0.9812666666666666,
+    "bus_8_references": 0.9815333333333333
+   }
+  ]
+ },
+ "table": {
+  "rows": [
+   {
+    "levels": 2,
+    "read_us": 0.09999999999999999,
+    "p_wrong": 8.935846394999472e-10
+   },
+   {
+    "levels": 2,
+    "read_us": 0.39999999999999997,
+    "p_wrong": 1.5165514227258114e-32
+   },
+   {
+    "levels": 2,
+    "read_us": 1.5999999999999999,
+    "p_wrong": 4.898060794304526e-109
+   },
+   {
+    "levels": 2,
+    "read_us": 6.3999999999999995,
+    "p_wrong": 4.0418036301373227e-289
+   },
+   {
+    "levels": 2,
+    "read_us": 25.599999999999998,
+    "p_wrong": 0.0
+   },
+   {
+    "levels": 4,
+    "read_us": 0.09999999999999999,
+    "p_wrong": 0.0336940516751365
+   },
+   {
+    "levels": 4,
+    "read_us": 0.39999999999999997,
+    "p_wrong": 6.100915066171271e-05
+   },
+   {
+    "levels": 4,
+    "read_us": 1.5999999999999999,
+    "p_wrong": 1.1496245305166244e-13
+   },
+   {
+    "levels": 4,
+    "read_us": 6.3999999999999995,
+    "p_wrong": 7.329723817509812e-34
+   },
+   {
+    "levels": 4,
+    "read_us": 25.599999999999998,
+    "p_wrong": 3.263047280426512e-57
+   },
+   {
+    "levels": 8,
+    "read_us": 0.09999999999999999,
+    "p_wrong": 0.34133718513301353
+   },
+   {
+    "levels": 8,
+    "read_us": 0.39999999999999997,
+    "p_wrong": 0.07986006077476775
+   },
+   {
+    "levels": 8,
+    "read_us": 1.5999999999999999,
+    "p_wrong": 0.0013584203102615167
+   },
+   {
+    "levels": 8,
+    "read_us": 6.3999999999999995,
+    "p_wrong": 1.855529249094405e-07
+   },
+   {
+    "levels": 8,
+    "read_us": 25.599999999999998,
+    "p_wrong": 7.727144528987425e-12
+   },
+   {
+    "levels": 16,
+    "read_us": 0.09999999999999999,
+    "p_wrong": 0.6453452396251658
+   },
+   {
+    "levels": 16,
+    "read_us": 0.39999999999999997,
+    "p_wrong": 0.40373418946298817
+   },
+   {
+    "levels": 16,
+    "read_us": 1.5999999999999999,
+    "p_wrong": 0.13098221919588182
+   },
+   {
+    "levels": 16,
+    "read_us": 6.3999999999999995,
+    "p_wrong": 0.014499613900539002
+   },
+   {
+    "levels": 16,
+    "read_us": 25.599999999999998,
+    "p_wrong": 0.0013584418292340564
+   }
+  ],
+  "levels": 8,
+  "bits_per_cell": 3.0,
+  "read_us": 25.599999999999998,
+  "p_wrong": 7.727144528987425e-12,
+  "calibration_mb": 27.382784,
+  "trim_mb": 62.91456,
+  "stacks": 517,
+  "share_of_stacks_pct": 0.38248697916666663,
+  "mm2": 0.17371199999999998,
+  "sram_mm2_at_38_mbit": 18.96007223097113,
+  "read_whole_table_s_one_stack": 0.0524288,
+  "results_per_layer": 83968,
+  "mb_per_s_per_stack": 3.75,
+  "spare_stacks": 600
+ },
+ "gates": {
+  "rows": [
+   {
+    "inputs": 3,
+    "floor": 1.2569184031175045e-111,
+    "read_ns": 3.4736377005333043
+   },
+   {
+    "inputs": 5,
+    "floor": 7.408090378060056e-68,
+    "read_ns": 6.2386256084659975
+   },
+   {
+    "inputs": 9,
+    "floor": 1.2673947610222632e-38,
+    "read_ns": 13.292375579801863
+   },
+   {
+    "inputs": 17,
+    "floor": 2.292925897202144e-21,
+    "read_ns": 39.68972230586746
+   },
+   {
+    "inputs": 31,
+    "floor": 1.534517084035549e-12,
+    "read_ns": null
+   },
+   {
+    "inputs": 63,
+    "floor": 4.979739134887479e-07,
+    "read_ns": null
+   },
+   {
+    "inputs": 127,
+    "floor": 0.0002846554712418736,
+    "read_ns": null
+   },
+   {
+    "inputs": 255,
+    "floor": 0.007512277804392939,
+    "read_ns": null
+   }
+  ],
+  "logic_gate_ps": 10.0,
+  "logic_majority3_um2": 0.04,
+  "comparator_um2": 0.5,
+  "largest_exact_fan_in": 17
+ },
+ "exact": {
+  "rows": [
+   {
+    "read_ns": 100.0,
+    "rows_at_once": 20,
+    "reads_per_product": 56,
+    "time_vs_analog": 56.0
+   },
+   {
+    "read_ns": 400.0,
+    "rows_at_once": 51,
+    "reads_per_product": 24,
+    "time_vs_analog": 96.0
+   },
+   {
+    "read_ns": 1600.0,
+    "rows_at_once": 58,
+    "reads_per_product": 24,
+    "time_vs_analog": 384.0
+   }
+  ],
+  "cells_per_weight": 4
+ },
+ "residue": [
+  {
+   "modulus": 3,
+   "error_of_one_product": 0.03641828101973597,
+   "cells_per_exact_sum": 3
+  },
+  {
+   "modulus": 4,
+   "error_of_one_product": 0.08194113229440593,
+   "cells_per_exact_sum": 0
+  },
+  {
+   "modulus": 5,
+   "error_of_one_product": 0.14567312407894387,
+   "cells_per_exact_sum": 0
+  },
+  {
+   "modulus": 7,
+   "error_of_one_product": 0.3277645291776237,
+   "cells_per_exact_sum": 0
+  },
+  {
+   "modulus": 16,
+   "error_of_one_product": 2.048528307360148,
+   "cells_per_exact_sum": 0
+  }
+ ],
+ "pair": {
+  "weight_error_one_cell_pct": 10.644993775214234,
+  "weight_error_pair_pct": 0.8098807405589764,
+  "toy_chip_accuracy_16_levels": 0.961,
+  "toy_chip_accuracy_100_levels": 0.953,
+  "weights_on_die_billion": 35.433480192
+ },
+ "checksum": {
+  "per_read_signal_over_noise": 0.010030668335169505,
+  "reads_with_a_sum_per_row": 248473.60860755938,
+  "reads_without": 4939130733.957007,
+  "seconds_with": 2.6162277882563645,
+  "hours_without": 14.445856877498501,
+  "sums_needed_billion": 0.276824064,
+  "direct_self_test_ms_per_stack": 6.553599999999999
+ }
+}

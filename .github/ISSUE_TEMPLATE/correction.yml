@@ -1,0 +1,31 @@
+name: Correction
+description: A wrong number, unit, formula, citation or sentence.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: Section of the paper, page of the site, or script and line.
+      placeholder: "limits.py line 120, or the converter table in section 3"
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What it says now
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What it should say, and how you know
+    validations:
+      required: true
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: Name me in CORRECTIONS.md if this is accepted.

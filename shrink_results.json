@@ -1,0 +1,65 @@
+{
+ "software_full_precision": 0.967,
+ "rows": [
+  {
+   "side_nm": 100,
+   "cell": "flash",
+   "carriers": 1293.2808988764045,
+   "noise": 0.0065128428438739035,
+   "levels_possible": 39,
+   "levels_used": 32,
+   "chip_acc": 0.964,
+   "gbit_mm2": 0.5
+  },
+  {
+   "side_nm": 100,
+   "cell": "ion",
+   "carriers": 200000.0,
+   "noise": 0.001676312918282264,
+   "levels_possible": 150,
+   "levels_used": 32,
+   "chip_acc": 0.965,
+   "gbit_mm2": 0.5
+  },
+  {
+   "side_nm": 20,
+   "cell": "flash",
+   "carriers": 206.9249438202247,
+   "noise": 0.01705587609286448,
+   "levels_possible": 15,
+   "levels_used": 8,
+   "chip_acc": 0.954,
+   "gbit_mm2": 1.875
+  },
+  {
+   "side_nm": 20,
+   "cell": "ion",
+   "carriers": 8000.0,
+   "noise": 0.0029707953480507545,
+   "levels_possible": 85,
+   "levels_used": 32,
+   "chip_acc": 0.961,
+   "gbit_mm2": 3.125
+  },
+  {
+   "side_nm": 5,
+   "cell": "flash",
+   "carriers": 51.73123595505618,
+   "noise": 0.04142999464958762,
+   "levels_possible": 7,
+   "levels_used": 4,
+   "chip_acc": 0.518,
+   "gbit_mm2": 20.0
+  },
+  {
+   "side_nm": 5,
+   "cell": "ion",
+   "carriers": 500.0,
+   "noise": 0.010322790320451152,
+   "levels_possible": 25,
+   "levels_used": 16,
+   "chip_acc": 0.516,
+   "gbit_mm2": 40.0
+  }
+ ]
+}

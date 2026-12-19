@@ -1,0 +1,61 @@
+{
+ "software_full_precision": 0.967,
+ "rows": [
+  {
+   "levels": 2,
+   "bits": 1.0,
+   "software": 0.929,
+   "chip": 0.935,
+   "passes": 12,
+   "write_s": 53.88320000000001
+  },
+  {
+   "levels": 3,
+   "bits": 1.584962500721156,
+   "software": 0.938,
+   "chip": 0.933,
+   "passes": 12,
+   "write_s": 51.425599999999996
+  },
+  {
+   "levels": 4,
+   "bits": 2.0,
+   "software": 0.95,
+   "chip": 0.939,
+   "passes": 12,
+   "write_s": 54.18320000000001
+  },
+  {
+   "levels": 8,
+   "bits": 3.0,
+   "software": 0.967,
+   "chip": 0.963,
+   "passes": 12,
+   "write_s": 51.03439999999999
+  },
+  {
+   "levels": 16,
+   "bits": 4.0,
+   "software": 0.963,
+   "chip": 0.961,
+   "passes": 12,
+   "write_s": 48.152
+  },
+  {
+   "levels": 32,
+   "bits": 5.0,
+   "software": 0.972,
+   "chip": 0.963,
+   "passes": 12,
+   "write_s": 45.157599999999995
+  },
+  {
+   "levels": 100,
+   "bits": 6.643856189774724,
+   "software": 0.963,
+   "chip": 0.953,
+   "passes": 12,
+   "write_s": 42.0768
+  }
+ ]
+}

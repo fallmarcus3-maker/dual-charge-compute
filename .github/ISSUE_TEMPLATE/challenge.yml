@@ -1,0 +1,34 @@
+name: Challenge a claim
+description: Say which claim is wrong, overstated or already known, and why.
+title: "Challenge: "
+labels: ["challenge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project is a proposal, not a result, and we expect parts of it to be wrong. You do not need to be polite about the ideas, and you do not need a fix.
+  - type: input
+    id: claim
+    attributes:
+      label: Which claim?
+      description: Quote it, or give the section of the paper, the page of the site or the script and line.
+      placeholder: 'Section 3: "half a level in about 15,000 years"'
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it fail?
+      description: The physics, the arithmetic, or the earlier work it overlooks.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A citation, a calculation or a measurement. Links are welcome.
+  - type: textarea
+    id: consequence
+    attributes:
+      label: What would it change?
+      description: If you are right, what happens to the design or its numbers? Leave empty if you are not sure.

@@ -1,0 +1,85 @@
+A, B. One block of 256 outputs fed by 32 tiles (8,192 inputs). Error of a result, as % of a typical result
+   as built: every tile converted (8 bits), added digitally            11.2%
+   adder bus: currents added first, one 8-bit conversion               11.2%
+   adder bus, 6-bit conversion                                         12.1%
+   adder bus, 5-bit conversion                                         14.7%
+   adder bus, 10-bit conversion                                        11.1%
+   adder bus, 2 reference columns                                       9.5%
+   adder bus, 4 reference columns                                       8.7%
+   adder bus, 8 reference columns                                       8.4%
+   adder bus, read for 200 ns                                           9.3%
+   adder bus, read for 400 ns                                           8.1%
+   adder bus, 200 ns and 2 reference columns                            7.9%
+   adder bus, 200 ns and 8 reference columns                            7.0%
+   adder bus, 400 ns and 8 reference columns                            6.1%
+   parts: no thermal noise, perfect converter (cells and wires only)    6.6%
+   parts: same, every tile corrected on its own                         6.6%
+   (70 s)
+   parts: thermal noise only                                            8.5%
+   parts: thermal noise only, 8 reference columns                       6.5%
+   parts: 8-bit converter only, on the bus                              1.2%
+   parts: 8-bit converters only, one per tile column                    1.3%
+   parts: stored cell error only                                        6.4%
+   inputs all positive: as built                                       10.5%
+   inputs all positive: adder bus                                      10.6%
+   112 tiles (28,672 inputs): as built                                 11.7%
+   112 tiles (28,672 inputs): adder bus                                11.6%
+   112 tiles (28,672 inputs): adder bus, 8 reference columns            8.7%
+   (251 s)
+   one tile column: typical signal 18.7 nA, thermal noise 1.14 nA, largest possible 5120 nA
+   for scale: rounding weights to 16 levels alone changes a result by 9.6%
+
+The test network of chip.py (1,024 inputs, 512 hidden units, 10 classes), 16-level cells, no wire loss
+   software, same 16-level weights: 98.2%
+    top conductance  read time  as built  adder bus  adder bus, 8 reference columns
+            1000 nS     100 ns     98.3%      98.1%                           98.2%
+             100 nS     100 ns     98.0%      97.9%                           97.9%
+             100 nS     200 ns     98.2%      98.1%                           98.1%
+             100 nS     400 ns     98.2%      98.1%                           98.2%
+
+C. Table module: cells holding exact data, one row read at a time. Chance that one cell is read wrong
+   levels  bits         0.1 us         0.4 us         1.6 us         6.4 us        25.6 us
+        2     1        8.9e-10        1.5e-32       4.9e-109       4.0e-289        0.0e+00
+        4     2        3.4e-02        6.1e-05        1.1e-13        7.3e-34        3.3e-57
+        8     3        3.4e-01        8.0e-02        1.4e-03        1.9e-07        7.7e-12
+       16     4        6.5e-01        4.0e-01        1.3e-01        1.4e-02        1.4e-03
+   chosen: 8 levels (3 bits per cell), 25.6 us per row, 8e-12 wrong per cell before the code corrects
+   the die has 600 stacks more than the model's 70.55 billion weights need
+   needed: 27 MB of correction numbers + 63 MB of trim = 517 stacks (0.38% of the die's stacks, 0.17 mm2; as 2 nm memory 19 mm2)
+
+D. A majority gate from a column of cells (each input on a pair of rows) and a comparator
+   inputs   wrong, however long the read   read time for 1 wrong in 10^12
+        3                       1.3e-111                           3.5 ns
+        5                        7.4e-68                           6.2 ns
+        9                        1.3e-38                          13.3 ns
+       17                        2.3e-21                          39.7 ns
+       31                        1.5e-12                            never
+       63                        5.0e-07                            never
+      127                        2.8e-04                            never
+      255                        7.5e-03                            never
+   for scale [assumed]: a 3-input majority gate in the logic underneath is about 12 transistors (0.04 um2) and switches in about 10 ps;
+   the comparator this needs is about 0.5 um2 on its own
+
+E. Exact sums: binary cells, inputs one bit at a time, each column sum read as a whole number
+   read    100 ns:  20 rows may be driven at once -> 56 reads for one 8-bit product, 56x the time, 4x the cells
+   read    400 ns:  51 rows may be driven at once -> 24 reads for one 8-bit product, 96x the time, 4x the cells
+   read   1600 ns:  58 rows may be driven at once -> 24 reads for one 8-bit product, 384x the time, 4x the cells
+
+F. Residue numbers: a product of two residues must be read as a whole number
+   modulus  3: one product is off by 0.04 of a unit; cells that can be added and still read exactly: 3
+   modulus  4: one product is off by 0.08 of a unit; cells that can be added and still read exactly: 0
+   modulus  5: one product is off by 0.15 of a unit; cells that can be added and still read exactly: 0
+   modulus  7: one product is off by 0.33 of a unit; cells that can be added and still read exactly: 0
+   modulus 16: one product is off by 2.05 of a unit; cells that can be added and still read exactly: 0
+
+G. A second cell per weight that holds the first cell's error, scaled down 16 times
+   error of a stored weight: 10.6% of a typical weight with one cell, 0.8% with the pair
+   but the die then holds 35.4 billion weights instead of 70.9, and on the test task finer weights bought nothing (levels.py: 96.1% at 16 levels, 95.3% at 100)
+
+H. Checksum column: one column per tile holds the mean of the other 256, so its current should equal their mean
+   one stuck cell shifts the mismatch by 0.010 of its noise per read
+   found after 248,474 reads (3 s) only if every row keeps its own running sum (0.28 billion sums); otherwise 4.9e+09 reads (14 hours)
+   cells that all fade by the same share leave no mismatch at all
+   reading every row of a stack directly, the way the table module reads, takes 6.6 ms
+
+(376 s)

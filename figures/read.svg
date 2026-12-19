@@ -1,0 +1,64 @@
+<svg viewBox='0 0 760 352' role='img' aria-label='A conventional read drains the store; this read passes through it' fontSize='13'>
+<defs>
+<marker id='read-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='var(--cds-chart-categorical-1)'/></marker>
+</defs>
+<text data-claude-text-id='title' x='24' y='28' fontSize='15' fontWeight='600' fill='var(--cds-text-primary)'>A conventional read drains the store; this read passes through it</text>
+<g data-claude-anchor='dram-cell'>
+<rect x='24' y='46' width='344' height='290' rx='8' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<text data-claude-text-id='dram-name' x='40' y='72' fontWeight='600' fill='var(--cds-text-primary)'>Working memory cell (DRAM)</text>
+<line x1='56' y1='100' x2='264' y2='100' stroke='var(--cds-chart-axis)' strokeWidth='2'/>
+<text data-claude-text-id='dram-bitline' x='272' y='104' fontSize='11.5' fill='var(--cds-text-secondary)'>bit line</text>
+<line x1='160' y1='100' x2='160' y2='116' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='124' y='116' width='72' height='26' rx='6' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<text data-claude-text-id='dram-switch' x='160' y='133' textAnchor='middle' fontSize='11.5' fill='var(--cds-text-primary)'>switch</text>
+<line x1='160' y1='142' x2='160' y2='156' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<rect x='124' y='156' width='72' height='46' rx='6' fill='var(--cds-chart-categorical-1)' fillOpacity='0.12' stroke='var(--cds-chart-categorical-1)' strokeWidth='2'/>
+<circle cx='139' cy='172' r='3' fill='var(--cds-chart-categorical-1)'/>
+<circle cx='153' cy='172' r='3' fill='var(--cds-chart-categorical-1)'/>
+<circle cx='167' cy='172' r='3' fill='var(--cds-chart-categorical-1)'/>
+<circle cx='181' cy='172' r='3' fill='var(--cds-chart-categorical-1)'/>
+<circle cx='146' cy='187' r='3' fill='var(--cds-chart-categorical-1)'/>
+<circle cx='160' cy='187' r='3' fill='var(--cds-chart-categorical-1)'/>
+<circle cx='174' cy='187' r='3' fill='var(--cds-chart-categorical-1)'/>
+<text data-claude-text-id='dram-store' x='160' y='220' textAnchor='middle' fontSize='11.5' fill='var(--cds-text-secondary)'>about 90,000 electrons</text>
+<path d='M104 196V108' fill='none' stroke='var(--cds-chart-categorical-1)' strokeWidth='2' markerEnd='url(#read-arrow)'/>
+<text data-claude-text-id='dram-out' x='96' y='156' textAnchor='end' fontSize='11.5' fill='var(--cds-text-primary)'>out</text>
+<path d='M216 108V196' fill='none' stroke='var(--cds-chart-categorical-1)' strokeWidth='2' strokeDasharray='4 3' markerEnd='url(#read-arrow)'/>
+<text data-claude-text-id='dram-back' x='224' y='156' fontSize='11.5' fill='var(--cds-text-primary)'>back in</text>
+<text data-claude-text-id='dram-step-1' x='40' y='252' fill='var(--cds-text-primary)'>1  Open the switch: the charge spills out.</text>
+<text data-claude-text-id='dram-step-2' x='40' y='272' fill='var(--cds-text-primary)'>2  Sense the small voltage step it makes.</text>
+<text data-claude-text-id='dram-step-3' x='40' y='292' fill='var(--cds-text-primary)'>3  Write it back, or the value is lost.</text>
+<text data-claude-text-id='dram-leak' x='40' y='318' fontSize='11.5' fill='var(--cds-text-secondary)'>Charge also leaks: rewritten every 64 ms.</text>
+</g>
+<g data-claude-anchor='ion-cell'>
+<rect x='392' y='46' width='344' height='290' rx='8' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<text data-claude-text-id='ion-name' x='408' y='72' fontWeight='600' fill='var(--cds-text-primary)'>Ion cell (this design)</text>
+<line x1='424' y1='104' x2='640' y2='104' stroke='var(--cds-chart-axis)' strokeWidth='2'/>
+<text data-claude-text-id='ion-rowline' x='424' y='96' fontSize='11.5' fill='var(--cds-text-secondary)'>row line, 0.2 V</text>
+<line x1='424' y1='204' x2='640' y2='204' stroke='var(--cds-chart-axis)' strokeWidth='2'/>
+<text data-claude-text-id='ion-colline' x='424' y='222' fontSize='11.5' fill='var(--cds-text-secondary)'>column line</text>
+<rect x='530' y='104' width='36' height='100' fill='var(--cds-chart-categorical-2)' fillOpacity='0.14' stroke='var(--cds-chart-categorical-2)' strokeWidth='2'/>
+<circle cx='540' cy='118' r='3' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='556' cy='128' r='3' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='539' cy='142' r='3' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='557' cy='154' r='3' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='540' cy='168' r='3' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='556' cy='180' r='3' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='541' cy='192' r='3' fill='var(--cds-chart-categorical-2)'/>
+<rect x='566' y='118' width='10' height='72' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' strokeWidth='1'/>
+<rect x='576' y='118' width='44' height='72' rx='4' fill='none' stroke='var(--cds-chart-axis)' strokeWidth='1.25'/>
+<circle cx='588' cy='134' r='3' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='606' cy='146' r='3' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='590' cy='160' r='3' fill='var(--cds-chart-categorical-2)'/>
+<circle cx='607' cy='174' r='3' fill='var(--cds-chart-categorical-2)'/>
+<text data-claude-text-id='ion-channel' x='522' y='150' textAnchor='end' fontSize='11.5' fill='var(--cds-text-primary)'>channel: ions</text>
+<text data-claude-text-id='ion-channel-2' x='522' y='165' textAnchor='end' fontSize='11.5' fill='var(--cds-text-primary)'>set its conductance</text>
+<text data-claude-text-id='ion-reservoir' x='628' y='158' fontSize='11.5' fill='var(--cds-text-primary)'>ion reservoir</text>
+<path d='M548 84V226' fill='none' stroke='var(--cds-chart-categorical-1)' strokeWidth='2' markerEnd='url(#read-arrow)'/>
+<text data-claude-text-id='ion-current' x='560' y='224' fontSize='11.5' fill='var(--cds-text-primary)'>read current passes through</text>
+<text data-claude-text-id='ion-step-1' x='408' y='252' fill='var(--cds-text-primary)'>1  Put 0.2 V across the channel.</text>
+<text data-claude-text-id='ion-step-2' x='408' y='272' fill='var(--cds-text-primary)'>2  Measure the current: weight × input.</text>
+<text data-claude-text-id='ion-step-3' x='408' y='292' fill='var(--cds-text-primary)'>3  Nothing to restore: the ions stayed put.</text>
+<text data-claude-text-id='ion-frozen' x='408' y='318' fontSize='11.5' fill='var(--cds-text-secondary)'>Ions are frozen at 85 °C and move only at 400 °C.</text>
+</g>
+</svg>

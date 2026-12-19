@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Talk through an idea or a different design
+    url: https://github.com/fallmarcus3-maker/dual-charge-compute/discussions
+    about: Open-ended questions, alternative cells or read-outs, and anything that is not one specific claim.
+  - name: Read the paper, the findings and the open questions first
+    url: https://dual-charge-compute.vercel.app/contribute/
+    about: The site lists where we think the design is most likely wrong, and what has already been corrected.

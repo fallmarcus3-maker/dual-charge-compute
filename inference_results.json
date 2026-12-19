@@ -1,0 +1,231 @@
+{
+ "hidden": 86,
+ "cells": 6364,
+ "tol": 0.01,
+ "rows": [
+  {
+   "design": "battery",
+   "electrolyte": "LiPON as measured (1e14 ohm cm)",
+   "rho": 100000000000000.0,
+   "temp_c": 27,
+   "drain_time_s": 110213.37379364768,
+   "fresh_acc": 0.9782,
+   "hold_s": 3162.2776601683795,
+   "hold_capped": false,
+   "refreshes_per_year": 9980.15
+  },
+  {
+   "design": "battery",
+   "electrolyte": "LiPON as measured (1e14 ohm cm)",
+   "rho": 100000000000000.0,
+   "temp_c": 45,
+   "drain_time_s": 29663.699691223992,
+   "fresh_acc": 0.9781,
+   "hold_s": 1000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 31560.0
+  },
+  {
+   "design": "battery",
+   "electrolyte": "LiPON as measured (1e14 ohm cm)",
+   "rho": 100000000000000.0,
+   "temp_c": 85,
+   "drain_time_s": 2574.365034456052,
+   "fresh_acc": 0.9781,
+   "hold_s": 100.0,
+   "hold_capped": false,
+   "refreshes_per_year": 315600.0
+  },
+  {
+   "design": "battery",
+   "electrolyte": "1,000x better (1e17)",
+   "rho": 1e+17,
+   "temp_c": 27,
+   "drain_time_s": 110213373.79364766,
+   "fresh_acc": 0.9782,
+   "hold_s": 3162277.6601683795,
+   "hold_capped": false,
+   "refreshes_per_year": 9.98
+  },
+  {
+   "design": "battery",
+   "electrolyte": "1,000x better (1e17)",
+   "rho": 1e+17,
+   "temp_c": 45,
+   "drain_time_s": 29663699.691223986,
+   "fresh_acc": 0.9781,
+   "hold_s": 1000000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 31.56
+  },
+  {
+   "design": "battery",
+   "electrolyte": "1,000x better (1e17)",
+   "rho": 1e+17,
+   "temp_c": 85,
+   "drain_time_s": 2574365.034456051,
+   "fresh_acc": 0.9781,
+   "hold_s": 100000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 315.6
+  },
+  {
+   "design": "battery",
+   "electrolyte": "1,000,000x better (1e20)",
+   "rho": 1e+20,
+   "temp_c": 27,
+   "drain_time_s": 110213373793.64767,
+   "fresh_acc": 0.9782,
+   "hold_s": 3162277660.1683793,
+   "hold_capped": false,
+   "refreshes_per_year": 0.01
+  },
+  {
+   "design": "battery",
+   "electrolyte": "1,000,000x better (1e20)",
+   "rho": 1e+20,
+   "temp_c": 45,
+   "drain_time_s": 29663699691.22399,
+   "fresh_acc": 0.9781,
+   "hold_s": 1000000000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 0.03
+  },
+  {
+   "design": "battery",
+   "electrolyte": "1,000,000x better (1e20)",
+   "rho": 1e+20,
+   "temp_c": 85,
+   "drain_time_s": 2574365034.4560513,
+   "fresh_acc": 0.9781,
+   "hold_s": 100000000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 0.32
+  },
+  {
+   "design": "symmetric",
+   "electrolyte": "LiPON as measured (1e14 ohm cm)",
+   "rho": 100000000000000.0,
+   "temp_c": 27,
+   "drain_time_s": 220426.74758729537,
+   "fresh_acc": 0.9782,
+   "hold_s": 56234.13251903491,
+   "hold_capped": false,
+   "refreshes_per_year": 561.22
+  },
+  {
+   "design": "symmetric",
+   "electrolyte": "LiPON as measured (1e14 ohm cm)",
+   "rho": 100000000000000.0,
+   "temp_c": 45,
+   "drain_time_s": 59327.399382447984,
+   "fresh_acc": 0.9781,
+   "hold_s": 10000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 3156.0
+  },
+  {
+   "design": "symmetric",
+   "electrolyte": "LiPON as measured (1e14 ohm cm)",
+   "rho": 100000000000000.0,
+   "temp_c": 85,
+   "drain_time_s": 5148.730068912104,
+   "fresh_acc": 0.9781,
+   "hold_s": 1000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 31560.0
+  },
+  {
+   "design": "symmetric",
+   "electrolyte": "1,000x better (1e17)",
+   "rho": 1e+17,
+   "temp_c": 27,
+   "drain_time_s": 220426747.58729532,
+   "fresh_acc": 0.9782,
+   "hold_s": 56234132.51903491,
+   "hold_capped": false,
+   "refreshes_per_year": 0.56
+  },
+  {
+   "design": "symmetric",
+   "electrolyte": "1,000x better (1e17)",
+   "rho": 1e+17,
+   "temp_c": 45,
+   "drain_time_s": 59327399.38244797,
+   "fresh_acc": 0.9781,
+   "hold_s": 10000000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 3.16
+  },
+  {
+   "design": "symmetric",
+   "electrolyte": "1,000x better (1e17)",
+   "rho": 1e+17,
+   "temp_c": 85,
+   "drain_time_s": 5148730.068912102,
+   "fresh_acc": 0.9781,
+   "hold_s": 1000000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 31.56
+  },
+  {
+   "design": "symmetric",
+   "electrolyte": "1,000,000x better (1e20)",
+   "rho": 1e+20,
+   "temp_c": 27,
+   "drain_time_s": 220426747587.29535,
+   "fresh_acc": 0.9782,
+   "hold_s": 5623413251.903491,
+   "hold_capped": true,
+   "refreshes_per_year": null
+  },
+  {
+   "design": "symmetric",
+   "electrolyte": "1,000,000x better (1e20)",
+   "rho": 1e+20,
+   "temp_c": 45,
+   "drain_time_s": 59327399382.44798,
+   "fresh_acc": 0.9781,
+   "hold_s": 5623413251.903491,
+   "hold_capped": true,
+   "refreshes_per_year": null
+  },
+  {
+   "design": "symmetric",
+   "electrolyte": "1,000,000x better (1e20)",
+   "rho": 1e+20,
+   "temp_c": 85,
+   "drain_time_s": 5148730068.912103,
+   "fresh_acc": 0.9781,
+   "hold_s": 1000000000.0,
+   "hold_capped": false,
+   "refreshes_per_year": 0.03
+  }
+ ],
+ "hold_fraction_of_drain": {
+  "min": 0.028692322458879687,
+  "max": 0.25511483127411555
+ },
+ "read_leakage": {
+  "duty_0.0": {
+   "hold_s": 1000000.0,
+   "acc_at_30pct_of_drain_time": 0.9644
+  },
+  "duty_1.0": {
+   "hold_s": 1000000.0,
+   "acc_at_30pct_of_drain_time": 0.9649
+  }
+ },
+ "needed": {
+  "battery": {
+   "hold_fraction": 0.03371123664307626,
+   "rho_for_10yr_85C": 3.636571930261785e+20,
+   "rho_for_10yr_27C": 8.494308177225837e+18
+  },
+  "symmetric": {
+   "hold_fraction": 0.19422265036537337,
+   "rho_for_10yr_85C": 3.1559999999999996e+19,
+   "rho_for_10yr_27C": 7.371787804949293e+17
+  }
+ }
+}

@@ -1,0 +1,99 @@
+Electron cell: 0.5 fF, write noise 0.63% of range -> up to 40 levels; leak 3.0e-18 A -> half a level of 32 in 1.3 s; score-line noise 1.13 mV on 48 fF
+trained 'lookup' both ways, 3 times each (362 s)
+trained 'confusable lookup' both ways, 3 times each (726 s)
+trained 'group majority' both ways, 3 times each (976 s)
+
+A. Whole design, 8,192 tokens of conversation (each figure is the average of 3 trainings)
+                                                       lookup   confusable lookup      group majority
+   model trained the usual way
+      right answers in software                        97.8%              85.0%              96.5%
+      right answers on the chip                        97.3%              81.4%              47.7%
+      span of scores, nats                                 39                  49                  95
+      chip's error on a score, nats                      0.44                0.61                1.23
+      attention on the wrong tokens                     1.8%              12.3%              45.9%
+      output match (1 = identical)                      0.989               0.954               0.619
+      chip, each training                        92  100  100          82  81  82          43  47  53
+   model with scores bounded at 16 nats
+      right answers in software                       100.0%              99.1%              97.4%
+      right answers on the chip                       100.0%              96.4%              96.4%
+      span of scores, nats                                 15                  14                  14
+      chip's error on a score, nats                      0.23                0.22                0.22
+      attention on the wrong tokens                     1.3%               8.5%               8.5%
+      output match (1 = identical)                      0.995               0.982               0.953
+      chip, each training                       100  100  100          96  97  96          97  97  95
+
+H. What the averaging task can stand: exact attention with plain noise on every score (group majority, 8,192 tokens)
+   noise on each score, nats                            0     0.1     0.2     0.3     0.5    0.75     1.0
+   model trained the usual way                      97.1%   97.1%   97.1%   96.7%   94.7%   87.1%   67.8%
+   model with scores bounded at 16 nats             97.7%   97.3%   97.1%   96.7%   94.3%   86.7%   67.8%
+
+E. What each part of the read-out costs   (conversation of 8,192 tokens, bounded-score models)
+                                                       lookup   confusable lookup      group majority
+   as designed                                         100.0%               95.9%               97.3%
+   capacitors not trimmed (1%)                         100.0%               95.5%               97.1%
+   passes weighed 1% differently                       100.0%               91.6%               96.3%
+   no comparator auto-zero (10 mV)                     100.0%               50.6%               52.3%
+   half the capacitor                                  100.0%               95.5%               97.3%
+   twice the capacitor                                 100.0%               96.3%               97.1%
+   64 levels per cell                                  100.0%               96.1%               97.5%
+   no read-out errors at all                           100.0%               98.0%               98.0%
+   and perfect storage too                             100.0%               98.4%               98.4%
+   software, exact arithmetic                          100.0%               98.6%               98.0%
+
+E2. Coarser timing and finer converters   (conversation of 2,048 tokens, bounded-score models)
+                                                       lookup   confusable lookup      group majority
+   as designed                                         100.0%               98.4%               93.8%
+   4-bit query pulses                                  100.0%               98.0%               94.5%
+   timing error 3 steps (0.3 ns)                       100.0%               98.0%               93.8%
+   10-bit converters                                   100.0%               98.4%               95.3%
+   software, exact arithmetic                          100.0%               99.6%               96.5%
+
+B. Levels per cell   (conversation of 2,048 tokens, bounded-score models)
+                                                       lookup   confusable lookup      group majority
+   4 levels                                            100.0%               68.4%               90.2%
+   8 levels                                            100.0%               88.7%               93.4%
+   16 levels                                           100.0%               98.0%               94.5%
+   32 levels                                           100.0%               98.4%               93.8%
+   64 levels                                           100.0%               98.0%               94.1%
+   software, exact arithmetic                          100.0%               99.6%               96.5%
+
+C. Ramp choices (how far below the top score a token still counts, and how long it takes)   (conversation of 2,048 tokens, bounded-score models)
+                                                       lookup   confusable lookup      group majority
+   one 4-bit ramp: 3.4 nats, 2 ns                      100.0%               97.3%               96.1%
+   one 6-bit ramp: 4.8 nats, 6 ns                      100.0%               97.7%               96.5%
+   one 8-bit ramp: 6.2 nats, 26 ns                     100.0%               97.7%               96.1%
+   one 10-bit ramp: 7.6 nats, 102 ns                   100.0%               97.7%               96.1%
+   2 8-bit ramps: 12.5 nats, 51 ns                     100.0%               97.3%               94.9%
+   3 6-bit ramps: 12.3 nats, 19 ns                     100.0%               98.4%               93.8%
+   software, exact arithmetic                          100.0%              100.0%               96.9%
+
+D. Leakage since the last refresh (oldest cells, fraction of range)   (conversation of 2,048 tokens, bounded-score models)
+                                                       lookup   confusable lookup      group majority
+   0.0% = 0.0 s                                        100.0%               98.4%               93.8%
+   0.5% = 0.4 s                                        100.0%               98.0%               93.8%
+   2.0% = 1.7 s                                        100.0%               97.7%               93.4%
+   5.0% = 4.2 s                                        100.0%               96.5%               91.8%
+   15.0% = 12.5 s                                      100.0%               76.2%               54.3%
+   software, exact arithmetic                          100.0%               99.6%               96.5%
+
+F1. Chosen design at this length   (conversation of 1,024 tokens, bounded-score models)
+                                                       lookup   confusable lookup      group majority
+   softmax in time                                     100.0%               94.5%               94.5%
+   software, exact arithmetic                          100.0%               97.7%               95.3%
+
+F2. Alternative: current sharing   (conversation of 1,024 tokens, bounded-score models)
+                                                       lookup   confusable lookup      group majority
+   far below threshold                                 100.0%               95.3%               89.1%
+   at threshold (fast)                                 100.0%               90.6%               89.1%
+   above threshold (fastest)                           100.0%               46.1%               89.1%
+   software, exact arithmetic                          100.0%               98.4%               91.4%
+
+G. One loud token that carries nothing sits some nats above about 250 quiet tokens that hold the answer (group majority, 2,048 tokens)
+   nats the loud token is above the rest                 0        4        6        8       10
+   share of attention the quiet tokens should get    99.6%    82.3%    38.7%     7.9%     1.1%
+   wrong: one 8-bit ramp: 6.2 nats, 26 ns             9.3%    10.6%    17.1%     7.9%     1.1%
+   wrong: 2 8-bit ramps: 12.5 nats, 51 ns             9.0%    10.9%    11.9%     1.8%     0.3%
+   wrong: 3 6-bit ramps: 12.3 nats, 19 ns             8.8%    10.1%     6.6%     1.7%     0.3%
+
+done in 3010 s
+exit 0

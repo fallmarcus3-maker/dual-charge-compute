@@ -1,0 +1,220 @@
+{
+ "Li / MoS2 (LiCoO2 reservoir, AlOx) - Levit 2025": {
+  "cell": {
+   "ion": "Li",
+   "levels": 20,
+   "g_min": 2.5e-09,
+   "g_max": 4.5e-09,
+   "mode": "relax",
+   "ret_frac": 0.02,
+   "ret_s": 1000,
+   "ret_c": 25,
+   "ea": 0.6,
+   "write_s": 1.0,
+   "measured": "1.8x window, 1 s pulses, 'no significant loss' over 1000 s with gate grounded",
+   "assumed": "20 levels ('tens'); window of 2.5-4.5 nS from 20 pS/pulse x 100 pulses; loss taken as 2% in 1000 s (so hold time is a FLOOR); 0.6 eV; 25 C"
+  },
+  "bits_per_cell": 3.9724523499089837,
+  "span": 1.7999999999999998,
+  "read_s": 1e-05,
+  "temps": {
+   "45": {
+    "relax_s": 11402.461844621384,
+    "fresh": 0.9723333333333333,
+    "hold_s": 1778.2794100389228,
+    "capped": false
+   },
+   "85": {
+    "relax_s": 989.5629805137544,
+    "fresh": 0.9719333333333333,
+    "hold_s": 177.82794100389228,
+    "capped": false
+   }
+  },
+  "signal_lost": 0.004080695716181526,
+  "acc_wire_raw": 0.99,
+  "reload_s": 2048.0
+ },
+ "Li / LixTiO2 symmetric cell - Sandia 2019": {
+  "cell": {
+   "ion": "Li",
+   "levels": 32,
+   "g_min": 1e-06,
+   "g_max": 2e-06,
+   "mode": "relax",
+   "ret_frac": 0.03,
+   "ret_s": 36000,
+   "ret_c": 25,
+   "ea": 0.6,
+   "write_s": 0.005,
+   "measured": "1-2 uS, 5 ms pulses at 150 mV, a few percent drift over 10 h with the gate switched off",
+   "assumed": "32 levels; 'a few percent' taken as 3%; 0.6 eV; 25 C (read from slides, paper text not reached)"
+  },
+  "bits_per_cell": 4.670800268686178,
+  "span": 2.0,
+  "read_s": 1e-07,
+  "temps": {
+   "45": {
+    "relax_s": 272265.178948658,
+    "fresh": 0.9775999999999999,
+    "hold_s": 56234.13251903491,
+    "capped": false
+   },
+   "85": {
+    "relax_s": 23628.54141867912,
+    "fresh": 0.9775333333333335,
+    "hold_s": 5623.413251903491,
+    "capped": false
+   }
+  },
+  "signal_lost": 0.25662112334767695,
+  "acc_wire_raw": 0.99,
+  "reload_s": 10.24
+ },
+ "O / TiO2-x on YSZ crystal - Li 2020": {
+  "cell": {
+   "ion": "O",
+   "levels": 100,
+   "g_min": 6e-06,
+   "g_max": 1.4e-05,
+   "mode": "relax",
+   "ret_frac": 0.003,
+   "ret_s": 604800,
+   "ret_c": 26,
+   "ea": 1.1,
+   "write_s": 0.003,
+   "write_c": 206,
+   "measured": "100 states in a 3x window, <0.3% decay in a week at room temperature, 1.1 eV, written with 3 ms pulses at 206 C",
+   "assumed": "numbers are for the thick-crystal device; the thin-film version retains much less"
+  },
+  "bits_per_cell": 6.304534660612667,
+  "span": 2.333333333333333,
+  "read_s": 1e-07,
+  "temps": {
+   "45": {
+    "relax_s": 15742654.968713311,
+    "fresh": 0.9795333333333334,
+    "hold_s": 3162277.6601683795,
+    "capped": false
+   },
+   "85": {
+    "relax_s": 178194.1598850264,
+    "fresh": 0.9795333333333334,
+    "hold_s": 31622.776601683792,
+    "capped": false
+   }
+  },
+  "signal_lost": 0.7279557173170994,
+  "acc_wire_raw": 0.5166666666666667,
+  "reload_s": 6.144
+ },
+ "O / TaOx on YSZ film - Li 2025": {
+  "cell": {
+   "ion": "O",
+   "levels": 100,
+   "g_min": 2e-05,
+   "g_max": 0.0008,
+   "mode": "relax",
+   "ret_frac": 0.1,
+   "ret_s": 86400,
+   "ret_c": 400,
+   "ea": 1.1,
+   "write_s": 0.0008,
+   "write_c": 400,
+   "measured": "100 states, 20-800 uS, 10% loss in 24 h at 400 C with gate shorted, written with 0.8 ms pulses at 400 C",
+   "assumed": "1.1 eV borrowed from YSZ ion conduction to extrapolate from 400 C down (no measurement below 400 C)"
+  },
+  "bits_per_cell": 6.332537543494116,
+  "span": 40.0,
+  "read_s": 1e-07,
+  "temps": {
+   "45": {
+    "relax_s": 1269473272757207.0,
+    "fresh": 0.9795999999999999,
+    "hold_s": 5623413251.903491,
+    "capped": true
+   },
+   "85": {
+    "relax_s": 14369413785986.977,
+    "fresh": 0.9795999999999999,
+    "hold_s": 5623413251.903491,
+    "capped": true
+   }
+  },
+  "signal_lost": 0.9924944265572964,
+  "acc_wire_raw": 0.11,
+  "reload_s": 1.6384
+ },
+ "H / HxWO3 with ZrO2 - Cui 2023": {
+  "cell": {
+   "ion": "H",
+   "levels": 64,
+   "g_min": 1e-09,
+   "g_max": 2e-08,
+   "mode": "power",
+   "nu": [
+    0.0002,
+    0.005
+   ],
+   "write_s": 3.0,
+   "measured": "64 states, 1-20 nS, 3 s pulses, power-law drift exponent 0.0002-0.005 over 1000 s (0.0003 at 80 C, one state)",
+   "assumed": "the power law keeps holding far beyond the 2000 s that was measured; same exponent range at 45 and 85 C"
+  },
+  "bits_per_cell": 5.427059158600319,
+  "span": 20.0,
+  "read_s": 1e-06,
+  "temps": {
+   "45": {
+    "relax_s": null,
+    "fresh": 0.9789,
+    "hold_s": 5623413251.903491,
+    "capped": true
+   },
+   "85": {
+    "relax_s": null,
+    "fresh": 0.9787333333333333,
+    "hold_s": 5623413251.903491,
+    "capped": true
+   }
+  },
+  "signal_lost": 0.005118849839322315,
+  "acc_wire_raw": 0.99,
+  "reload_s": 6144.0
+ },
+ "H / WO3 with PSG - Onen 2022": {
+  "cell": {
+   "ion": "H",
+   "levels": 64,
+   "g_min": 1.14e-08,
+   "g_max": 2.34e-07,
+   "mode": "relax",
+   "ret_frac": 0.632,
+   "ret_s": 1000,
+   "ret_c": 25,
+   "ea": 0.5,
+   "write_s": 5e-09,
+   "measured": "20.5x window (11-234 nS), 5 ns pulses, retention 'in the ~100 s to 1000 s range'",
+   "assumed": "64 levels (count not stated); 1000 s taken as the time constant; 0.5 eV; 25 C"
+  },
+  "bits_per_cell": 5.462259167483207,
+  "span": 20.526315789473685,
+  "read_s": 1e-07,
+  "temps": {
+   "45": {
+    "relax_s": 294.31732236494287,
+    "fresh": 0.9791000000000002,
+    "hold_s": 56.23413251903491,
+    "capped": false
+   },
+   "85": {
+    "relax_s": 38.38720576856546,
+    "fresh": 0.9790333333333333,
+    "hold_s": 10.0,
+    "capped": false
+   }
+  },
+  "signal_lost": 0.029060386135915994,
+  "acc_wire_raw": 0.99,
+  "reload_s": 1.024e-05
+ }
+}

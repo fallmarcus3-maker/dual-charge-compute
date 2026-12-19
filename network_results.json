@@ -1,0 +1,474 @@
+{
+ "link": {
+  "short_pj_bit": 0.3,
+  "short_ns": 2.0,
+  "long_pj_bit": 4.63,
+  "long_ns_per_m": 5.0,
+  "port_gbps": 2048.0,
+  "port_edge_mm": 0.39,
+  "port_mm2": 0.4,
+  "short_ports": 3,
+  "long_ports": 1,
+  "header_bits": 96,
+  "check_bits": 32,
+  "ber": 1e-15
+ },
+ "chip": {
+  "ports": 4,
+  "port_area_mm2": 1.6,
+  "digital_band_mm2": 15.5584,
+  "port_share_of_digital_band_pct": 10.283833813245579,
+  "port_w_at_full_rate": 0.6144,
+  "long_hop_ns_per_m": 5.0,
+  "long_hop_pj_bit": 4.63,
+  "sum_line_settle_ns": {
+   "32": 0.175616,
+   "112": 2.1512960000000003,
+   "128": 2.809856,
+   "384": 25.288704
+  },
+  "group_max_stacks": 128,
+  "group_max_inputs": 32768,
+  "usable_weights_per_chip": 70595903488,
+  "token_rows_per_chip": 58982400,
+  "widest_hidden_4_reads": 35505,
+  "widest_hidden_5_reads": 50212
+ },
+ "slab": {
+  "side_mm": 215.0,
+  "chips_x": 26,
+  "chips_y": 18,
+  "chips": 468,
+  "weights": 33038882832384,
+  "double_rows": 9,
+  "chips_per_double_row": 52,
+  "weights_per_double_row": 3670986981376
+ },
+ "models": [
+  {
+   "name": "Llama 3 70B",
+   "source": "paper",
+   "layers": 80,
+   "hidden": 8192,
+   "weights": 70552387584,
+   "weights_per_layer": 855638016,
+   "chips": 1,
+   "layers_per_chip": 80.0,
+   "reads_per_layer": 4,
+   "reads": [
+    {
+     "name": "query, key, value",
+     "stacks": 1280,
+     "passes": 1
+    },
+    {
+     "name": "attention out",
+     "stacks": 1024,
+     "passes": 1
+    },
+    {
+     "name": "mlp gate and up",
+     "stacks": 7168,
+     "passes": 1
+    },
+    {
+     "name": "mlp down",
+     "stacks": 3584,
+     "passes": 1
+    }
+   ],
+   "stacks_in_widest_read": 7168,
+   "conversation_tokens": 92160,
+   "queries_in_sequence": 8,
+   "layer_ns": 1447.7647058823532,
+   "hop_ns": 34.0625,
+   "hops": 1,
+   "hops_inside_a_layer": 0,
+   "hops_share_of_time_pct": 0.02940091471275401,
+   "token_us": 115.85523897058825,
+   "tokens_per_s_one_conversation": 8631.461200074573,
+   "tokens_in_flight_max": 40,
+   "prompt_tokens_per_s": 345258.4480029829,
+   "bits_per_hop": 65664,
+   "bits_one_layer_of_weights": 3422552064.0,
+   "link_gbps_at_prompt_rate": 22.67105072966787,
+   "conversions_per_token": 6853888,
+   "ion_mj": 0.05550451021823999,
+   "link_mj": 1.96992e-05,
+   "sum_line_groups": {
+    "hidden_inputs": 1,
+    "mlp_inputs": 1
+   },
+   "slabs": 0.002136752136752137,
+   "reload_hours": 1.9006805568024008,
+   "reload_kw_all_at_once": 0.2,
+   "copy_memory_gb_per_chip": 9.437184,
+   "at": {
+    "8192": {
+     "conversations": 11,
+     "attention_mj": 0.045606400000000005,
+     "total_mj": 0.10113060941823998,
+     "tokens_per_s_all": 94946.07320082029,
+     "watts": 9.601954244667779,
+     "watts_per_chip": 9.601954244667779,
+     "link_w": 0.001870361685197599,
+     "hours_between_link_errors": 44.554662337690786
+    },
+    "131072": {
+     "conversations": 0,
+     "attention_mj": 0.71087872,
+     "total_mj": 0.76640292941824,
+     "tokens_per_s_all": 0.0,
+     "watts": 0.0,
+     "watts_per_chip": 0.0,
+     "link_w": 0.0,
+     "hours_between_link_errors": null
+    }
+   }
+  },
+  {
+   "name": "Llama 3.1 405B",
+   "source": "paper",
+   "layers": 126,
+   "hidden": 16384,
+   "weights": 405849243648,
+   "weights_per_layer": 3187671040,
+   "chips": 6,
+   "layers_per_chip": 21.0,
+   "reads_per_layer": 4,
+   "reads": [
+    {
+     "name": "query, key, value",
+     "stacks": 4608,
+     "passes": 1
+    },
+    {
+     "name": "attention out",
+     "stacks": 4096,
+     "passes": 1
+    },
+    {
+     "name": "mlp gate and up",
+     "stacks": 26624,
+     "passes": 1
+    },
+    {
+     "name": "mlp down",
+     "stacks": 13312,
+     "passes": 1
+    }
+   ],
+   "stacks_in_widest_read": 26624,
+   "conversation_tokens": 337920,
+   "queries_in_sequence": 16,
+   "layer_ns": 1795.529411764706,
+   "hop_ns": 66.0625,
+   "hops": 6,
+   "hops_inside_a_layer": 0,
+   "hops_share_of_time_pct": 0.17489723850410055,
+   "token_us": 226.63308088235297,
+   "tokens_per_s_one_conversation": 4412.418505306858,
+   "tokens_in_flight_max": 63,
+   "prompt_tokens_per_s": 277982.365834332,
+   "bits_per_hop": 131200,
+   "bits_one_layer_of_weights": 12750684160.0,
+   "link_gbps_at_prompt_rate": 36.47128639746436,
+   "conversions_per_token": 22078720,
+   "ion_mj": 0.27765198204927993,
+   "link_mj": 0.00023616,
+   "sum_line_groups": {
+    "hidden_inputs": 1,
+    "mlp_inputs": 2
+   },
+   "slabs": 0.01282051282051282,
+   "reload_hours": 1.9006805568024008,
+   "reload_kw_all_at_once": 1.2,
+   "copy_memory_gb_per_chip": 9.437184,
+   "at": {
+    "8192": {
+     "conversations": 41,
+     "attention_mj": 0.048788812800000005,
+     "total_mj": 0.3266769548492799,
+     "tokens_per_s_all": 180909.15871758116,
+     "watts": 59.09885307420447,
+     "watts_per_chip": 9.849808845700744,
+     "link_w": 0.042723506922743966,
+     "hours_between_link_errors": 1.950526521243288
+    },
+    "131072": {
+     "conversations": 2,
+     "attention_mj": 0.7687620864,
+     "total_mj": 1.04665022844928,
+     "tokens_per_s_all": 8824.837010613715,
+     "watts": 9.236517673186507,
+     "watts_per_chip": 1.539419612197751,
+     "link_w": 0.002084073508426535,
+     "hours_between_link_errors": 39.98579368548741
+    }
+   }
+  },
+  {
+   "name": "1 trillion",
+   "source": "assumed",
+   "layers": 130,
+   "hidden": 24576,
+   "weights": 1007400517632,
+   "weights_per_layer": 7700742144,
+   "chips": 15,
+   "layers_per_chip": 8.666666666666666,
+   "reads_per_layer": 4,
+   "reads": [
+    {
+     "name": "query, key, value",
+     "stacks": 11520,
+     "passes": 1
+    },
+    {
+     "name": "attention out",
+     "stacks": 9216,
+     "passes": 1
+    },
+    {
+     "name": "mlp gate and up",
+     "stacks": 64512,
+     "passes": 1
+    },
+    {
+     "name": "mlp down",
+     "stacks": 32256,
+     "passes": 1
+    }
+   ],
+   "stacks_in_widest_read": 64512,
+   "conversation_tokens": 245760,
+   "queries_in_sequence": 8,
+   "layer_ns": 1447.7647058823532,
+   "hop_ns": 98.06250000000001,
+   "hops": 15,
+   "hops_inside_a_layer": 0,
+   "hops_share_of_time_pct": 0.77548228148149,
+   "token_us": 189.6803492647059,
+   "tokens_per_s_one_conversation": 5272.027407564836,
+   "tokens_in_flight_max": 65,
+   "prompt_tokens_per_s": 342681.7814917143,
+   "bits_per_hop": 196736,
+   "bits_one_layer_of_weights": 30802968576.0,
+   "link_gbps_at_prompt_rate": 67.4178429635539,
+   "conversions_per_token": 39290112,
+   "ion_mj": 0.6519557457715198,
+   "link_mj": 0.0008853120000000001,
+   "sum_line_groups": {
+    "hidden_inputs": 1,
+    "mlp_inputs": 3
+   },
+   "slabs": 0.03205128205128205,
+   "reload_hours": 1.9006805568024008,
+   "reload_kw_all_at_once": 3.0,
+   "copy_memory_gb_per_chip": 9.437184,
+   "at": {
+    "8192": {
+     "conversations": 30,
+     "attention_mj": 0.09385958400000001,
+     "total_mj": 0.7467006417715198,
+     "tokens_per_s_all": 158160.82222694508,
+     "watts": 118.09878745997115,
+     "watts_per_chip": 7.87325249733141,
+     "link_w": 0.1400216738473812,
+     "hours_between_link_errors": 0.5951459587903782
+    },
+    "131072": {
+     "conversations": 1,
+     "attention_mj": 1.5017533440000002,
+     "total_mj": 2.15459440177152,
+     "tokens_per_s_all": 5272.027407564836,
+     "watts": 11.359080738325215,
+     "watts_per_chip": 0.757272049221681,
+     "link_w": 0.00466738912824604,
+     "hours_between_link_errors": 17.85437876371135
+    }
+   }
+  },
+  {
+   "name": "10 trillion",
+   "source": "assumed",
+   "layers": 320,
+   "hidden": 49152,
+   "weights": 9869558022144,
+   "weights_per_layer": 30802968576,
+   "chips": 140,
+   "layers_per_chip": 2.2857142857142856,
+   "reads_per_layer": 5,
+   "reads": [
+    {
+     "name": "query, key, value",
+     "stacks": 46080,
+     "passes": 1
+    },
+    {
+     "name": "attention out",
+     "stacks": 36864,
+     "passes": 1
+    },
+    {
+     "name": "mlp gate and up",
+     "stacks": 258048,
+     "passes": 2
+    },
+    {
+     "name": "mlp down",
+     "stacks": 129024,
+     "passes": 1
+    }
+   ],
+   "stacks_in_widest_read": 258048,
+   "conversation_tokens": 399360,
+   "queries_in_sequence": 8,
+   "layer_ns": 1717.764705882353,
+   "hop_ns": 194.0625,
+   "hops": 140,
+   "hops_inside_a_layer": 0,
+   "hops_share_of_time_pct": 4.70981836425731,
+   "token_us": 576.8534558823529,
+   "tokens_per_s_one_conversation": 1733.5425311276044,
+   "tokens_in_flight_max": 200,
+   "prompt_tokens_per_s": 346708.5062255209,
+   "bits_per_hop": 393344,
+   "bits_one_layer_of_weights": 123211874304.0,
+   "link_gbps_at_prompt_rate": 136.3757106727713,
+   "conversions_per_token": 385657344,
+   "ion_mj": 6.388998050979838,
+   "link_mj": 0.016520448,
+   "sum_line_groups": {
+    "hidden_inputs": 2,
+    "mlp_inputs": 6
+   },
+   "slabs": 0.29914529914529914,
+   "reload_hours": 1.9006805568024008,
+   "reload_kw_all_at_once": 28.0,
+   "copy_memory_gb_per_chip": 9.437184,
+   "at": {
+    "8192": {
+     "conversations": 48,
+     "attention_mj": 0.371724288,
+     "total_mj": 6.777242786979838,
+     "tokens_per_s_all": 83210.04149412502,
+     "watts": 563.9346535203518,
+     "watts_per_chip": 4.028104668002513,
+     "link_w": 1.3746671635815346,
+     "hours_between_link_errors": 0.06062073463384262
+    },
+    "131072": {
+     "conversations": 3,
+     "attention_mj": 5.224759295999999,
+     "total_mj": 11.630277794979838,
+     "tokens_per_s_all": 5200.627593382814,
+     "watts": 60.48474361927958,
+     "watts_per_chip": 0.4320338829948541,
+     "link_w": 0.08591669772384591,
+     "hours_between_link_errors": 0.9699317541414819
+    }
+   }
+  },
+  {
+   "name": "100 trillion",
+   "source": "assumed",
+   "layers": 456,
+   "hidden": 131072,
+   "weights": 99917380976640,
+   "weights_per_layer": 219043332096,
+   "chips": 1416,
+   "layers_per_chip": 0.3220338983050847,
+   "reads_per_layer": 26,
+   "reads": [
+    {
+     "name": "query, key, value",
+     "stacks": 327680,
+     "passes": 3
+    },
+    {
+     "name": "attention out",
+     "stacks": 262144,
+     "passes": 2
+    },
+    {
+     "name": "mlp gate and up",
+     "stacks": 1835008,
+     "passes": 14
+    },
+    {
+     "name": "mlp down",
+     "stacks": 917504,
+     "passes": 7
+    }
+   ],
+   "stacks_in_widest_read": 1835008,
+   "conversation_tokens": 1413120,
+   "queries_in_sequence": 8,
+   "layer_ns": 7387.764705882353,
+   "hop_ns": 514.0625,
+   "hops": 1416,
+   "hops_inside_a_layer": 960,
+   "hops_share_of_time_pct": 36.74209556779592,
+   "token_us": 5325.533205882353,
+   "tokens_per_s_one_conversation": 187.7746248761426,
+   "tokens_in_flight_max": 1482,
+   "prompt_tokens_per_s": 278281.99406644335,
+   "bits_per_hop": 1048704,
+   "bits_one_layer_of_weights": 876173328384.0,
+   "link_gbps_at_prompt_rate": 1021.3349908309926,
+   "conversions_per_token": 3048854528,
+   "ion_mj": 62.627798599270385,
+   "link_mj": 1.2004641792,
+   "sum_line_groups": {
+    "hidden_inputs": 4,
+    "mlp_inputs": 14
+   },
+   "slabs": 3.0256410256410255,
+   "reload_hours": 1.9006805568024008,
+   "reload_kw_all_at_once": 283.2,
+   "copy_memory_gb_per_chip": 9.437184,
+   "at": {
+    "8192": {
+     "conversations": 172,
+     "attention_mj": 0.7258644479999999,
+     "total_mj": 64.55412722647038,
+     "tokens_per_s_all": 32297.23547869653,
+     "watts": 2084.919848155049,
+     "watts_per_chip": 1.472401022708368,
+     "link_w": 38.77167427936255,
+     "hours_between_link_errors": 0.0021493354332054247
+    },
+    "131072": {
+     "conversations": 10,
+     "attention_mj": 10.240455475200001,
+     "total_mj": 74.06871825367038,
+     "tokens_per_s_all": 1877.7462487614262,
+     "watts": 139.08225785139652,
+     "watts_per_chip": 0.09822193351087324,
+     "link_w": 2.254167109265264,
+     "hours_between_link_errors": 0.03696856945113331
+    }
+   }
+  }
+ ],
+ "depth": {
+  "0.0838": {
+   "1": 0.02126994537502262,
+   "20": 0.08495413993378838,
+   "80": 0.13819652121496995,
+   "126": 0.15774488259906308,
+   "320": 0.19294724785592032,
+   "456": 0.2053921504844367,
+   "912": 0.23132345356761594
+  },
+  "0.1117": {
+   "1": 0.02839952075217025,
+   "20": 0.1132273514001072,
+   "80": 0.1838126141333064,
+   "126": 0.20954842302021992,
+   "320": 0.2558478197428728,
+   "456": 0.27200156989355384,
+   "912": 0.30563742959787427
+  }
+ }
+}
