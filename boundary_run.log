@@ -1,0 +1,62 @@
+1. What crosses the analog-digital edge for one token (70B model, 8,192 tokens of conversation)
+   ion sum lines converted         6.85 million   (258 per read per group of 32 stacks)
+   electron value lines converted  21.80 million   (24,768 per layer in each of 11 blocks)
+   inputs turned into pulses         4.27 million
+   digital operations               55.84 million
+   The conversation band converts three times as many results as the weight arrays.
+
+2. Published converters (Murmann survey, 399 rows with area, >= 5.5 bits, >= 10 MS/s)
+   smallest, >= 7.8 bits, >= 100 MS/s           Lukas Kull 2017   14 nm   8.0 bits   1.50 GS/s   4.61 pJ    1,600 um2
+   smallest, >= 7 bits                          Lukas Kull 2017   14 nm   8.0 bits   1.50 GS/s   4.61 pJ    1,600 um2
+   smallest, >= 6 bits                      Serdar Abdullah Yonar 2023    5 nm   6.2 bits   1.25 GS/s   1.52 pJ      313 um2
+   least energy, >= 7.8 bits, >= 100 MS/s           J. Lee 2022    8 nm  10.0 bits   0.25 GS/s   2.24 pJ    3,600 um2
+   least energy, >= 7 bits                  Jia-Ching Wang 2023   28 nm   7.3 bits   2.70 GS/s   1.11 pJ   18,000 um2
+   least area per unit of speed at 8 bits: 1,067 um2 per GS/s (Lukas Kull 2017)
+   The design's 150 um2 / 100 MS/s is 1,500 um2 per GS/s: about the same area per speed as the best published, but in a converter ten times smaller.
+
+3. A physical floor for one 8-bit converter at 2 nm class logic, 85 C, 0.5 V full scale
+   capacitors 5.2 fF (kT/C at half a step), comparator 10.4 fF, about 252 transistors
+   energy 38 fJ (comparator 21, capacitors 1, logic 17); the pure thermal bound 8kT*SNR is 3.9 fJ
+   area about 2.1 um2, conversion about 0.62 ns
+   Against the design's assumption: 71 x the floor's area, 50 x its energy. Against the smallest published: 762 x the area, 121 x the energy.
+
+4. Room for converters
+   under one ion stack after everything else: 103 um2, plus half of 44 um2 of digital strip -> 3,986 um2 per group of 32
+   calibration constants beside the converters (32 bits per line per layer): 54 um2 per stack of SRAM, 7.3 mm2 on the die (35 MB)
+   The project keeps these constants in slow table stacks that read a row in 25.6 us; per token they are needed at 2.6 TB/s. They have to sit in fast memory next to the converters,
+   or the gain and offset have to be folded into the write and the calibration column, which removes them but leaves drift uncorrected.
+   under one electron stack: 205 um2 free, 0.053 mm2 per block
+   The electron band as costed: 4 converters per stack serve only that stack's tiles: 96 converters for 24,768 results per layer -> 2,580 ns per layer at 10 ns, against 348 ns of analog attention.
+   architecture.py charges one 10 ns conversion per layer. Pooling every converter in a block onto the block's value lines fixes the count.
+
+5-6. The whole chip under each assumption (11 conversations; Cerebras CS-3 runs a 70B model at 2,100 tokens/s for one user)
+   case                               conv/group  conv ns  read ns  attn ns  tok/s one x Cerebras  error %  mJ/token  conv %      W  strip %
+   as drawn, 100 ns read                      16      170      270     2600      3,393        1.6      9.4     0.386      14   14.4        0
+   published today, 100 ns read                1      172      297      527      7,068        3.4      9.4     0.481      27   37.4        3
+   engineered target, 100 ns read             75       20      130      363     13,789        6.6      9.4     0.204       4   30.9       50
+   physical floor, 100 ns read               258        1      103      358     16,054        7.6      9.4     0.078       1   13.8        0
+   as drawn, 400 ns read                      16      170      570     2600      2,560        1.2      6.6     0.540      10   15.2        0
+   published today, 400 ns read                1      172      597      527      4,211        2.0      6.6     0.635      21   29.4        3
+   engineered target, 400 ns read             75       20      430      363      5,934        2.8      6.6     0.354       2   23.1       50
+   physical floor, 400 ns read               258        1      403      358      6,318        3.0      6.6     0.226       0   15.7        0
+   published 6-bit, 100 ns read                7       30      155      359     12,128        5.8     10.2     0.383      11   51.1       46
+   published 6-bit, 400 ns read                7       30      455      359      5,604        2.7      7.7     0.538       8   33.2       46
+   as drawn, pooled, 100 ns read              16      170      270      368      8,612        4.1      9.4     0.386      14   36.5        0
+   as drawn, pooled, 400 ns read              16      170      570      368      4,714        2.2      6.6     0.540      10   28.0        0
+   mJ/token by part (100 ns read):
+   as drawn, 100 ns read              arrays 0.047  converters 0.054  calibration 0.000  digital 0.195  other 0.054
+   published today, 100 ns read       arrays 0.047  converters 0.132  calibration 0.009  digital 0.195  other 0.054
+   engineered target, 100 ns read     arrays 0.047  converters 0.007  calibration 0.004  digital 0.078  other 0.054
+   physical floor, 100 ns read        arrays 0.047  converters 0.001  calibration 0.001  digital 0.002  other 0.024
+   published 6-bit, 100 ns read       arrays 0.047  converters 0.044  calibration 0.009  digital 0.195  other 0.054
+   as drawn, pooled, 100 ns read      arrays 0.047  converters 0.054  calibration 0.000  digital 0.195  other 0.054
+
+Verdict
+   With today's smallest 8-bit converter shared in turn, a group fits 1 and conversion takes 172 ns of each 297 ns read. One conversation runs at 7,068 tokens/s (4,211 with the 400 ns read), 3.4 x and 2.0 x the fastest published digital result.
+   Converters then take 27% of the energy; the whole chip is 0.48 mJ per token, 37 W.
+   At the engineered target the 400 ns read gives 5,934 tokens/s (2.8 x) at 0.35 mJ; at the physical floor 6,318 tokens/s (3.0 x) at 0.23 mJ.
+   Against 8-bit digital arithmetic alone at 7 nm (5.5 mJ per token) that is 11 x less with today's converters (100 ns read), 9 x with the 400 ns read, 15 x at the target and 24 x at the floor.
+   The design as drawn is the weakest case: its electron converters, 4 under each stack, need 2,600 ns per layer for attention, and one conversation
+   runs at 3,393 tokens/s, not the 8,612 the project reports. Any of the other choices fixes this by pooling converters per block.
+   The speed advantage survives the converters in every case tried. What sets the speed is the integration time the noise needs,
+   then the conversion, then the hand-overs. The energy advantage over digital arithmetic narrows with today's converters but does not close.

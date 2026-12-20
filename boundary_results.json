@@ -1,0 +1,746 @@
+{
+ "crossings": {
+  "ion_results_per_token": 6853888,
+  "electron_results_per_token": 21795840,
+  "inputs_per_token": 4268032,
+  "digital_ops_per_token": 55838720.0,
+  "electron_results_per_layer_per_block": 24768,
+  "electron_blocks_per_conversation": 11,
+  "ion_results_per_read_per_group": 258,
+  "note": "analog to digital: every sum line of the ion arrays and every value line of the conversation band; digital to analog: every input value of every matrix (pulse widths) and every query (6-bit pulses)"
+ },
+ "survey": {
+  "rows": 399,
+  "smallest_8b": {
+   "first_author": "Lukas Kull",
+   "year": "2017",
+   "node_um": 0.014,
+   "architecture": "Pipe, SAR",
+   "enob": 8.03,
+   "fs_nyq_hz": 1500000000.0,
+   "energy_pj": 4.6133,
+   "area_um2": 1600.0,
+   "title": "A 10b 1.5GS/s Pipelined-SAR ADC with Background Second-Stage Common-Mode Regulation and Offset Calibration in 14nm CMOS FinFET"
+  },
+  "smallest_7b": {
+   "first_author": "Lukas Kull",
+   "year": "2017",
+   "node_um": 0.014,
+   "architecture": "Pipe, SAR",
+   "enob": 8.03,
+   "fs_nyq_hz": 1500000000.0,
+   "energy_pj": 4.6133,
+   "area_um2": 1600.0,
+   "title": "A 10b 1.5GS/s Pipelined-SAR ADC with Background Second-Stage Common-Mode Regulation and Offset Calibration in 14nm CMOS FinFET"
+  },
+  "smallest_6b": {
+   "first_author": "Serdar Abdullah Yonar",
+   "year": "2023",
+   "node_um": 0.005,
+   "architecture": "Time-based",
+   "enob": 6.236,
+   "fs_nyq_hz": 1250000000.0,
+   "energy_pj": 1.52,
+   "area_um2": 313.0,
+   "title": "An 8b 1.0-to-1.25GS/s 0.7-to-0.8V Single-Stage Time-Based Gated-Ring-Oscillator ADC with 2X\u2011 Interpolating Sense-Amplifier-Latches"
+  },
+  "cheapest_8b": {
+   "first_author": "J. Lee",
+   "year": "2022",
+   "node_um": 0.008,
+   "architecture": "SAR",
+   "enob": 10.007,
+   "fs_nyq_hz": 250000000.0,
+   "energy_pj": 2.24,
+   "area_um2": 3600.0,
+   "title": "A 0.56mW 63.6dB SNDR 250MS/s SAR ADC in 8nm FinFET"
+  },
+  "cheapest_7b": {
+   "first_author": "Jia-Ching Wang",
+   "year": "2023",
+   "node_um": 0.028,
+   "architecture": "Subranging",
+   "enob": 7.332,
+   "fs_nyq_hz": 2700000000.0,
+   "energy_pj": 1.1111,
+   "area_um2": 18000.0,
+   "title": "A 3-mW 2.7-GS/s 8b Subranging ADC with Multiple-Reference-Embedded Comparators"
+  },
+  "least_area_per_speed_8b": {
+   "first_author": "Lukas Kull",
+   "year": "2017",
+   "um2_per_gsps": 1066.6666666666667
+  }
+ },
+ "floor": {
+  "bits": 8,
+  "c_dac_ff": 5.186310897664,
+  "c_comparator_ff": 10.372621795328,
+  "transistors": 252,
+  "energy_pj": 0.038193532452864,
+  "energy_parts_fj": {
+   "comparator": 20.745243590656,
+   "capacitors": 0.648288862208,
+   "logic": 16.799999999999997
+  },
+  "thermal_floor_pj": 0.0038846207089567185,
+  "area_um2": 2.1,
+  "conversion_ns": 0.6218070977791824
+ },
+ "room": {
+  "ion_free_um2_per_stack": 102.67350000000005,
+  "strip_um2_per_stack": 43.75,
+  "ion_group_um2": 3985.5520000000015,
+  "electron_free_um2_per_stack": 205.19360000000006,
+  "electron_block_um2": 52529.561600000015,
+  "calibration_memory_um2_per_ion_stack": 54.17322834645669
+ },
+ "electron_local": {
+  "converters_serving_a_layer": 96,
+  "results_per_layer": 24768,
+  "conversion_ns_per_layer": 2580.0
+ },
+ "cases": {
+  "as drawn, 100 ns read": {
+   "name": "as drawn",
+   "converter": {
+    "area_um2": 150.0,
+    "rate_sps": 100000000.0,
+    "energy_pj": 1.9,
+    "enob": 8,
+    "electron_local": true,
+    "fixed_per_group": 16,
+    "electron_area_um2": 1.5,
+    "basis": "[assumed] the project's converter: 150 um2, 10 ns, 1.9 pJ under the ion stacks and 1.5 um2, 4 per stack, under the electron stacks"
+   },
+   "digital": {
+    "pj_per_op": 3.5,
+    "sram_pj_per_bit": 0.0,
+    "calibration_local": false,
+    "handover_ns": 0.0,
+    "reduction_ns": 0.0,
+    "delivery_loss": 0.1,
+    "rest": "mid",
+    "basis": "power.py middle; calibration constants and hand-over time not counted, as in architecture.py"
+   },
+   "read_ns": 100.0,
+   "placement": {
+    "ion_converters_per_group": 16,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 170.0,
+    "ion_converter_mm2": 10.1376,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 35019,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 10.0,
+    "electron_converter_mm2": 6.30342,
+    "digital_strip_taken_pct": 0.0
+   },
+   "read_cycle_ns": 270.0,
+   "attention_ns_per_layer": 2600.0,
+   "layer_ns": 3683.75,
+   "tokens_per_s_one_conversation": 3393.2813030200205,
+   "error_pct": 9.438407089791045,
+   "tokens_per_s_all": 37326.09433322022,
+   "times_cerebras_70b": 1.6158482395333431,
+   "mj_per_token": {
+    "analog_arrays": 0.04685056282623999,
+    "converters": 0.0544344832,
+    "calibration_fetch": 0.0,
+    "digital": 0.19543552,
+    "other": 0.05388829906305568,
+    "total": 0.38566975159822525
+   },
+   "converter_share_pct": 14.11427340993742,
+   "watts": 14.39554552962497,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 62.96296296296296
+  },
+  "published today, 100 ns read": {
+   "name": "published today",
+   "converter": {
+    "area_um2": 1600.0,
+    "rate_sps": 1500000000.0,
+    "energy_pj": 4.6133,
+    "enob": 8.03,
+    "basis": "[survey] smallest published at 8 effective bits and 100 MS/s or more: Lukas Kull 2017, 14 nm, 1600 um2, 1.5 GS/s, 4.6 pJ. Shared by many lines in turn."
+   },
+   "digital": {
+    "pj_per_op": 3.5,
+    "sram_pj_per_bit": 0.04,
+    "calibration_local": true,
+    "handover_ns": 25.0,
+    "reduction_ns": 25.0,
+    "delivery_loss": 0.1,
+    "rest": "mid",
+    "basis": "[paper] power.py middle (0.35 pJ at 7 nm, Jouppi 2021, x10); [assumed] SRAM 0.04 pJ/bit, a quarter of Horowitz 2014's 45 nm 0.16 pJ/bit; 25 ns to calibrate, move and drive each result (25 cycles at 1 GHz) and 25 ns for each normalisation sum"
+   },
+   "read_ns": 100.0,
+   "placement": {
+    "ion_converters_per_group": 1,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 172.0,
+    "ion_converter_mm2": 6.7584,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 32,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 516.0,
+    "electron_converter_mm2": 6.144,
+    "digital_strip_taken_pct": 3.4279505061865945
+   },
+   "read_cycle_ns": 297.0,
+   "attention_ns_per_layer": 526.6666666666666,
+   "layer_ns": 1768.4166666666665,
+   "tokens_per_s_one_conversation": 7068.4699118797425,
+   "error_pct": 9.438407089791045,
+   "tokens_per_s_all": 77753.16903067716,
+   "times_cerebras_70b": 3.365938053276068,
+   "mj_per_token": {
+    "analog_arrays": 0.04685056282623999,
+    "converters": 0.1321697901824,
+    "calibration_fetch": 0.008772976640000001,
+    "digital": 0.19543552,
+    "other": 0.05388829906305568,
+    "total": 0.4808288635828653
+   },
+   "converter_share_pct": 27.487906860986943,
+   "watts": 37.38596790498694,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 57.91245791245792
+  },
+  "engineered target, 100 ns read": {
+   "name": "engineered target",
+   "converter": {
+    "area_um2": 30.0,
+    "rate_sps": 200000000.0,
+    "energy_pj": 0.25,
+    "enob": 8,
+    "per_line": true,
+    "basis": "[assumed] 10 x the floor's area and 4 x its energy, 5 ns. The area has a published precedent in pixel-parallel image sensor converters, 14 bits in a 5.94 um pitch (35 um2) at 40 nm (Sakakibara, IISW 2025), but those convert in microseconds; no published converter this small is this fast"
+   },
+   "digital": {
+    "pj_per_op": 1.4000000000000001,
+    "sram_pj_per_bit": 0.02,
+    "calibration_local": true,
+    "handover_ns": 10.0,
+    "reduction_ns": 10.0,
+    "delivery_loss": 0.07,
+    "rest": "mid",
+    "basis": "[assumed] power.py low (x4), SRAM at 0.02 pJ/bit, 10 cycles at 1 GHz per hand-over and per sum"
+   },
+   "read_ns": 100.0,
+   "placement": {
+    "ion_converters_per_group": 75,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 20.0,
+    "ion_converter_mm2": 9.504,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 1750,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 75.0,
+    "electron_converter_mm2": 6.3,
+    "digital_strip_taken_pct": 49.85652193475802
+   },
+   "read_cycle_ns": 130.0,
+   "attention_ns_per_layer": 362.764705882353,
+   "layer_ns": 906.5147058823529,
+   "tokens_per_s_one_conversation": 13789.075807472056,
+   "error_pct": 9.438407089791045,
+   "tokens_per_s_all": 151679.83388219262,
+   "times_cerebras_70b": 6.566226574986693,
+   "mj_per_token": {
+    "analog_arrays": 0.04685056282623999,
+    "converters": 0.007162432000000001,
+    "calibration_fetch": 0.0043864883200000005,
+    "digital": 0.07817420800000001,
+    "other": 0.05388829906305568,
+    "total": 0.2037943295239464
+   },
+   "converter_share_pct": 3.5145393970141816,
+   "watts": 30.911490048325014,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 15.384615384615385
+  },
+  "physical floor, 100 ns read": {
+   "name": "physical floor",
+   "converter": {
+    "area_um2": 2.1,
+    "rate_sps": 1608215801.2855659,
+    "energy_pj": 0.038193532452864,
+    "enob": 8,
+    "per_line": true,
+    "basis": "[floor] worked out below for a 2 nm class node; nobody has built it"
+   },
+   "digital": {
+    "pj_per_op": 0.03,
+    "sram_pj_per_bit": 0.005,
+    "calibration_local": true,
+    "handover_ns": 2.0,
+    "reduction_ns": 3.0,
+    "delivery_loss": 0.05,
+    "rest": "low",
+    "basis": "[floor] 0.03 pJ for a 16-bit operation with its register at 0.5 V; SRAM 5 fJ/bit; a hand-over is wire flight across a few mm (about 0.1 ns/mm repeated) plus a few gate delays; the sum is a tree of 13 adder stages"
+   },
+   "read_ns": 100.0,
+   "placement": {
+    "ion_converters_per_group": 258,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 0.6218070977791823,
+    "ion_converter_mm2": 2.2885632,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 25014,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 0.6218070977791823,
+    "electron_converter_mm2": 6.303528,
+    "digital_strip_taken_pct": 0.0
+   },
+   "read_cycle_ns": 102.62180709777918,
+   "attention_ns_per_layer": 358.3865129801322,
+   "layer_ns": 778.6237413712489,
+   "tokens_per_s_one_conversation": 16053.967193430315,
+   "error_pct": 9.438407089791045,
+   "tokens_per_s_all": 176593.63912773348,
+   "times_cerebras_70b": 7.6447462825858645,
+   "mj_per_token": {
+    "analog_arrays": 0.04685056282623999,
+    "converters": 0.0010942343161337265,
+    "calibration_fetch": 0.0010966220800000001,
+    "digital": 0.0016751615999999999,
+    "other": 0.02386800002872611,
+    "total": 0.07831380989365481
+   },
+   "converter_share_pct": 1.3972431141067296,
+   "watts": 13.829720683078001,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 0.6059210175345262
+  },
+  "as drawn, 400 ns read": {
+   "name": "as drawn",
+   "converter": {
+    "area_um2": 150.0,
+    "rate_sps": 100000000.0,
+    "energy_pj": 1.9,
+    "enob": 8,
+    "electron_local": true,
+    "fixed_per_group": 16,
+    "electron_area_um2": 1.5,
+    "basis": "[assumed] the project's converter: 150 um2, 10 ns, 1.9 pJ under the ion stacks and 1.5 um2, 4 per stack, under the electron stacks"
+   },
+   "digital": {
+    "pj_per_op": 3.5,
+    "sram_pj_per_bit": 0.0,
+    "calibration_local": false,
+    "handover_ns": 0.0,
+    "reduction_ns": 0.0,
+    "delivery_loss": 0.1,
+    "rest": "mid",
+    "basis": "power.py middle; calibration constants and hand-over time not counted, as in architecture.py"
+   },
+   "read_ns": 400.0,
+   "placement": {
+    "ion_converters_per_group": 16,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 170.0,
+    "ion_converter_mm2": 10.1376,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 35019,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 10.0,
+    "electron_converter_mm2": 6.30342,
+    "digital_strip_taken_pct": 0.0
+   },
+   "read_cycle_ns": 570.0,
+   "attention_ns_per_layer": 2600.0,
+   "layer_ns": 4883.75,
+   "tokens_per_s_one_conversation": 2559.5085743537243,
+   "error_pct": 6.639741438744968,
+   "tokens_per_s_all": 28154.594317890966,
+   "times_cerebras_70b": 1.2188136068351068,
+   "mj_per_token": {
+    "analog_arrays": 0.18740225130495997,
+    "converters": 0.0544344832,
+    "calibration_fetch": 0.0,
+    "digital": 0.19543552,
+    "other": 0.05388829906305568,
+    "total": 0.5402766089248173
+   },
+   "converter_share_pct": 10.075298893344257,
+   "watts": 15.211268743724064,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 29.82456140350877
+  },
+  "published today, 400 ns read": {
+   "name": "published today",
+   "converter": {
+    "area_um2": 1600.0,
+    "rate_sps": 1500000000.0,
+    "energy_pj": 4.6133,
+    "enob": 8.03,
+    "basis": "[survey] smallest published at 8 effective bits and 100 MS/s or more: Lukas Kull 2017, 14 nm, 1600 um2, 1.5 GS/s, 4.6 pJ. Shared by many lines in turn."
+   },
+   "digital": {
+    "pj_per_op": 3.5,
+    "sram_pj_per_bit": 0.04,
+    "calibration_local": true,
+    "handover_ns": 25.0,
+    "reduction_ns": 25.0,
+    "delivery_loss": 0.1,
+    "rest": "mid",
+    "basis": "[paper] power.py middle (0.35 pJ at 7 nm, Jouppi 2021, x10); [assumed] SRAM 0.04 pJ/bit, a quarter of Horowitz 2014's 45 nm 0.16 pJ/bit; 25 ns to calibrate, move and drive each result (25 cycles at 1 GHz) and 25 ns for each normalisation sum"
+   },
+   "read_ns": 400.0,
+   "placement": {
+    "ion_converters_per_group": 1,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 172.0,
+    "ion_converter_mm2": 6.7584,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 32,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 516.0,
+    "electron_converter_mm2": 6.144,
+    "digital_strip_taken_pct": 3.4279505061865945
+   },
+   "read_cycle_ns": 597.0,
+   "attention_ns_per_layer": 526.6666666666666,
+   "layer_ns": 2968.4166666666665,
+   "tokens_per_s_one_conversation": 4210.999129726847,
+   "error_pct": 6.639741438744968,
+   "tokens_per_s_all": 46320.99042699532,
+   "times_cerebras_70b": 2.005237680822308,
+   "mj_per_token": {
+    "analog_arrays": 0.18740225130495997,
+    "converters": 0.1321697901824,
+    "calibration_fetch": 0.008772976640000001,
+    "digital": 0.19543552,
+    "other": 0.05388829906305568,
+    "total": 0.6354357209094572
+   },
+   "converter_share_pct": 20.799867843947155,
+   "watts": 29.434011945217833,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 28.8107202680067
+  },
+  "engineered target, 400 ns read": {
+   "name": "engineered target",
+   "converter": {
+    "area_um2": 30.0,
+    "rate_sps": 200000000.0,
+    "energy_pj": 0.25,
+    "enob": 8,
+    "per_line": true,
+    "basis": "[assumed] 10 x the floor's area and 4 x its energy, 5 ns. The area has a published precedent in pixel-parallel image sensor converters, 14 bits in a 5.94 um pitch (35 um2) at 40 nm (Sakakibara, IISW 2025), but those convert in microseconds; no published converter this small is this fast"
+   },
+   "digital": {
+    "pj_per_op": 1.4000000000000001,
+    "sram_pj_per_bit": 0.02,
+    "calibration_local": true,
+    "handover_ns": 10.0,
+    "reduction_ns": 10.0,
+    "delivery_loss": 0.07,
+    "rest": "mid",
+    "basis": "[assumed] power.py low (x4), SRAM at 0.02 pJ/bit, 10 cycles at 1 GHz per hand-over and per sum"
+   },
+   "read_ns": 400.0,
+   "placement": {
+    "ion_converters_per_group": 75,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 20.0,
+    "ion_converter_mm2": 9.504,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 1750,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 75.0,
+    "electron_converter_mm2": 6.3,
+    "digital_strip_taken_pct": 49.85652193475802
+   },
+   "read_cycle_ns": 430.0,
+   "attention_ns_per_layer": 362.764705882353,
+   "layer_ns": 2106.514705882353,
+   "tokens_per_s_one_conversation": 5933.972340707748,
+   "error_pct": 6.639741438744968,
+   "tokens_per_s_all": 65273.69574778523,
+   "times_cerebras_70b": 2.825701114622737,
+   "mj_per_token": {
+    "analog_arrays": 0.18740225130495997,
+    "converters": 0.007162432000000001,
+    "calibration_fetch": 0.0043864883200000005,
+    "digital": 0.07817420800000001,
+    "other": 0.05388829906305568,
+    "total": 0.3541846361961768
+   },
+   "converter_share_pct": 2.0222311382340292,
+   "watts": 23.118940181609243,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 4.651162790697675
+  },
+  "physical floor, 400 ns read": {
+   "name": "physical floor",
+   "converter": {
+    "area_um2": 2.1,
+    "rate_sps": 1608215801.2855659,
+    "energy_pj": 0.038193532452864,
+    "enob": 8,
+    "per_line": true,
+    "basis": "[floor] worked out below for a 2 nm class node; nobody has built it"
+   },
+   "digital": {
+    "pj_per_op": 0.03,
+    "sram_pj_per_bit": 0.005,
+    "calibration_local": true,
+    "handover_ns": 2.0,
+    "reduction_ns": 3.0,
+    "delivery_loss": 0.05,
+    "rest": "low",
+    "basis": "[floor] 0.03 pJ for a 16-bit operation with its register at 0.5 V; SRAM 5 fJ/bit; a hand-over is wire flight across a few mm (about 0.1 ns/mm repeated) plus a few gate delays; the sum is a tree of 13 adder stages"
+   },
+   "read_ns": 400.0,
+   "placement": {
+    "ion_converters_per_group": 258,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 0.6218070977791823,
+    "ion_converter_mm2": 2.2885632,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 25014,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 0.6218070977791823,
+    "electron_converter_mm2": 6.303528,
+    "digital_strip_taken_pct": 0.0
+   },
+   "read_cycle_ns": 402.6218070977792,
+   "attention_ns_per_layer": 358.3865129801322,
+   "layer_ns": 1978.623741371249,
+   "tokens_per_s_one_conversation": 6317.522497398673,
+   "error_pct": 6.639741438744968,
+   "tokens_per_s_all": 69492.7474713854,
+   "times_cerebras_70b": 3.0083440463803206,
+   "mj_per_token": {
+    "analog_arrays": 0.18740225130495997,
+    "converters": 0.0010942343161337265,
+    "calibration_fetch": 0.0010966220800000001,
+    "digital": 0.0016751615999999999,
+    "other": 0.02386800002872611,
+    "total": 0.2258930827963108
+   },
+   "converter_share_pct": 0.48440364024798604,
+   "watts": 15.697930958296782,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 0.15443949801461515
+  },
+  "published 6-bit, 100 ns read": {
+   "name": "published 6-bit",
+   "converter": {
+    "area_um2": 313.0,
+    "rate_sps": 1250000000.0,
+    "energy_pj": 1.52,
+    "enob": 6.236,
+    "basis": "[survey] Serdar Abdullah Yonar 2023"
+   },
+   "digital": {
+    "pj_per_op": 3.5,
+    "sram_pj_per_bit": 0.04,
+    "calibration_local": true,
+    "handover_ns": 25.0,
+    "reduction_ns": 25.0,
+    "delivery_loss": 0.1,
+    "rest": "mid",
+    "basis": "[paper] power.py middle (0.35 pJ at 7 nm, Jouppi 2021, x10); [assumed] SRAM 0.04 pJ/bit, a quarter of Horowitz 2014's 45 nm 0.16 pJ/bit; 25 ns to calibrate, move and drive each result (25 cycles at 1 GHz) and 25 ns for each normalisation sum"
+   },
+   "read_ns": 100.0,
+   "placement": {
+    "ion_converters_per_group": 7,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 29.6,
+    "ion_converter_mm2": 9.254784,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 167,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 119.19999999999999,
+    "electron_converter_mm2": 6.27252,
+    "digital_strip_taken_pct": 45.64223622047231
+   },
+   "read_cycle_ns": 154.6,
+   "attention_ns_per_layer": 358.564705882353,
+   "layer_ns": 1030.714705882353,
+   "tokens_per_s_one_conversation": 12127.507183764548,
+   "error_pct": 10.210511690989813,
+   "tokens_per_s_all": 133402.57902141003,
+   "times_cerebras_70b": 5.775003420840261,
+   "mj_per_token": {
+    "analog_arrays": 0.04685056282623999,
+    "converters": 0.043547586560000004,
+    "calibration_fetch": 0.008772976640000001,
+    "digital": 0.19543552,
+    "other": 0.05388829906305568,
+    "total": 0.3833444395982253
+   },
+   "converter_share_pct": 11.359910843011379,
+   "watts": 51.139136895920394,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 19.146183699870637
+  },
+  "published 6-bit, 400 ns read": {
+   "name": "published 6-bit",
+   "converter": {
+    "area_um2": 313.0,
+    "rate_sps": 1250000000.0,
+    "energy_pj": 1.52,
+    "enob": 6.236,
+    "basis": "[survey] Serdar Abdullah Yonar 2023"
+   },
+   "digital": {
+    "pj_per_op": 3.5,
+    "sram_pj_per_bit": 0.04,
+    "calibration_local": true,
+    "handover_ns": 25.0,
+    "reduction_ns": 25.0,
+    "delivery_loss": 0.1,
+    "rest": "mid",
+    "basis": "[paper] power.py middle (0.35 pJ at 7 nm, Jouppi 2021, x10); [assumed] SRAM 0.04 pJ/bit, a quarter of Horowitz 2014's 45 nm 0.16 pJ/bit; 25 ns to calibrate, move and drive each result (25 cycles at 1 GHz) and 25 ns for each normalisation sum"
+   },
+   "read_ns": 400.0,
+   "placement": {
+    "ion_converters_per_group": 7,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 29.6,
+    "ion_converter_mm2": 9.254784,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 167,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 119.19999999999999,
+    "electron_converter_mm2": 6.27252,
+    "digital_strip_taken_pct": 45.64223622047231
+   },
+   "read_cycle_ns": 454.6,
+   "attention_ns_per_layer": 358.564705882353,
+   "layer_ns": 2230.714705882353,
+   "tokens_per_s_one_conversation": 5603.585239760931,
+   "error_pct": 7.697868989052028,
+   "tokens_per_s_all": 61639.43763737024,
+   "times_cerebras_70b": 2.668373923695681,
+   "mj_per_token": {
+    "analog_arrays": 0.18740225130495997,
+    "converters": 0.043547586560000004,
+    "calibration_fetch": 0.008772976640000001,
+    "digital": 0.19543552,
+    "other": 0.05388829906305568,
+    "total": 0.5379512969248174
+   },
+   "converter_share_pct": 8.095079760740145,
+   "watts": 33.15901541873972,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 6.511218653761548
+  },
+  "as drawn, pooled, 100 ns read": {
+   "name": "as drawn, pooled",
+   "converter": {
+    "area_um2": 150.0,
+    "rate_sps": 100000000.0,
+    "energy_pj": 1.9,
+    "enob": 8,
+    "electron_local": false,
+    "fixed_per_group": 16,
+    "electron_area_um2": 1.5,
+    "basis": "[assumed] the project's converter: 150 um2, 10 ns, 1.9 pJ under the ion stacks and 1.5 um2, 4 per stack, under the electron stacks"
+   },
+   "digital": {
+    "pj_per_op": 3.5,
+    "sram_pj_per_bit": 0.0,
+    "calibration_local": false,
+    "handover_ns": 0.0,
+    "reduction_ns": 0.0,
+    "delivery_loss": 0.1,
+    "rest": "mid",
+    "basis": "power.py middle; calibration constants and hand-over time not counted, as in architecture.py"
+   },
+   "read_ns": 100.0,
+   "placement": {
+    "ion_converters_per_group": 16,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 170.0,
+    "ion_converter_mm2": 10.1376,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 35019,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 10.0,
+    "electron_converter_mm2": 6.30342,
+    "digital_strip_taken_pct": 0.0
+   },
+   "read_cycle_ns": 270.0,
+   "attention_ns_per_layer": 367.764705882353,
+   "layer_ns": 1451.514705882353,
+   "tokens_per_s_one_conversation": 8611.693666859162,
+   "error_pct": 9.438407089791045,
+   "tokens_per_s_all": 94728.63033545078,
+   "times_cerebras_70b": 4.100806508028173,
+   "mj_per_token": {
+    "analog_arrays": 0.04685056282623999,
+    "converters": 0.0544344832,
+    "calibration_fetch": 0.0,
+    "digital": 0.19543552,
+    "other": 0.05388829906305568,
+    "total": 0.38566975159822525
+   },
+   "converter_share_pct": 14.11427340993742,
+   "watts": 36.53396733071341,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 62.96296296296296
+  },
+  "as drawn, pooled, 400 ns read": {
+   "name": "as drawn, pooled",
+   "converter": {
+    "area_um2": 150.0,
+    "rate_sps": 100000000.0,
+    "energy_pj": 1.9,
+    "enob": 8,
+    "electron_local": false,
+    "fixed_per_group": 16,
+    "electron_area_um2": 1.5,
+    "basis": "[assumed] the project's converter: 150 um2, 10 ns, 1.9 pJ under the ion stacks and 1.5 um2, 4 per stack, under the electron stacks"
+   },
+   "digital": {
+    "pj_per_op": 3.5,
+    "sram_pj_per_bit": 0.0,
+    "calibration_local": false,
+    "handover_ns": 0.0,
+    "reduction_ns": 0.0,
+    "delivery_loss": 0.1,
+    "rest": "mid",
+    "basis": "power.py middle; calibration constants and hand-over time not counted, as in architecture.py"
+   },
+   "read_ns": 400.0,
+   "placement": {
+    "ion_converters_per_group": 16,
+    "ion_fits_under_stacks": true,
+    "ion_conversion_ns_per_read": 170.0,
+    "ion_converter_mm2": 10.1376,
+    "ion_extra_die_mm2": 0.0,
+    "electron_converters_per_block": 35019,
+    "electron_fits": true,
+    "electron_conversion_ns_per_layer": 10.0,
+    "electron_converter_mm2": 6.30342,
+    "digital_strip_taken_pct": 0.0
+   },
+   "read_cycle_ns": 570.0,
+   "attention_ns_per_layer": 367.764705882353,
+   "layer_ns": 2651.514705882353,
+   "tokens_per_s_one_conversation": 4714.286506602773,
+   "error_pct": 6.639741438744968,
+   "tokens_per_s_all": 51857.15157263051,
+   "times_cerebras_70b": 2.2448983364775112,
+   "mj_per_token": {
+    "analog_arrays": 0.18740225130495997,
+    "converters": 0.0544344832,
+    "calibration_fetch": 0.0,
+    "digital": 0.19543552,
+    "other": 0.05388829906305568,
+    "total": 0.5402766089248173
+   },
+   "converter_share_pct": 10.075298893344257,
+   "watts": 28.017206000161075,
+   "die_area_added_mm2": 0.0,
+   "share_of_read_spent_converting_pct": 29.82456140350877
+  }
+ },
+ "cerebras_tokens_per_s": 2100
+}

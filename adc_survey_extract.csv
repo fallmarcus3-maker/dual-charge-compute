@@ -1,0 +1,403 @@
+# Extract of B. Murmann, "ADC Performance Survey 1997-2026", https://github.com/bmurmann/ADC-survey (file xls/ADCsurvey_latest.xlsx, cloned 2026-12-20).
+# Rows: converters with at least 5.5 effective bits at the high input frequency, at least 10 MS/s, and a reported area. enob = (SNDR_hf - 1.76) / 6.02.
+# Copyright (c) 2022, Boris Murmann. Redistributed under the survey's BSD 3-Clause License: see LICENSE-ADC-SURVEY.txt.
+conf,year,node_um,architecture,enob,fs_nyq_hz,power_w,energy_pj,area_um2,first_author,title
+ISSCC,1997,0.5,Folding,8.6,50000000.0,0.17,3400.0,1000000.0,K. Bult,A 170 mW 10 b 50 Msample/s CMOS ADC in 1 mm²
+ISSCC,1997,nan,"SDCT, BP",7.033,125200000.0,1.4,11182.1086,562500.0,Raghavan,A bandpass ΣΔ modulator with 92 dB SNR and center frequency continuously programmable from 0 to 70 MHz
+ISSCC,1998,1.0,"Pipe, TI",8.844,40000000.0,0.565,14125.0,22000000.0,D. Fu,Digital background calibration of a 10b 40Msample/s parallel pipelined ADC
+ISSCC,1998,1.0,"Pipe, TI",9.342,40000000.0,0.65,16250.0,42000000.0,K. Dyer,Analog background calibration of a 10b 40Msample/s parallel pipelined ADC
+ISSCC,1998,0.5,Pipe,10.837,10000000.0,0.265,26500.0,14500000.0,Joseph Ingino Jr. and Bruce Wooley,A continuously-calibrated 10Msample/s 12b 3.3V ADC
+ISSCC,1998,0.5,"Pipe, TI",6.9,75000000.0,0.07,933.3333,5500000.0,W. Bright,8b 75Msample/s 70mW parallel pipelined ADC incorporating double sampling
+VLSI,1998,0.6,Pipe,9.425,14300000.0,0.036,2517.4825,5750000.0,A.M. Abo,"A 1.5 V, 10-bit, 14 MS/s CMOS pipeline analog-to-digital converter"
+VLSI,1998,nan,"Two-Step, Pipe",6.9,100000000.0,0.18,1800.0,3300000.0,Sugawara,A 2.5 V 100 MS/s 8 bit ADC using pre-linearization input buffer andlevel up DAC/subtractor
+ISSCC,1999,1.2,"SDSC, Pipe",11.502,18000000.0,0.324,18000.0,47000000.0,Paul,A Nyquist-rate pipelined oversampling A/D converter
+ISSCC,1999,0.35,Two-Step,7.8,25000000.0,0.195,7800.0,800000.0,Hendrik van der Ploeg and Robert Remmers,A 3.3V 10b 25Msample/s two-step ADC in 0.35µm CMOS
+ISSCC,1999,nan,Folding,8.7,40000000.0,0.065,1625.0,800000.0,Gian Hoogzaad and Raf Roovers,A 65 mW 10 b 40 Msample/s BiCMOS Nyquist ADC in 0.8 mm 2
+ISSCC,1999,0.5,Two-Step,9.458,20000000.0,0.075,3750.0,1600000.0,Brian Brandt and Joseph Lutsky,A 75mW 10b 20MSample/s CMOS subranging ADC with 59dB SNDR
+ISSCC,1999,0.4,Flash,5.5,500000000.0,0.4,800.0,2400000.0,Yuko Tamba and Kazuo Yamakido,A CMOS 6b 500MSample/s ADC for a hard disk drive read channel
+VLSI,1999,nan,Pipe,7.183,500000000.0,0.95,1900.0,5500000.0,K. Irie,An 8 b 500 MS/s full Nyquist cascade A/D converter
+VLSI,1999,0.5,"Pipe, Folding",6.734,100000000.0,0.165,1650.0,1680000.0,Myung-Jun Choe   Bang-Sup Song   Bacrania,An 8 b 100 MSample/s CMOS pipelined folding ADC
+ISSCC,2000,0.5,Pipe,11.336,65000000.0,0.43,6615.3846,10000000.0,Larry Singer,A 12b 65Msample/s CMOS ADC with 82dB SFDR at 120MHz
+ISSCC,2000,0.6,Folding,10.339,50000000.0,0.85,17000.0,16000000.0,Hui Pan,"A 3.3V, 12b, 50Msample/s A/D converter in 0.6µm CMOS with over 80dB SFDR"
+ISSCC,2000,0.5,Pipe,7.066,80000000.0,0.25,3125.0,10300000.0,Jun Ming and Stephen H. Lewis,An 8b 80Msample/s pipelined ADC with background calibration
+VLSI,2000,0.35,Folding,6.385,125000000.0,0.11,880.0,800000.0,Kwangho Yoon   Jeongho Lee   Deog-Kyoon Jeong   Wonchan Kim,An 8-bit 125 MS/s CMOS folding ADC for Gigabit Ethernet LSI
+ISSCC,2001,0.25,SDSC,8.179,10000000.0,0.0135,1350.0,360000.0,Burger,"A 13.5mW, 185 MSample/s ΔΣ-modulator for UMTS/GSM dual-standard IF reception"
+ISSCC,2001,0.35,Flash,5.522,1300000000.0,0.545,419.2308,800000.0,Michael Choi and Asad A. Abidi,A 6b 1.3Gsample/s A/D converter in 0.35µm CMOS
+ISSCC,2001,0.35,Flash,5.65,1100000000.0,0.3,272.7273,350000.0,Govert Geelen,A 6b 1.1Gsample/s CMOS A/D converter
+ISSCC,2001,0.18,Pipe,9.196,100000000.0,0.18,1800.0,2500000.0,Yong-In Park,A 10b 100Msample/s CMOS pipelined ADC with 1.8V power supply
+ISSCC,2001,0.25,Two-Step,10.837,54000000.0,0.295,5462.963,1000000.0,Hendrik van der Ploeg,A 2.5V 12b 54 Msample/s 0.25 µm CMOS ADC in 1 mm²
+ISSCC,2001,0.35,Pipe,11.801,75000000.0,0.318,4240.0,7800000.0,Dan Kelly,A 3V 340mW 14b 75MSPS CMOS ADC with 85dB SFDR at Nyquist
+VLSI,2001,0.18,Folding,7.183,30000000.0,0.018,600.0,960000.0,Sigenobu,An 8-bit 30 MS/s 18 mW ADC with 1.8 V single power supply
+ISSCC,2002,0.35,"Pipe, TI",6.2,4000000000.0,4.6,1150.0,28845600.0,Ken Poulton,A 4GSample/s 8b ADC in 0.35µm CMOS
+ISSCC,2002,0.18,Folding,5.688,450000000.0,0.05,111.1111,300000.0,Koji Sushihara and Akira Matsuzawa,A 7b 450MSample/s 50mW CMOS ADC in 0.3mm²
+ISSCC,2002,0.35,"Pipe, TI",9.143,120000000.0,0.234,1950.0,12500000.0,Shafiq M. Jamal,A 10b 120MSample/s time-interleaved analog-to-digital converter with digital background calibration
+ISSCC,2002,0.3,Pipe,8.678,30000000.0,0.016,533.3333,3120000.0,Daisuke Miyazaki,A 16mW 30MSample/s 10b pipelined A/D converter using a pseudo-differential architecture
+ISSCC,2002,0.13,SAR,8.844,20000000.0,0.012,600.0,80000.0,Franz Kuttner,A 1.2V 10b 20MSample/s non-binary successive approximation ADC in 0.13µm CMOS
+ISSCC,2002,nan,Pipe,11.336,50000000.0,0.715,14300.0,6000000.0,Waltari,A self-calibrated pipeline ADC with 200MHz IF-sampling frontend
+VLSI,2002,0.12,Folding,8.83,100000000.0,0.18,1800.0,320000.0,Blum,A 1.2 V 10-b 100-MSamples/s A/D converter in 0.12µm CMOS
+ISSCC,2003,0.13,SDSC,8.013,40000000.0,0.053,1325.0,2400000.0,Tabatabaei,A dual channel ΣΔ ADC with 40MHz aggregate signal bandwidth
+ISSCC,2003,0.18,Pipe,9.38,80000000.0,0.069,862.5,1850000.0,Byung-Moo Min,A 69mW 10b 80MS/s pipelined CMOS ADC
+ISSCC,2003,0.18,Pipe,8.346,150000000.0,0.123,820.0,2200000.0,Sang-Min Yoo,A 10b 150MS/s 123mW 0.18µm CMOS pipelined ADC
+ISSCC,2003,0.35,Pipe,10.837,75000000.0,0.29,3866.6667,7900000.0,Boris Murmann and Bernhard E. Boser,A 12b 75MS/s pipelined ADC using open-loop residue amplification
+ISSCC,2003,nan,Pipe,11.8,70000000.0,1.0,14285.7143,25000000.0,Alfio Zanchi,Impact of dielectric relaxation on a 14b pipeline ADC in 3V SiGe BiCMOS
+ISSCC,2004,0.18,SDSC,11.668,25000000.0,0.2,8000.0,950000.0,Balmelli,A 25 MS/s 14 b 200 mW ΣΔ modulator in 0.18 μm CMOS
+ISSCC,2004,0.18,Folding,7.5,600000000.0,0.2,333.3333,200000.0,Govert Geelen and Edward Paulus,An 8b 600MS/s 200mW CMOS folding A/D converter using an amplifier preset technique
+ISSCC,2004,0.13,Pipe,8.179,220000000.0,0.135,613.6364,1300000.0,Bjørnar Hernes,A 1.2V 220MS/s 10b pipeline ADC implemented in 0.13µm digital CMOS
+ISSCC,2004,0.18,"Pipe, TI",7.249,150000000.0,0.071,473.3333,1800000.0,Sotirios Limotyrakis,A 150MS/s 8b 71mW time-interleaved ADC in 0.18µm CMOS
+ISSCC,2004,0.13,Two-Step,7.6,125000000.0,0.021,168.0,90000.0,Jan Mulder,A 21mW 8b 125MS/s ADC occupying 0.09mm² in 0.13µm CMOS
+ISSCC,2004,0.18,Pipe,12.0,20000000.0,0.233,11650.0,11220000.0,Hung-Chih Liu,A 15b 20MS/s CMOS pipelined ADC with digital background calibration
+ISSCC,2004,0.25,Pipe,12.166,50000000.0,0.78,15600.0,5550000.0,K. Nair and R. Harjani,A 96dB SFDR 50MS/s digitally enhanced CMOS pipeline A/D converter
+ISSCC,2004,0.18,Pipe,11.934,10000000.0,0.112,11200.0,15000000.0,Yun Chiu,A 1.8V 14b 10MS/s pipelined ADC in 0.18µm CMOS with 99dB SFDR
+ISSCC,2004,0.25,Pipe,11.767,80000000.0,0.755,9437.5,19600000.0,Carl R. Grace,A 12b 80MS/s pipelined ADC with bootstrapped digital calibration
+ISSCC,2004,0.13,Pipe,9.0,80000000.0,0.033,412.5,300000.0,Olaf Stroeble,An 80MHz 10b pipeline ADC with dynamic range doubling and dynamic reference selection
+ISSCC,2004,0.18,Pipe,9.841,30000000.0,0.35,11666.6667,15960000.0,Seung-Tak Ryu,A 14b-linear capacitor self-trimming pipelined ADC
+VLSI,2004,0.18,Folding,6.352,600000000.0,0.207,345.0,500000.0,Zheng-Yu Wang   Hui Pan   Chung-Ming Chang   Hai-Rong Yu   Chang,A 600 MSPS 8-bit folding ADC in 0.18 µm CMOS
+VLSI,2004,nan,Pipe,9.74,180000000.0,1.2,6666.6667,8000000.0,Gulati,A highly integrated analog baseband transceiver featuring a 12-bit 180MSPS pipelined A/D converter for multi-channel wireless LAN
+VLSI,2004,0.18,"Pipe, TI, SwOpAmp",9.209,50000000.0,0.029,580.0,1300000.0,B. Vaz,A 1.5-V 10-b 50 MS/s time-interleaved switched-opamp pipeline CMOS ADC with high energy efficiency
+ISSCC,2005,0.18,"SDSC, Pipe",11.917,20000000.0,0.24,12000.0,4000000.0,Bosi,An 80MHz 4× oversampled cascaded ΔΣ-pipelined ADC with 75dB DR and 87dB SFDR
+ISSCC,2005,0.09,Pipe,8.445,12000000.0,0.0033,275.0,300000.0,Wang,A 3.3 mW 12 MS/s 10b pipelined ADC in 90 nm digital CMOS
+ISSCC,2005,0.18,"Pipe, Scalable",8.844,50000000.0,0.035,700.0,1200000.0,Ahmed,A 50 MS/s (35 mW) to 1 kS/s (15 μW) power scaleable 10b pipelined ADC with minimal bias current variation
+ISSCC,2005,0.18,Pipe,8.628,125000000.0,0.04,320.0,660000.0,Yoshioka,A 10 b 125 MS/s 40 mW pipelined ADC in 0.18 μm CMOS
+ISSCC,2005,0.18,Pipe,7.565,200000000.0,0.03,150.0,150000.0,Hwi-Cheol Kim,A 30mW 8b 200MS/s pipelined CMOS ADC using a switched-opamp technique
+ISSCC,2005,0.18,"SDCT, Complex, BP",11.136,46000000.0,0.043,934.7826,950000.0,Yaghini,A 43mW CT complex ΔΣ ADC with 23MHz of signal bandwidth and 68.8dB SNDR
+VLSI,2005,0.18,Pipe,9.475,10000000.0,0.081,8100.0,1900000.0,Anderson,A reconfigurable pipelined ADC in 0.18 µm CMOS
+VLSI,2005,0.18,Pipe,9.093,80000000.0,0.094,1175.0,1900000.0,Anderson,A reconfigurable pipelined ADC in 0.18 µm CMOS
+VLSI,2005,0.18,Pipe,11.402,20000000.0,0.0337,1685.0,1150000.0,Matsui,A 14bit digitally self-calibrated pipelined ADC with adaptive bias optimization for arbitrary speeds up to 40MS/s
+ISSCC,2006,0.13,SDCT,12.0,40000000.0,0.02,500.0,1200000.0,Mitteregger,A 14b 20mW 640MHz CMOS CT ΔΣ ADC with 20MHz Signal Bandwidth and 12b ENOB
+ISSCC,2006,0.09,Pipe,9.3,64000000.0,0.022,343.75,300000.0,Geelen,A 90nm CMOS 1.2V 10b Power and Speed Programmable Pipelined ADC with 0.5pJ/Conversion-Step
+ISSCC,2006,0.18,Pipe,8.777,50000000.0,0.018,360.0,1430000.0,Ryu,A 10b 50MS/s Pipelined ADC with Opamp Current Reuse
+ISSCC,2006,0.09,"Two-Step, Subranging",10.1,40000000.0,0.03,750.0,4672800.0,Shimizu,A 30mW 12b 40MS/s Subranging ADC with a High-Gain Offset-Canceling Positive-Feedback Amplifier in 90nm Digital CMOS
+ISSCC,2006,0.13,Pipe,10.671,100000000.0,0.224,2240.0,1020000.0,Bogner,A 14b 100MS/s Digitally Self-Calibrated Pipelined ADC in 0.13µm CMOS
+ISSCC,2006,0.13,Pipe,9.209,50000000.0,0.015,300.0,200000.0,Choi,A 15mW 0.2mm² 10b 50MS/s ADC with Wide Input Range
+ISSCC,2006,0.18,Pipe,10.837,40000000.0,0.268,6700.0,3600000.0,Ray,A 13b Linear 40MS/s Pipelined ADC with Self-Configured Capacitor Matching
+ISSCC,2006,0.13,"Pipe, TI",8.346,1000000000.0,0.25,250.0,3500000.0,S. Gupta,A 1GS/s 11b Time-Interleaved ADC in 0.13µm CMOS
+VLSI,2006,0.13,Algorithmic,9.01,10000000.0,0.01,1000.0,190000.0,M. Kim   P. Hanumolu   U.-K. Moon,A 10MS/s 11-b 0.19mm² Algorithmic ADC with Improved Clocking
+VLSI,2006,0.18,"Pipe, SwOpAmp",6.601,100000000.0,0.03,300.0,2040000.0,Y. Wu,A 1-V 100MS/s 8-bit CMOS Switched-Opamp Pipelined ADC Using Loading-Free Architecture
+VLSI,2006,0.18,"Pipe, SwOpAmp",7.1,40000000.0,0.03,750.0,2040000.0,Y. Wu,A 1-V 100MS/s 8-bit CMOS Switched-Opamp Pipelined ADC Using Loading-Free Architecture
+VLSI,2006,0.09,SDSC,10.173,40960000.0,0.078,1904.2969,1300000.0,J. Paramesh   R. Bishop   K. Soumyanath   D. Allstot,An 11-Bit 330MHz 8X OSR Σ-spl Delta/ Modulator for Next-Generation WLAN
+ISSCC,2007,0.09,"SDCT, Complex, BP",11.169,40000000.0,0.056,1400.0,500000.0,Breems,A 56mW CT Quadrature Cascaded ΣΔ Modulator with 77dB DR in a Near Zero-IF 20MHz Band
+ISSCC,2007,0.13,SDSC,10.173,20000000.0,0.0205,1025.0,400000.0,Christen,A 0.13μm CMOS EDGE/UMTS/WLAN Tri-Mode ΔΣ ADC with -92dB THD
+ISSCC,2007,0.09,SAR,7.4,20000000.0,0.00029,14.5,80000.0,Craninckx,"A 65fJ/Conversion-Step, 0–50MS/s 0–0.7mW 9bit Charge Sharing SAR ADC in 90nm Digital CMOS"
+ISSCC,2007,0.09,Pipe,8.246,80000000.0,0.0065,81.25,637200.0,Yoshioka,A 0.8V 10b 80MS/s 6.5mW Pipelined ADC with Regulated Overdrive Voltage Biasing
+ISSCC,2007,0.09,Two-Step,9.1,160000000.0,0.084,525.0,420000.0,Huber,A 10b 160MS/s 84mW 1V Subranging ADC in 90nm CMOS
+ISSCC,2007,0.09,Pipe,9.176,30000000.0,0.0047,156.6667,320000.0,Young-Deuk Jeon,A 4.7mW 0.32mm² 10b 30MS/s Pipelined ADC Without a Front-End S/H in 90nm CMOS
+ISSCC,2007,0.09,Pipe,8.844,205000000.0,0.061,297.561,1000000.0,Seung-Chul Lee,A 10b 205MS/s 1.0mm² 90nm CMOS Pipeline ADC for Flat Panel Display Applications
+ISSCC,2007,0.18,"Pipe, ZCBC",6.4,200000000.0,0.0085,42.5,50000.0,Brooks,A Zero-Crossing Based 8b 200MS/s Pipelined ADC
+ISSCC,2007,0.13,Pipe,8.678,205000000.0,0.0925,451.2195,520000.0,Hernes,A 92.5mW 205MS/s 10b Pipeline IF ADC Implemented in 1.2V/3.3V 0.13&[mu]m CMOS
+ISSCC,2007,0.09,"Pipe, TI",8.678,800000000.0,0.35,437.5,1400000.0,Cheng-Chung Hsu,An 11-Bit 800-MS/s Time-Interleaved ADC with Digital Background Calibration
+VLSI,2007,0.13,"SAR, TI",7.7,1350000000.0,0.16842865690842895,124.762,1600000.0,Louwsma,"A 1.35 GS/s, 10b, 175 mW Time-Interleaved AD Converter in 0.13μm CMOS"
+VLSI,2007,0.09,"Pipe, TI",6.5,1100000000.0,0.046,41.8182,190000.0,Cheng-Chung Hsu,7b 1.1GS/s Reconfigurable Time-Interleaved ADC in 90nm CMOS
+VLSI,2007,0.18,"Pipe, Log",5.688,22000000.0,0.00254,115.4545,560000.0,J. Lee,A 2.5mW 80dB DR 36dB SNDR 22MS/s Logarithmic Pipeline ADC
+VLSI,2007,0.25,Pipe,11.452,30000000.0,0.102,3400.0,8000000.0,K. Honda,A 14b Low-power Pipeline A/D Converter Using a Pre-charging Technique
+VLSI,2007,0.09,Pipe,10.007,40000000.0,0.016,400.0,280000.0,K.-J. Lee,A 90nm CMOS 0.28mm² 1V 12b 40MS/s ADC with 0.39pJ/Conversion-Step
+VLSI,2007,0.09,Pipe,7.698,10000000.0,0.0023,230.0,850000.0,J. Shen and P. Kinget,A 0.5V 8bit 10Msps Pipelined ADC in 90nm CMOS
+VLSI,2007,0.18,SDCT,10.837,15000000.0,0.0636,4240.0,1400000.0,S.D. Kulchycki,A 1.2-V 77-dB 7.5-MHz Continuous-Time/Discrete-Time Cascaded ΣΔ Modulator
+ISSCC,2008,0.09,SAR,8.561,40000000.0,0.00082,20.5,90200.0,V. Giannini,An 820uW 9b 40MS/s Noise-Tolerant Dynamic0SAR ADC in 90nm Digital CMOS
+ISSCC,2008,0.09,Two-Step,6.352,150000000.0,0.0001335,0.89,62500.0,G. Van der Plas,A 150MS/s 133uW 7b ADC in 90nm Digital CMOS Using a Comparator-Based Asynchronous Binary-Search Sub-ADC
+ISSCC,2008,0.065,Pipe,9.508,100000000.0,0.0045,45.0,70000.0,M. Boulemnakher,A 1.2V 4.5mW 10b 100MS/s Pipeline ADC in 65nm CMOS
+ISSCC,2008,0.09,SDSC,10.339,40000000.0,0.0279,697.5,1000000.0,P. Malla,A 28mW Spectrum-Sensing Reconfigurable 20MHz 72dB-SNR 70dB-SNDR DT delta sigma ADC for 802.11n/WiMax Receivers
+ISSCC,2008,0.18,SDCT,13.329,20000000.0,0.1,5000.0,700000.0,W. Yang,A 100mW 10MHz-BW CT delta sigma Modulator with 87dB DR and -91dBc IMD
+ISSCC,2008,0.18,Pipe,10.455,20000000.0,0.0087,435.0,2300000.0,B. Gregoire,An Over-60dB True Rail-to-Rail Performance Using Correlated Level Shifting and an Opamp with 30dB Loop Gain
+ISSCC,2008,0.065,Pipe,9.658,200000000.0,0.18,900.0,1100000.0,K-W. Hsueh,A 1V 11b 200MS/s Pipelined ADC with Digital Background Calibration in 65nm CMOS
+ISSCC,2008,0.09,Two-Step,6.086,300000000.0,0.034,113.3333,290000.0,Y. Shimizu,A Split-Load Interpolation-Amplifier-Array 300MS/s 8b Subranging Adc in 90nm CMOS
+VLSI,2008,0.065,"Pipe, TI",7.05,800000000.0,0.3,375.0,120000.0,W.-H. Tu,A 1.2V 30mW 8b 800MS/s Time-Interleaved ADC in 65nm CMOS
+VLSI,2008,0.09,Pipe,11.336,100000000.0,0.25,2500.0,1000000.0,H. Van de Vel,A 1.2V 250mW 14b 100MS/s Digitally Calibrated Pipeline ADC in 90nm CMOS
+VLSI,2008,0.18,Ext. Counting,11.003,23000000.0,0.048,2086.9565,500000.0,C. Lee,A 14b 23MS/s 48mW Resetting Σ Δ ADC with 87dB SFDR 11.7b ENOB & 0.5mm² Area
+VLSI,2008,0.09,Pipe,7.631,50000000.0,0.00144,28.8,123000.0,J. Hu,"A 9.4-bit, 50-MS/s, 1.44-mW Pipelined ADC Using Dynamic Residue Amplification"
+VLSI,2008,0.065,"Pipe, ZCBC",8.728,26000000.0,0.00551,211.9231,330000.0,S.-K. Shin,A Fully-Differential Zero-Crossing-Based 1.2V 10b 26MS/s Pipelined ADC in 65nm CMOS
+VLSI,2008,0.18,Pipe,10.339,50000000.0,0.01836,367.2,260000.0,H.-C. Choi,A 12b 50MS/s 10.2mA 0.18μm CMOS Nyquist ADC with a Fully Differential Class-AB Switched OP-AMP
+VLSI,2008,0.18,Pipe,10.654,250000000.0,0.14,560.0,890000.0,M. Anthony,A Process-Scalable Low-Power Charge-Domain 13-bit Pipeline ADC
+ISSCC,2009,0.13,"SAR, TI",6.85,600000000.0,0.03,50.0,1100000.0,Wenbo Liu,A 600MS/s 30mW 0.13µm CMOS ADC Array Achieving Over 60dB SFDR with Adaptive Digital Equalization
+ISSCC,2009,0.09,Pipe,8.512,500000000.0,0.055,110.0,490000.0,Ashutosh Verma,A 10b 500MHz 55mW CMOS ADC
+ISSCC,2009,0.18,Pipe,12.498,125000000.0,0.385,3080.0,10000000.0,Siddharth Devarajan,A 16b 125MS/s 385mW 78.7dB SNR CMOS Pipeline ADC
+ISSCC,2009,0.09,Pipe,11.136,100000000.0,0.13,1300.0,4000000.0,Andrea Panigada,A 130mW 100MS/s Pipelined ADC with 69dB SNDR Enabled by Digital Harmonic Distortion Correction
+ISSCC,2009,0.18,Pipe,9.375,50000000.0,0.0099,198.0,1400000.0,Imran Ahmed,A 50MS/s 9.9mW Pipelined ADC with 58dB SNDR in 0.18µm CMOS Using Capacitive Charge-Pumps
+ISSCC,2009,0.09,"Pipe, ZCBC",10.007,50000000.0,0.0045,90.0,300000.0,Lane Brooks,A 12b 50MS/s Fully Differential Zero-Crossing-Based ADC Without CMFB
+ISSCC,2009,0.13,SDCT,12.681,40000000.0,0.087,2175.0,450000.0,Matt Park,A 0.13µm CMOS 78dB SNDR 87mW 20MHz BW CT ΔΣ ADC with VCO-Based Integrator and Quantizer
+ISSCC,2009,0.065,SDCT,9.674,40000000.0,0.0105,262.5,154000.0,Vijay Dhanasekaran,A 20MHz BW 68dB DR CT ΔΣ ADC Based on a Multi-Bit Time-Domain Quantizer and Feedback Element
+VLSI,2009,0.11,SDCT,10.09,20000000.0,0.00532,266.0,320000.0,Kazuo Matsukawa,A 5th-Order Delta-Sigma Modulator with Single-Opamp Resonator
+VLSI,2009,0.09,SDCT,10.505,20000000.0,0.0068,340.0,400000.0,Pieter Crombez,A 500kHz-10MHz Multimode Power-Performance Scalable 83-to-67dB DR CTΔΣ in 90 nm Digital CMOS with Flexible Analog Core Circuitry
+VLSI,2009,0.045,SDSC,9.06,30000000.0,0.009,300.0,40000.0,Robert H.M. van Veldhoven,"Technology portable, 0.04mm2, Ghz-rate ΔΣ modulators in 65nm and 45nm CMOS"
+VLSI,2009,0.18,"SDSC, Pipe",12.233,10000000.0,0.036,3600.0,3750000.0,O. Rajaee,A 79dB 80MHz 8X-OSR Hybrid Delta-Sigma/Pipeline ADC
+VLSI,2009,0.13,SAR,8.346,100000000.0,0.00092,9.2,75000.0,Chun-Cheng Liu,A 0.92mW 10-bit 50-MS/s SAR ADC in 0.13μm CMOS Process
+VLSI,2009,0.13,SAR,10.173,11000000.0,0.00357,324.5455,700000.0,Joshua J. Kang and Michael P. Flynn,A 12b 11MS/s Successive Approximation ADC with two comparators in 0.13μm CMOS
+VLSI,2009,0.065,"VCO, BP",6.186,40000000.0,0.0086,215.0,700000.0,Yoon,A 1.5-GHz 63dB SNR 20mW direct RF sampling bandpass VCO-based ADC in 65nm CMOS
+VLSI,2009,0.065,Pipe,8.645,80000000.0,0.0112,140.0,125000.0,Yu,A dual-channel 10b 80MS/s pipeline ADC with 0.16mm² area in 65nm CMOS
+ISSCC,2010,nan,Pipe,12.581,250000000.0,0.85,3400.0,50000000.0,A. M. Ali,A 16b 250MS/s IF-Sampling Pipelined A/D Converter with Background Calibration
+ISSCC,2010,0.09,Pipe,8.661,100000000.0,0.0045000000000000005,45.0,57200.0,Y-C. Huang,A 10b 100MS/s 4.5mW Pipelined ADC with a Time Sharing Technique
+ISSCC,2010,0.18,"Pipe, ZCBC",11.252,10000000.0,0.0084,840.0,1110000.0,B. P. Hershberg,A 1.4V Signal Swing Hybrid CLS-Opamp/ZCBC Pipelined ADC Using a 300mV Output Swing Opamp
+ISSCC,2010,0.25,"Pipe, SAR",12.997,12500000.0,0.105,8400.0,4500000.0,C. P. Hurrell,An 18b 12.5MHz ADC with 93dB SNR
+ISSCC,2010,0.13,SAR,10.852,45000000.0,0.00302,67.1111,59000.0,W. Liu,A 12b 22.5/45MS/s 3.0mW 0.059mm² CMOS SAR ADC Achieving Over 90dB SFDR
+ISSCC,2010,0.065,"Pipe, SAR",8.429,40000000.0,0.00121,30.25,58500.0,M. Furuta,A 0.06mm² 8.9b ENOB 40MS/s Pipelined SAR ADC in 65nm CMOS
+ISSCC,2010,0.065,SAR,9.11,50000000.0,0.00082,16.4,39000.0,M. Yoshioka,A 10b 50MS/s 820μW SAR ADC with On-Chip Digital Calibration
+ISSCC,2010,0.065,SAR,9.01,100000000.0,0.00113,11.3,25600.0,C-C. Liu,A 10b 100MS/s 1.13mW SAR ADC with Binary-Scaled Error Compensation
+ISSCC,2010,0.09,SAR,7.748,10240000.0,6.9e-05,6.7383,70000.0,P. Harpe,A 30fJ/Conversion-Step 8b 0-to-10MS/s Asynchronous SAR ADC in 90nm CMOS
+VLSI,2010,0.09,SDCT,9.342,40000000.0,0.0085,212.5,400000.0,Y. Ke,A 2.8-to-8.5mW GSM/Bluetooth/UMTS/DVB-H/WLAN Fully Reconfigurable CTΔΣ with 200kHz to 20MHz BW for 4G Radios in 90nm Digital CMOS
+VLSI,2010,0.065,VCO,10.339,60000000.0,0.0114,190.0,20000.0,J. Daniels,A 0.02mm² 65nm CMOS 30MHz BW All-Digital Differential VCO-Based ADC with 64dB SNDR
+VLSI,2010,0.09,"Pipe, ZCBC",10.2,100000000.0,0.0062,62.0,320000.0,J. Chu,A Zero-Crossing Based 12b 100MS/s Pipelined ADC with Decision Boundary Gap Estimation Calibration
+VLSI,2010,0.065,"Pipe, SAR",10.4,50000000.0,0.0035,70.0,160000.0,C. Lee,A 12b 50MS/s 3.5mW SAR Assisted 2-Stage Pipeline ADC
+VLSI,2010,0.18,SAR,9.723,10000000.0,9.8e-05,9.8,86000.0,C.-C. Liu,A 1V 11fJ/Conversion-Step 10bit 10MS/s Asynchronous SAR ADC in 0.18μm CMOS
+VLSI,2010,0.09,SAR,8.69,150000000.0,0.00153,10.2,28000.0,Y.-Z. Lin,A 9-bit 150-MS/s 1.53-mW Subranged SAR ADC in 90-nm CMOS
+ISSCC,2011,0.065,"SAR, TI",7.764,2600000000.0,0.48,184.6154,5100000.0,K. Doris,A 480mw 2.6GS/s 10b 65nm cMoS Time-interleaved adc with 48.5dB SndR up to nyquist
+ISSCC,2011,0.04,"Pipe, TI",9.508,800000000.0,0.105,131.25,880000.0,J. Mulder,An 800MS/s dual-Residue pipeline adc in 40nm cMoS
+ISSCC,2011,0.18,Pipe,12.166,80000000.0,0.1,1250.0,9900000.0,J. Brunsilius,A 16b 80MS/s 100mw 77.6dB SnR cMoS pipeline adc
+ISSCC,2011,0.065,SAR,6.419,400000000.0,0.004,10.0,24000.0,H. Wei,A 0.024mm² 8b 400MS/s SaR adc with 2b/cycle and Resistive dac in 65nm cMoS
+ISSCC,2011,0.045,SDCT,10.505,250000000.0,0.256,1024.0,900000.0,M. Bolatkale,A 4GHz CT ΔΣ ADC with 70dB dR and -74dBFS THD in 125MHz BW
+ISSCC,2011,0.09,SDCT,10.256,50000000.0,0.008,160.0,150000.0,J. G. Kauffman,An 8mW 50MS/s cT ΔΣ Modulator with 81dB SFdR and digital Background dac inearization
+VLSI,2011,0.18,"SDSC, Pipe",11.95,10666666.666666666,0.013900000000000001,1303.125,1300000.0,O. Rajaee and U. Moon,A 12-ENOB 6X-OSR Noise-Shaped Pipelined ADC Utilizing a 9-bit Linear Front-End
+VLSI,2011,0.032,SDSC,10.173,40000000.0,0.028,700.0,130000.0,B. R. Carlton,"A 32nm, 1.05V, BIST Enabled, 10-40MHz, 11-9 Bit, 0.13mm² Digitized Integrator MASH ΔΣ ADC"
+VLSI,2011,0.04,"SDCT, BP",6.518,160000000.0,0.1635,1021.875,400000.0,E. Martens,A 48-dB DR 80-MHz BW 8.88-GS/s Bandpass ∆∑ ADC for RF Digitization with Integrated PLL and Polyphase Decimation Filter in 40nm CMOS
+VLSI,2011,0.04,"Pipe, TI",8.179,3000000000.0,0.5,166.6667,400000.0,C.-Y. Chen and J. Wu,A 12b 3GS/s Pipeline ADC with 500mW and 0.4 mm² in 40nm Digital CMOS
+VLSI,2011,0.04,Pipe,9.01,300000000.0,0.04,133.3333,420000.0,T. Miki,An 11b 300MS/s 0.24pJ/Conversion-Step Double-Sampling Pipelined ADC with On-Chip Full Digital Calibration for All Nonidealities Including Memory Effects
+VLSI,2011,0.09,Pipe,8.013,320000000.0,0.04,125.0,460000.0,M. Miyahara,A 10b 320 MS/s 40 mW Open-Loop Interpolated Pipeline ADC
+VLSI,2011,0.055,Subranging,6.352,1000000000.0,0.016,16.0,200000.0,Y.-H. Chung and J.-T. Wu,A 16-mW 8-Bit 1-GS/s Subranging ADC in 55nm CMOS
+VLSI,2011,0.09,SAR,7.1,40000000.0,0.000113,2.825,55000.0,J.-H. Tsai,"A 1-V, 8b, 40MS/s, 113µW Charge-Recycling SAR ADC with a 14µW Asynchronous Controller"
+VLSI,2011,0.13,"Single-Slope, TI",6.169,1000000000.0,0.0265,26.5,550000.0,S. Danesh,"A Reconfigurable 1GSps to 250MSps, 7-bit to 9-bit Highly Time-Interleaved Counter ADC in 0.13µm CMOS"
+VLSI,2011,0.09,VCO,9.525,16000000.0,0.0043,268.75,100000.0,S. Rao,A 71dB SFDR Open Loop VCO-Based ADC Using 2-Level PWM Modulation
+ISSCC,2012,0.04,"SDCT, BP",11.336,40000000.0,0.02,500.0,400000.0,J. Harrison et al.,An LC Bandpass ΔΣ ADC with 70dB SNDR over 20MHz Bandwidth Using CMOS DACs
+ISSCC,2012,0.065,"SDCT, BP",9.342,48001920.07680307,0.012,249.99,200000.0,H. Chae et al.,A 12mW Low Power Continuous-time Bandpass Δ;Σ; Modulator with 58dB SNDR and 24MHz Bandwidth at 200MHz IF
+ISSCC,2012,0.09,SDCT,12.664,20000000.0,0.016,800.0,360000.0,K. Reddy et al.,A 16mW 78dB SNDR 10MHz BW CT &#61508;&#931; ADC Using Residue-Cancelling VCO-Based Quantizer
+ISSCC,2012,0.09,SDCT,10.92,50000000.0,0.0085,170.0,230000.0,P. Witte et al.,"A 72dB DR, ΔΣ CT Modulator using digitally estimated, auxiliary DAC linearization achieving 88fJ/conv in a 25MHz BW"
+ISSCC,2012,0.09,SDCT,11.485,72000000.0,0.015,208.3333,120000.0,P. Shettigar et al.,"A 15mW, 3.6GSps CT-Σ;&#931; ADC with 36MHz Bandwidth and 83dB DR in 90nm CMOS"
+ISSCC,2012,0.045,SDCT,9.774,120000000.0,0.02,166.6667,490000.0,V. Srinivasan et al.,A 20mW 61dB SNDR (60MHz BW) 1b 3rd Order Continuous-Time Delta Sigma Modulator Clocked at 6GHz in 45nm CMOS
+ISSCC,2012,0.18,Pipe,12.465,20000000.0,0.0051,255.0,1980000.0,B. Hershberg et al.,Ring Amplifiers for Switched Capacitor Circuits
+ISSCC,2012,0.065,Pipe,9.176,200000000.0,0.00537,26.85,190000.0,Y. Chai et al.,A 5.37mW 10b 200MS/s Dual-Path Pipelined ADC
+ISSCC,2012,0.04,Pipe,9.01,250000000.0,0.0017,6.8,66000.0,B. Verbruggen et al.,A 1.7mW 11b 250MS/s 2-times Interleaved Fully Dynamic Pipelined SAR ADC in 40nm Digital CMOS
+ISSCC,2012,0.065,SAR,10.0,22000000.0,0.000806,36.6364,46200.0,J. Fredenburg,A 90MS/s 11MHz Bandwidth 62dB SNDR Noise-Shaping SAR ADC
+ISSCC,2012,0.04,SAR,8.711,80000000.0,0.005995,74.9375,79625.0,B. Malki et al.,A 70dB DR 10b 0-80MS/s Current Integrating SAR ADC with adaptive Dynamic Range
+ISSCC,2012,0.13,Pipe,11.402,30000000.0,0.00254,84.6667,240000.0,Ho-Young Lee,A 31.3fJ/Conversion-Step 70.4dB SNDR 30MS/s 1.2V Two-Step Pipelined ADC in 0.13um CMOS
+VLSI,2012,0.065,Pipe,8.412,1000000000.0,0.0329,32.9,225000.0,B.D. Sahoo,A 10-Bit 1-GHz 33-mW CMOS ADC
+VLSI,2012,0.18,Pipe,9.924,30000000.0,0.0026,86.6667,500000.0,B. Hershberg,A 61.5dB SNDR Pipelined ADC Using Simple Highly-Scalable Ring Amplifiers
+VLSI,2012,0.065,"SAR, TI",7.714,2800000000.0,0.0446,15.9286,180000.0,D. Stepanovic,A 2.8GS/s 44.6mW Time-Interleaved ADC Achieving 50.9dB SNDR and 3dB Effective Resolution Bandwidth of 1.5GHz in 65nm CMOS
+VLSI,2012,0.065,SAR TI,6.809,1000000000.0,0.0038,3.8,13000.0,C.-H. Chan,A 3.8mW 8b 1GS/s 2b/cycle Interleaving SAR ADC with Compact DAC Structure
+VLSI,2012,0.028,SAR,6.9,750000000.0,0.0045,6.0,4000.0,Y.-C. Lien,A 4.5-mW 8-b 750-MS/s 2-b/Step Asynchronous Subranged SAR ADC in 28-nm CMOS Technology
+VLSI,2012,0.065,"Pipe, TI",8.502,500000000.0,0.0082,16.4,46000.0,Y. Zhu,A 34fJ 10b 500 MS/s Partial-Interleaving Pipelined SAR ADC
+VLSI,2012,0.04,SDCT,11.336,20000000.0,0.00257,128.5,51000.0,K. Matsukawa,A 10 MHz BW 50 fJ/conv. Continuous Time ΔΣ Modulator with High-order Single Opamp Integrator using Optimization-based Design Method
+VLSI,2012,0.13,SDSC,11.452,10000000.0,0.0081,810.0,370000.0,T. Oh,A 5MHz BW 70.7dB SNDR Noise-Shaped Two-Step Quantizer Based ΔƩ ADC
+VLSI,2012,0.065,SDSC,10.837,30000000.0,0.037,1233.3333,280000.0,S.-C. Lee,An 85dB SFDR 67dB SNDR 8OSR 240MS/s ΣΔ ADC with Nonlinear Memory Error Calibration
+VLSI,2012,0.065,VCO,11.336,75000000.0,0.039,520.0,75000.0,G. Taylor,A Reconfigurable Mostly-Digital ΔΣ ADC with a Worst-Case FOM of 160dB
+ISSCC,2013,0.028,SDCT,11.934,36000000.0,0.0039,108.3333,80000.0,Y-S. Shu et al.,A 28fJ/Conv-Step CT ΔΣ Modulator with 78dB DR and 18MHz BW in 28nm CMOS Using a Highly Digital Multibit Quantizer
+ISSCC,2013,0.09,SAR,11.186,50000000.0,0.0042,84.0,97000.0,T. Morie et al.,A 71dB-SNDR 50MS/s 4.2mW CMOS SAR ADC by SNR enhancement techniques of utilizing noise
+ISSCC,2013,0.18,Pipe,11.884,60000000.0,0.068,1133.3333,1430000.0,Y. Miyahara et al.,Adaptive Opamp Gain and Nonlinearity Cancellation in Pipelined ADCs
+ISSCC,2013,0.065,"SAR, TI",8.013,3600000000.0,0.795,220.8333,7400000.0,E. Janssen et al.,An 11b 3.6GS/s Time-Interleaved SAR ADC in 65nm CMOS
+ISSCC,2013,0.032,SAR,6.236,1200000000.0,0.00306,2.55,1500.0,L. Kull et al.,A 3.1mW 8b 1.2GS/s Single-Channel Asynchronous SAR ADC with Alternate Comparators for Enhanced Speed in 32nm Digital SOI CMOS
+ISSCC,2013,0.045,"SAR, TI",8.213,900000000.0,0.0108,12.0,38000.0,H-K Hong et al.,An 8.6 ENOB 900MS/s Time-Interleaved 2b/cycle SAR ADC with a 1b/cycle Reconfiguration for Resolution Enhancement
+ISSCC,2013,0.065,"SAR, TI",11.551,80000000.0,0.0311,388.75,550000.0,R. Kapusta et al.,"A 14-bit, 80MS/s SAR ADC with 73.6dB SNDR in 65nm CMOS"
+VLSI,2013,0.055,SDCT,12.183,60000000.0,0.013,216.6667,71000.0,Chi-Lun Lo,A 75.1dB SNDR 840MS/s CT DS Modulator with 30MHz Bandwidth and 46.4fJ/conv FOM in 55nm CMOS
+VLSI,2013,0.065,"SDCT, BP",11.169,50000000.0,0.035,700.0,250000.0,Hyungil Chae and Michael P. Flynn,"A 69dB SNDR, 25MHz BW, 800MS/s Continuous-Time Bandpass ΔΣ ADC Using DAC Duty Cycle Control for Low Power and Reconfigurability"
+VLSI,2013,0.022,SDDT,10.671,30000000.0,0.0127,423.3333,40000.0,C.C. Lee,A 66dB SNDR 15MHz BW SAR Assisted ΔΣ ADC in 22nm Tri-gate CMOS
+VLSI,2013,0.09,VCO,11.983,10000000.0,0.0041,410.0,160000.0,S. Rao,"A 4.1mW, 12-bit ENOB, 5MHz BW, VCO-Based ADC with On-Chip Deterministic Digital Background Calibration in 90nm CMOS"
+VLSI,2013,0.18,Pipe,12.316,20000000.0,0.00296,148.0,1980000.0,B. Hershberg and U.-K. Moon,A 75.9dB-SNDR 2.96mW 29fJ/Conv-Step Ringamp-Only Pipelined ADC
+VLSI,2013,0.13,Pipe,10.538,70000000.0,0.00638,91.1429,500000.0,T. Oh,A 70MS/s 69.3dB SNDR 38.2fJ/Conversion-Step Time-Based Pipelined ADC
+VLSI,2013,0.065,Pipe,9.276,200000000.0,0.0115,57.5,260000.0,N. Dolev,"A 12-Bit, 200-MS/s, 11.5-mW Pipeline ADC Using a Pulsed Bucket Brigade Front-End"
+VLSI,2013,0.065,Pipe,8.379,800000000.0,0.019,23.75,180000.0,Shiuh-hua Wood Chiang,A 10-Bit 800-MHz 19-mW CMOS ADC
+VLSI,2013,0.032,"SAR, TI",5.85,8800000000.0,0.035,3.9773,25000.0,Lukas Kull,A 35mW 8 b 8.8 GS/s SAR ADC with Low-Power Capacitive Reference Buffers in 32 nm Digital SOI CMOS
+VLSI,2013,0.04,SAR,7.05,24576000.0,5.46e-05,2.2217,5800.0,K. Yoshioka,A 0.0058mm^2  7.0 ENOB 24MS/s 17fJ/conv. Threshold Configuring SAR ADC with Source Voltage Shifting and InterpolationTechnique
+VLSI,2013,0.028,Pipe,8.844,410000000.0,0.0021399999999999995,5.2195,110000.0,B. Verbruggen,A 2.1 mW 11b 410 MS/s Dynamic Pipelined SAR ADC with Background Calibration in 28nm Digital CMOS
+ISSCC,2014,0.028,"Pipe, SAR, TI",10.671,80000000.0,0.0015,18.75,136900.0,F. van der Goes,A 1.5mW 68dB SNDR 80Ms/s 2x interleaved SAR-Assisted Pipelined ADC in 28nm CMOS
+ISSCC,2014,0.065,Pipe,9.06,100000000.0,0.00246,24.6,100000.0,Y. Lim,"A 100MS/s, 10.5-Bit, 2.46mW Comparator-less Pipeline ADC using Self-biased Ring Amplifiers"
+ISSCC,2014,0.13,Pipe,11.85,48000000.0,0.0216,450.0,962500.0,D-Y. Chang,A 21mW 15b 48MS/s Zero-Crossing Pipeline ADC in  130nm CMOS with 74dB SNDR
+ISSCC,2014,0.065,"SAR, TI",8.246,1000000000.0,0.0189,18.9,780000.0,S. Lee,A 1GS/s 10b 18.9mW Time-interleaved SAR ADC with Background Timing-skew Calibration
+ISSCC,2014,0.04,"SAR, TI",7.681,1620000000.0,0.093,57.4074,830000.0,N. Le Dortz,A 1.62GS/s Time-Interleaved SAR ADC with fully digital background mismatch compensation achieving interleaving spurs below 70dBFS
+ISSCC,2014,0.04,Folding Flash,5.92,2200000000.0,0.0274,12.4545,52000.0,M. Miyahara,A 2.2GS/s 7b 27.4mW Time-based Folding Flash ADC with Resistive Averaged Voltage-to-Time Amplifiers
+ISSCC,2014,0.028,SDCT,11.767,91428571.42857143,0.235,2570.3125,900000.0,Y. Dong,A 235mW CT 0-3 MASH ADC achieving -167dBFS/Hz NSD with 53MHz BW
+ISSCC,2014,0.065,Pipe,11.003,1000000000.0,1.2,1200.0,18000000.0,A. M. Ali,A 14-bit 1 GS/s RF Sampling Pipelined ADC with Background Calibration
+VLSI,2014,0.18,Pipe,11.668,30000000.0,0.006,200.0,3060000.0,Hariprasath Venkatram,"A 48 fJ/CS, 74 dB SNDR, 87 dB SFDR, 85 dB THD, 30 MS/s Pipelined ADC Using Hybrid Dynamic Amplifier"
+VLSI,2014,0.065,Subranging,5.92,820000000.0,0.00426,5.1951,87000.0,Kentaro Yoshioka,7-bit 0.8-1.2GS/s Dynamic Architecture and Frequency Scaling Subrange ADC with Binary-Search/Flash Live Configuring Technique
+VLSI,2014,0.065,"SDCT, VCO",10.339,100000000.0,0.038,380.0,490000.0,Brian Young,75dB DR 50MHz BW 3rd Order CT-ΔΣ Modulator Using VCO-Based Integrators
+VLSI,2014,0.02,SDCT,10.92,160000000.0,0.023,143.75,100000.0,Stacy Ho,"A 23mW, 73dB Dynamic Range, 80MHz BW Continuous-Time Delta-Sigma Modulator in 20nm CMOS"
+VLSI,2014,0.09,SDCT,10.87,17000000.0,0.0043,252.9412,120000.0,Chan-Hsiang Weng,An 8.5MHz 67.2dB SNDR CTDSM with ELD Compensation Embedded Twin-T SAB and Circular TDC-based Quantizer in 90nm CMOS
+VLSI,2014,0.028,"Pipe, SAR, TI",10.505,200000000.0,0.0023,11.5,350000.0,Bob Verbruggen,A 70 dB SNDR 200 MS/s 2.3 mW dynamic pipelined SAR ADC in 28nm digital CMOS
+VLSI,2014,0.065,"Pipe, SAR",9.691,210000000.0,0.0053,25.2381,480000.0,Chin-Yu Lin and Tai-Cheng Lee,A 12-bit 210-MS/s 5.3-mW Pipelined-SAR ADC with a Passive Residue Transfer Technique
+VLSI,2014,0.028,SAR,10.854,100000000.0,0.008,80.0,100000.0,Michael Inerfield,An 11.5-ENOB 100-MS/s 8mW Dual-Reference SAR ADC in 28nm CMOS
+VLSI,2014,0.04,"Pipe, SAR",10.555,160000000.0,0.00496,31.0,42000.0,Yuan Zhou,A 12b 160MS/s Synchronous Two-Step SAR ADC Achieving 20.7fJ/step FoM with Opportunistic Digital Background Calibration
+ISSCC,2015,0.028,"SDCT, SAR",12.1,100000000.0,0.078,780.0,340000.0,D-Y. Yoon,"A 85dB DR, 74.6dB SNDR, 50MHz BW CT MASH ΔΣ Modulator in 28nm CMOS"
+ISSCC,2015,0.065,Pipe,10.621,250000000.0,0.0497,198.8,530000.0,H. H. Boo,A 12b 250MS/s Pipelined ADC with Virtual Ground Reference Buffers
+ISSCC,2015,0.04,SAR,12.066,35000000.0,0.0545,1557.1429,236000.0,M. Krämer,A 14b 35MS/s SAR ADC achieving 75dB SNDR and 99dB SFDR with loop-embedded input buffer in 40nm CMOS
+ISSCC,2015,0.065,"Pipe, SAR",11.485,50000000.0,0.001,20.0,50000.0,Y. Lim,A 1mW 71.5dB SNDR 50MS/s 13b Fully Differential Ring Amplifier Based SAR-Assisted Pipeline ADC in 65nm CMOS
+ISSCC,2015,0.028,"Pipe, TI",9.2,800000000.0,0.0764,95.5,230000.0,J. Mulder,An 800MS/s 10b/13b Receiver for 10GBase-T Ethernet in 28nm CMOS
+ISSCC,2015,0.045,"SAR, TI",9.027,1600000000.0,0.0173,10.8125,280000.0,B-R-S. Sung,A 21fJ/conversion-step 9 ENOB 1.6GS/s 2x Time-Interleaved FATI SAR ADC with Background Offset and Timing-skew Calibration in a 45nm CMOS
+ISSCC,2015,0.028,"Pipe, SAR, TI",7.365,5000000000.0,0.15,30.0,450000.0,M. Brandolini,A 5GS/s 150mW 10b SHA-less Pipelined/SAR Hybrid ADC in 28nm CMOS
+ISSCC,2015,0.045,"SAR, TI",8.213,1700000000.0,0.0154,9.0588,57000.0,H-K. Hong,A 2.6b/cycle-architecture-based 10b 1.7GS/s 15.4mW 4x Time-interleaved SAR ADC with a Multi-step Hardware Retirement Technique
+VLSI,2015,0.014,SAR,11.02,70000000.0,0.0043,61.4286,19000.0,C. C. Lee,A 12b 70MS/s SAR ADC with Digital Startup Calibration in 14nm CMOS
+VLSI,2015,0.065,SAR,9.342,12500000.0,0.0001207,9.656,12300.0,Z. Chen,"A 9.35-ENOB, 14.8 fJ/Conv.-Step Fully-Passive Noise-Shaping SAR ADC"
+VLSI,2015,0.045,"SAR, VCO",11.003,200000000.0,0.0034,17.0,60000.0,J. P. Mathew,A 12-Bit 200-MS/s 3.4-mW CMOS ADC with 0.85-V Supply
+VLSI,2015,0.028,Asynchronous,6.352,80000000.0,2.4e-05,0.3,3200.0,S. Patil,A 3-10fJ/Conv-Step 0.0032mm² Error-Shaping Alias-Free Asynchronous ADC
+VLSI,2015,0.04,SDCT,10.488,150000000.0,0.0228,152.0,90000.0,C. Briseno-Vidrios,A 75 MHz BW 68dB DR CT-ΣΔ Modulator with Single Amplifier Biquad Filter and a Broadband Low-Power Common-Gate Summing Technique
+VLSI,2015,0.065,"SDCT, VCO",11.585,100000000.0,0.054,540.0,500000.0,K. Reddy,A 54mW 1.2GS/s 71.5dB SNDR 50MHz BW VCO-Based CT ΔΣ ADC Using Dual Phase/Frequency Feedback in 65nm CMOS
+VLSI,2015,0.13,SDCT,12.216,20000000.0,0.0072,360.0,80000.0,T. Kim,A 7.2 mW 75.3 dB SNDR 10 MHz BW CT Delta-Sigma Modulator Using Gm-C-Based Noise-Shaped Quantizer and Digital Integrator
+VLSI,2015,0.016,SDCT,10.953,78000000.0,0.0124,158.9744,230000.0,T.-K. Kao,A 16nm FinFet 19/39MHz 78/72dB DR Noise-Injected Aggregated CTSDM ADC for Configurable LTE Advanced CCA/NCCA Application
+VLSI,2015,0.04,SDCT,10.821,80000000.0,0.00525,65.625,19400.0,S. Loeda,A 10/20/30/40 MHz Feed-Forward FIR DAC Continuous-Time ΔΣ ADC with Robust Blocker Performance for Radio Receivers
+VLSI,2015,0.028,SDCT,13.08,10000000.0,0.00316,316.0,66000.0,G. Wei,"A 13-ENOB, 5 MHz BW, 3.16 mW Multi-Bit Continuous-Time ΔΣ ADC in 28 nm CMOS with Excess-Loop-Delay Compensation Embedded in SAR Quantizer"
+ISSCC,2016,0.028,"SAR, TI",5.85,16000000000.0,0.32,20.0,593333.3,Delong Cui,A 320mW 32Gb/s 8b ADC-Based PAM-4 Analog Front-End with Programmable Gain Control and Analog Peaking in 28nm CMOS
+ISSCC,2016,0.065,SDCT,12.216,90000000.0,0.0247,274.4444,160000.0,Bo Wu,A 24.7mW 45MHz-BW 75.3dB-SNDR SAR-Assisted CT ΔΣ Modulator with 2nd-Order Noise Coupling in 65nm CMOS
+ISSCC,2016,0.065,SDCT,12.498,50000000.0,0.0414,828.0,250000.0,Lucien Breems,2.2GHz Continuous-Time ΔΣ ADC with -102dBc THD and 25MHz BW
+ISSCC,2016,0.065,SDCT,11.701,20000000.0,0.00157,78.5,27000.0,Blazej Nowacki,A 1V 77dB-DR 72dB-SNDR 10MHz-BW 2-1 MASH CT ΔΣM
+ISSCC,2016,0.028,SDCT,10.472,700000000.0,0.756,1080.0,1400000.0,Yunzhi Dong,A 930mW 69dB-DR 465MHz-BW CT 1-2 MASH ADC in 28nm CMOS
+ISSCC,2016,0.016,SDCT,10.56,320000000.0,0.04,125.0,155000.0,Su-Hao Wu,A 160MHz-BW 72dB-DR 40mW Continuous-Time ΔΣ Modulator in 16nm CMOS with Analog ISIReduction Technique
+ISSCC,2016,0.028,"Single-slope, SAR",10.41,100000000.0,0.00035,3.5,4700.0,Chun-Cheng Liu,A 0.35mW 12b 100MS/s SAR-Assisted Digital Slope ADC in 28nm CMOS
+ISSCC,2016,0.065,"Pipe, TI",8.927,4000000000.0,2.2,550.0,12000000.0,Matt Straayer,A 4GS/s Time-Interleaved RF ADC in 65nm CMOS with 4GHz Input Bandwidth
+ISSCC,2016,0.016,"Pipe, TI",9.01,4000000000.0,0.3,75.0,240000.0,Jiangfeng Wu,A 4GS/s 13b Pipelined ADC with Capacitor and Amplifier Sharing in 16nm CMOS
+ISSCC,2016,0.04,"SAR, TI",8.113,2600000000.0,0.0184,7.0769,825000.0,Chin-Yu Lin,A 10b 2.6GS/s Time-Interleaved SAR ADC with Background Timing-Skew Calibration
+ISSCC,2016,0.028,"Pipe, SAR, TI",9.342,600000000.0,0.0265,44.1667,76000.0,Alessandro Venca,A 0.076mm² 12b 26.5mW 600MS/s 4×-Interleaved Subranging SAR-ΔΣ ADC with On-Chip Buffer in 28nm CMOS
+VLSI,2016,0.065,SDCT,10.937,120000000.0,0.0133,110.8333,70000.0,A.Jain,"A 13.3mW 60MHz Bandwidth, 76dB DR 6GS/s CTDS M with Time Interleaved FIR Feedback"
+VLSI,2016,0.065,"SAR, TI",10.505,1600000000.0,0.0377,23.5625,900000.0,Jae-Won Nam,A 12-bit 1.6 GS/s Interleaved SAR ADC with Dual Reference Shifting and Interpolation Achieving 17.8 fJ/conv-step in 65nm CMOS
+VLSI,2016,0.028,"Pipe, SAR, TI",9.807,800000000.0,0.0146,18.25,92800.0,Yuan-Ching Lien,A 14.6mW 12b 800MS/s 4×Time-Interleaved Pipelined SAR ADC achieving 60.8dB SNDR with Nyquist input and sampling timing skew of 60fsrms without calibration
+VLSI,2016,0.016,"SAR, TI",8.063,1600000000.0,0.0082,5.125,23000.0,Ying-Zu Lin,A 8.2-mW 10-b 1.6-GS/s 4× TI SAR ADC with Fast Reference Charge Neutralization and Background Timing-Skew Calibration in 16-nm CMOS
+ISSCC,2017,0.016,"Pipe, SAR, TI",9.226,4000000000.0,0.513,128.25,1040000.0,Bruno Vaz,A 13b 4GS/s Digitally Assisted Dynamic 3-Stage Asynchronous Pipelined-SAR ADC
+ISSCC,2017,0.028,SAR,6.36,2400000000.0,0.005,2.0833,4300.0,Chi-Hang Chan,A 5mW 7b 2.4GS/s 1-then-2b/cycle SAR ADC with Background Offset Calibration
+ISSCC,2017,0.028,"SAR, TI",7.847,8000000000.0,0.3,37.5,184000.0,John P. Keane,An 8GS/s Time-Interleaved SAR ADC with Unresolved Decision Detection Achieving -58dBFS Noise and 4GHz Bandwidth in 28nm CMOS
+ISSCC,2017,0.028,"Pipe, TI",8.844,10000000000.0,2.9,290.0,7400000.0,S. Devarajan,A 12b 10GS/s Interleaved Pipeline ADC in 28nm CMOS Technology
+ISSCC,2017,0.028,SDSC,9.492,20000000.0,0.00665,332.5,15625.0,Man-Chia Chen,A pixel-pitch-matched ultrasound receiver for 3D photoacoustic imaging with integrated delta-sigma beamformer in 28nm UTBB FDSOI
+ISSCC,2017,0.028,SAR,12.947,10000000.0,0.00046,46.0,4900.0,Chun-Cheng Liu,A 0.46mW 5MHz-BW 79.7dB-SNDR Noise-Shaping SAR ADC with Dynamic-Amplifier-Based FIR-IIR Filter
+ISSCC,2017,0.13,SDCT,13.063,30000000.0,0.0114,380.0,170000.0,Taewook Kim,An 11.4mW 80.4dB-SNDR 15MHz-BW CT Delta-Sigma Modulator Using 6b Double-Noise-Shaped Quantizer
+ISSCC,2017,0.016,"SDCT, VCO",11.651,250000000.0,0.054,216.0,217000.0,Sheng-Jui Huang,A 125MHz-BW 71.9dB-SNDR VCO-Based CT ΔΣ ADC with Segmented Phase-Domain ELD Compensation in 16nm CMOS
+ISSCC,2017,0.065,"Pipe, SAR",10.256,330000000.0,0.00623,18.8788,80000.0,Hai Huang,A 12b 330MS/s Pipelined-SAR ADC with PVT-Stabilized Dynamic Amplifier Achieving <1dB SNDR Variation
+ISSCC,2017,0.014,"Pipe, SAR",8.03,1500000000.0,0.00692,4.6133,1600.0,Lukas Kull,A 10b 1.5GS/s Pipelined-SAR ADC with Background Second-Stage Common-Mode Regulation and Offset Calibration in 14nm CMOS FinFET
+ISSCC,2017,0.065,SAR,11.468,75000000.0,0.0249,332.0,340000.0,Hongda Xu,A 78.5dB-SNDR Radiation- and Metastability-Tolerant Two-Step Split SAR ADC Operating up to 75MS/s with 24.9mW Power Consumption in 65nm CMOS
+ISSCC,2017,0.028,"Pipe, SAR",9.857,160000000.0,0.0019,11.875,97000.0,Kentaro Yoshioka,A 0.7V 12b 160MS/s 12.8fJ/conv-step Pipelined-SAR ADC in 28nm CMOS with Digital Amplifier Technique
+VLSI,2017,0.028,SDCT,12.066,20000000.0,0.0042,210.0,100000.0,I.-H. Jang,A 4.2mW 10MHz BW 74.4dB SNDR Fourth-Order CT DSM with Second-Order Digital Noise Coupling Utilizing an 8b SAR ADC
+VLSI,2017,0.04,"SDCT, VCO",11.103,12000000.0,0.000524,43.6667,28000.0,S. Li and N. Sun,A 0.028mm² 19.8fJ/step 2nd-Order VCO-Based CT ΔΣ Modulator Using an Inherent Passive Integrator and Capacitive Feedback in 40nm CMOS
+VLSI,2017,0.04,SDCT,10.339,312000000.0,0.233,746.7949,450000.0,M. B. Dayanik,A 5GS/s 156MHz BW 70dB DR Continuous-Time Sigma-Delta Modulator with TimeInterleaved Reference Data-Weighted Averaging
+VLSI,2017,0.016,"Pipe, SAR, TI",10.339,303000000.0,0.0036,11.8812,113750.0,E. Martens,A 16nm 69dB SNDR 300MSps ADC with Capacitive Reference Stabilization
+VLSI,2017,0.028,Pipe,9.11,500000000.0,0.006,12.0,15000.0,K.-J. Moon,A 9.1 ENOB 21.7fJ/conversion-step 10b 500MS/s Single-Channel Pipelined SAR ADC with a Current-Mode Fine ADC in 28nm CMOS
+VLSI,2017,0.028,Pipe,9.06,600000000.0,0.0142,23.6667,620000.0,J. Lagos,"A Single-Channel, 600Msps, 12bit, Ringamp-Based Pipelined ADC in 28nm CMOS"
+VLSI,2017,0.04,"Pipe, SAR",11.867,100000000.0,0.0023,23.0,68000.0,Y. Lim and M. P. Flynn,A Calibration-Free 2.3 mW 73.2 dB SNDR 15b 100 MS/s Four-Stage Fully Differential Ring Amplifier Based SAR-Assisted Pipeline ADC
+VLSI,2017,0.014,SAR,11.186,50000000.0,0.0024,48.0,4300.0,Y.-Z. Lin,A 2.4-mW 25-MHz BW 300-MS/s Passive Noise Shaping SAR ADC with Noise Quantizer Technique in 14-nm CMOS
+VLSI,2017,0.014,SAR,9.749,300000000.0,0.0033,11.0,6000.0,D. Luu,A 12b 61dB SNDR 300MS/s SAR ADC with Inverter-Based Preamplifier and Common-Mode-Regulation DAC in 14nm CMOS FinFET
+VLSI,2017,0.016,"SAR, TI",8.03,2000000000.0,0.0104,5.2,14000.0,L. Luo,A 0.014mm² 10-Bit 2GS/s Time-Interleaved SAR ADC with Low-Complexity Background Timing Skew Calibration
+VLSI,2017,0.055,SAR,12.664,16000000.0,0.0163,1018.75,550000.0,J. Shen,A 16-Bit 16MS/s SAR ADC with On-Chip Calibration in 55nm CMOS
+VLSI,2017,0.065,Flash,6.468,2000000000.0,0.021,10.5,80000.0,S. Zhu,A 2GS/s 8b Flash ADC Based on Remainder Number System in 65nm CMOS
+ISSCC,2018,0.028,SAR,5.97,200000000.0,0.001,5.0,11000.0,Kentaro Yoshioka,A 20ch TDC/ADC Hybrid SoC for 240×96-Pixel 10%-Reflection <0.125%-Precision 200m-Range Imaging LiDAR with Smart Accumulation Technique
+ISSCC,2018,0.028,SDCT,12.963,100000000.0,0.0643,643.0,250000.0,Tao He,A 50MHz-BW Continuous-Time ΔΣ ADC with Dynamic Error Correction Achieving 79.8dB SNDR and 95.2dB SFDR
+VLSI,2018,0.065,"Subranging, Time-Based",7.183,950000000.0,0.0023,2.4211,7000.0,Kenichi Ohhata,"A 2.3-mW, 950-MHz, 8-bit Fully-Time-Based Subranging ADC Using Highly-Linear Dynamic VTC"
+VLSI,2018,0.04,"Two-step, SAR",7.183,1100000000.0,0.004,3.6364,1650.0,H. Chen,A >3GHz ERBW 1.1GS/s 8b Two-Step SAR ADC with Recursive-Weight DAC
+VLSI,2018,0.016,"SAR, TI",9.176,5000000000.0,0.641,128.2,1100000.0,Bruno Vaz,A 13bit 5GS/s ADC with time-interleaved chopping calibration in 16nm FinFET
+VLSI,2018,0.04,SDCT,11.402,25000000.0,0.00116,46.4,29000.0,Jiaxin Liu,A 0.029mm² 17-fJ/Conv.-Step CT ΔΣ ADC With 2nd-Order Noise-Shaping SAR Quantizer
+VLSI,2018,0.065,"SDSC, Pipe, SAR",12.515,25000000.0,0.0045,180.0,14000.0,Yan Song,A 77dB SNDR 12.5MHz Bandwidth 0-1 MASH ΣΔ ADC Based on the Pipelined-SAR Structure
+VLSI,2018,0.014,"SAR, TI",5.987,32000000000.0,0.199,6.2188,160000.0,Lukas Kull,A 10-bit 20-40 GS/s ADC with 37 dB SNDR at 40 GHz Input using First Order Sampling Bandwidth Calibration
+ISSCC,2019,0.016,"Pipe, TI",9.957,3200000000.0,0.0613,19.1562,194000.0,Benjamin Hershberg,A 3.2GS/s 10 ENOB 61mW Ringamp ADC in 16nm with Background Monitoring of Distortion
+ISSCC,2019,0.028,"Pipe, SAR",9.675,1000000000.0,0.0076,7.6,9100.0,Wenning Jiang,A 7.6mW 1GS/s 60dB SNDR Single-Channel SAR-Assisted Pipelined ADC with Temperature-Compensated Dynamic Gm-R-Based Amplifier
+ISSCC,2019,0.028,"Pipe, SAR, TI",9.425,5000000000.0,0.1586,31.72,1808000.0,Athanasios Ramkaj,A 5GS/s 158.6mW 12b Passive-Sampling 8×-Interleaved Hybrid ADC with 9.4 ENOB and 160.5dB FoMS in 28nm CMOS
+ISSCC,2019,0.065,"Pipe, SAR",11.502,20000000.0,8.2e-05,4.1,53000.0,Minglei Zhang,A 0.6V 13b 20MS/s Two-Step TDC-Assisted SAR ADC with PVT Tracking and Speed-Enhanced Techniques
+ISSCC,2019,0.18,"SAR, Pipe",14.326,15000000.0,0.0098,653.3333,16000000.0,Ahmed ElShater,A 10mW 16b 15MS/s Two-Step SAR ADC with 95dB DR Using Dual-Deadzone Ring-Amplifier
+ISSCC,2019,0.18,SAR,9.151,20000000.0,0.00123,61.5,28000.0,Jihee Lee,A 5.37mW/Channel Pitch-Matched Ultrasound ASIC with Dynamic-Bit-Shared SAR ADC and 13.2V Charge-Recycling TX in Standard CMOS for Intracardiac Echocardiograph
+ISSCC,2019,0.028,"VCO, TI",7.216,5000000000.0,0.0227,4.54,23000.0,Maarten Baert,A 5GS/s 7.2 ENOB Time-Interleaved VCO-Based ADC Achieving 30.5fJ/conv-step
+ISSCC,2019,0.014,SAR,10.771,80000000.0,0.00125,15.625,2100.0,Ying-Zu Lin,A 40MHz-BW 320MS/s Passive Noise-Shaping SAR ADC with Passive Signal-Residue Summation in 14nm FinFET
+ISSCC,2019,0.04,"SAR, TI",11.402,100000000.0,0.013,130.0,60000.0,Lu Jie,A 50MHz-Bandwidth 70.4dB-SNDR Calibration-Free Time-Interleaved 4th-Order Noise-Shaping SAR ADC
+ISSCC,2019,0.007,SDCT,12.0,50000000.0,0.0038,76.0,56000.0,Tien-Yu Lo,An 8×-OSR 25MHz-BW 79.4dB/74dB DR/SNDR CT ΔΣ Modulator Using 7b Linearized Segmented DACs with Digital Noise-Coupling-Compensation Filter in 7nm FinFET CMOS
+ISSCC,2019,0.028,SDCT,12.432,100000000.0,0.0292,292.0,85000.0,Liang Qi,A 76.6dB-SNDR 50MHz-BW 29.2mW Noise-Coupling-Assisted CT Sturdy MASH ΔΣ Modulator with 1.5b/4b Quantizers in 28nm CMOS
+ISSCC,2019,0.028,SDCT,10.488,160000000.0,0.00733,45.8125,60000.0,Chi-Yun (Stanley) Wang,An 80MHz-BW 31.9fJ/conv-step Filtering ΔΣ ADC with a Built-In DAC-Segmentation/ELDCompensation 6b 960MS/s SAR-Quantizer in 28nm LP for 802.11ax Applications
+ISSCC,2019,0.028,SDCT,11.767,200000000.0,0.0163,81.5,19000.0,Wei Wang,A 72.6dB-SNDR 100MHz-BW 16.36mW CTDSM with Preliminary Sampling and Quantization Scheme in Backend Subranging QTZ
+VLSI,2019,0.04,"SAR, Pipe",12.299,25000000.0,0.00154,61.6,61000.0,C.-K. Hsu and N. Sun,A 75.8dB-SNDR Pipeline SAR ADC with 2nd-order Interstage Gain Error Shaping
+VLSI,2019,0.04,"SAR, Pipe",10.023,200000000.0,0.0039,19.5,26000.0,M.-J. Seo,A 40nm CMOS 12b 200MS/s Single-Amplifier Dual-Residue Pipelined-SAR ADC
+VLSI,2019,0.028,"SAR, TI",7.764,5000000000.0,0.029,5.8,103000.0,M. Guo,A 29mW 5GS/s Time-Interleaved SAR ADC Achieving 48.5dB SNDR with Fully-Digital Timing-Skew Calibration Based on Digital-Mixing
+VLSI,2019,0.18,"SAR, Single-Slope",7.98,30000000.0,0.00114,38.0,23000.0,J. Li,A 1.54mW per Element 150μm-Pitch-Matched Receiver ASIC with Element-Level SAR-Shared-Single-Slope Hybrid ADCs for Miniature 3D Ultrasound Probes
+VLSI,2019,0.012,SDCT,11.568,60000000.0,0.0032,53.3333,58500.0,C.-H. Weng,A 71.4dB SNDR 30MHz BW Continuous-Time Delta-Sigma Modulator Using a Time-Interleaved Noise-Shaping Quantizer in 12-nm CMOS
+VLSI,2019,0.028,SDCT,12.581,80000000.0,0.0032,40.0,25000.0,P. Cenci,A 3.2mW SAR-assisted CTΔΣ ADC with 77.5dB SNDR and 40MHz BW in 28nm CMOS
+ISSCC,2020,0.028,VCO,6.236,200000000.0,0.00138,6.9,3000.0,Satoshi Kondo,A 240×192Pixel 10fps 70klux 225m-Range Automotive LiDAR SoC Using a 40ch 0.0036mm² Voltage/Time Dual-Data-Converter-Based AFE
+ISSCC,2020,0.028,"SAR, Pipe",12.199,80000000.0,0.00256,32.0,16000.0,Yan Song,A 2.56mW 40MHz-Bandwidth 75dB-SNDR Partial-Interleaving SAR-Assisted NS Pipeline ADC With Background Inter-Stage Offset Calibration
+ISSCC,2020,0.028,SDCT,10.92,30000000.0,0.019,633.3333,280000.0,Mitsuya Fukazawa,Background Multi-Rate LMS Calibration Circuit for 15MHz-BW 74dB-DR CT 2-2 MASH ΔΣ ADC in 28nm CMOS
+ISSCC,2020,0.016,"Pipe, TI",7.681,18000000000.0,1.3,72.2222,2600000.0,Ahmed M. A. Ali,A 12b 18GS/s RF Sampling ADC with an Integrated Wideband Track-and-Hold Amplifier and Background Calibration
+ISSCC,2020,0.065,"TI, TDC",6.369,10000000000.0,0.0508,5.08,95000.0,Minglei Zhang,A 4× Interleaved 10GS/s 8b Time-Domain ADC with 16× Interpolation-Based Inter-Stage Gain Achieving >37.5dB SNDR at 18GHz Input
+ISSCC,2020,0.028,"Pipe, SAR",11.618,100000000.0,0.0007,7.0,18000.0,Tsung-Chih Hung,A Calibration-Free 71.7dB SNDR 100MS/s 0.7mW Weighted-Averaging Correlated Level Shifting Pipelined SAR ADC with Speed-Enhancement Scheme
+ISSCC,2020,0.04,SAR,11.169,40000000.0,0.000591,14.775,5000.0,Jiaxin Liu,A 13b 0.005mm² 40MS/s SAR ADC with kT/C Noise Cancellation
+ISSCC,2020,0.016,"Pipe, VCO",9.342,1600000000.0,0.28,175.0,340000.0,Hajime Shibata,An 800MHz-BW VCO-Based Continuous-Time Pipelined ADC with Inherent Anti-Aliasing and On-Chip Digital Reconstruction Filter
+ISSCC,2020,0.028,"VCO, TDC",12.365,80000000.0,0.0175,218.75,23000.0,Tzu-Fan Wu,A 40MHz-BW 76.2dB/78.0dB SNDR/DR Noise-Shaping Nonuniform Sampling ADC with Single Phase-Domain Level Crossing and Embedded Nonuniform Digital Signal Processor in 28nm CMOS
+VLSI,2020,0.016,Pipe,9.591,1000000000.0,0.0109,10.9,95000.0,Benjamin Hershberg,A 1MS/s to 1GS/s Ringamp-Based Pipelined ADC with Fully Dynamic Reference Regulation and Stochastic Scope-on-Chip Background Monitoring in 16nm
+VLSI,2020,0.04,SAR,9.06,100000000.0,0.0014,14.0,27000.0,Xiyuan Tang,A 10-bit 100MS/s SAR ADC with Always-on Reference Ripple Cancellation
+VLSI,2020,0.028,"SAR, Flash",7.26,1000000000.0,0.00255,2.55,2000.0,Dong-Ryeol Oh,An 8b 1GS/s 2.55mW SAR-Flash ADC with Complementary Dynamic Amplifiers
+VLSI,2020,0.028,"SDSC, TI",14.01,10000000.0,0.0231,2310.0,70000.0,Dongyang Jiang,"A 5MHz-BW, 86.1dB-SNDR 4X Time-Interleaved Second-Order ΔΣ Modulator with Digital Feedforward Extrapolation in 28nm"
+VLSI,2020,0.028,SDCT,12.066,100000000.0,0.0104,104.0,24000.0,Kai Xing,A 10.4mW 50MHz-BW 80dB-DR Single-Opamp Third-Order CTSDM with SAB-ELD-Merged Integrator and 3-Stage Opamp
+VLSI,2020,0.028,"SAR, Pipe",10.272,250000000.0,0.0023,9.2,18000.0,Yifan Lyu,A 1GS/s Reconfigurable BW 2nd-Order Noise-Shaping Hybrid Voltage-Time Two-Step ADC Achieving 170.9dB FoMs
+VLSI,2020,0.04,SAR,9.608,12000000.0,0.000472,39.3333,18000.0,Zhelu Li,A SAR ADC with Reduced kT/C Noise by Decoupling Noise PSD and BW
+ISSCC,2021,0.028,"SDCT, BP",10.92,200000000.0,0.0134,67.0,88000.0,L. Jie,A 100MHz-BW 68dB-SNDR Tuning-Free Hybrid-Loop DSM with an Interleaved Bandpass Noise-Shaping SAR Quantizer
+ISSCC,2021,0.04,SDCT,13.146,25000000.0,0.0037,148.0,57000.0,W. Shi,A 3.7mW 12.5MHz 81dB-SNDR 4th-Order CTDSM with Single-OTA and 2nd-Order NS-SAR
+ISSCC,2021,0.007,"Pipe, SDCT",8.894,600000000.0,0.013,21.6667,37000.0,S. Baek,A 12b 600MS/s Pipelined SAR and 2×-Interleaved Incremental Delta-Sigma ADC with Source-Follower-Based Residue-Transfer Scheme in 7nm FinFET
+ISSCC,2021,0.04,"Pipe, SAR",12.282,40000000.0,0.000821,20.525,56000.0,X. Tang,A 0.4-to-40MS/s 75.7dB-SNDR Fully Dynamic Event-Driven Pipelined ADC with 3-Stage Cascoded Floating Inverter Amplifier
+ISSCC,2021,0.022,"SAR, TI",10.724,160000000.0,0.00256,16.0,6000.0,C-Y. Lin,An 80MHz-BW 640MS/s Time-Interleaved Passive Noise-Shaping SAR ADC in 22nm FDSOI Process
+ISSCC,2021,0.028,"Pipe, SAR",12.166,50000000.0,0.00126,25.2,27000.0,H. Zhang,A 25MHz-BW 75dB-SNDR Inherent Gain Error Tolerance Noise-Shaping SAR-Assisted Pipeline ADC with Background Offset Calibration
+VLSI,2021,0.028,"SDCT, BP",5.86,600000000.0,0.038,63.3333,25500.0,R. Lu and M. P. Flynn,A 300MHz-BW 38mW 37dB/40dB SNDR/DR Frequency-Interleaving Continuous-Time Bandpass Delta-Sigma ADC in 28nm CMOS
+VLSI,2021,0.016,"SAR, Pipe",10.056,500000000.0,0.0028,5.6,8400.0,J. Lagos,"A 10.0 ENOB, 6.2 fJ/conv.-step, 500 MS/s Ringamp-Based Pipelined-SAR ADC with Background Calibration and Dynamic Reference Regulation in 16nm CMOS"
+VLSI,2021,0.065,"Time-Based, TI",6.153,20000000000.0,0.1293,6.465,220000.0,M. Zhang,A 20GS/s 8b Time-Interleaved Time-Domain ADC with Input-Independent Background Timing Skew Calibration
+VLSI,2021,0.016,"SAR, TI",6.751,8000000000.0,0.026,3.25,23000.0,E. Martens,"A Compact 8-bit, 8 GS/s 8xTI SAR ADC in 16nm with 45dB SNDR and 5 GHz ERBW"
+VLSI,2021,0.028,"SAR, Pipe",9.555,1000000000.0,0.0192,19.2,134000.0,L. Wei,An Auxiliary-Channel-Sharing Background Distortion and Gain Calibration Achieving >8dB SFDR Improvement over 4th Nyquist Zone in 1GS/s ADC
+ISSCC,2022,0.014,Time-based,6.485,5000000000.0,0.0074,1.48,2850.0,J. Liu,A 10GS/s 8b 25fJ/c-s 2850um2 Two-Step Time-domain ADC Using Delay-Tracking Pipelined-SAR TDC with 500fs Time Step in 14nm CMOS Technology
+ISSCC,2022,0.028,"Pipe, SAR",11.751,130000000.0,0.00082,6.3077,13000.0,J-C. Wang,A 0.82mW 14b 130MS/s Pipelined-SAR ADC with a Distributed Averaging Correlated Level Shifting (DACLS) Ringamp and Bypass-Window Backend
+ISSCC,2022,0.028,"Pipe, SAR",10.787,200000000.0,0.0013,6.5,4000.0,M. Zhan,A 0.004mm2 200MS/s Pipelined SAR ADC with kT/C Noise Cancellation and Robust Ring-Amp
+ISSCC,2022,0.022,"Pipe, SAR",9.757,260000000.0,0.00097,3.7308,48000.0,H. Zhao,A 0.97mW 260MS/s 12b Pipelined-SAR ADC with Ring-TDC-Based Fine Quantizer for PVT Robust Automatic Cross-Domain Scale Alignment
+ISSCC,2022,0.04,SDCT,10.505,720000000.0,0.158,219.4444,210000.0,Q. Liu,A 5GS/s 360MHz-BW 68dB-DR Continuous-Time 1-1-1 Filtering MASH ΔΣ ADC in 40nm CMOS
+VLSI,2022,0.028,SDCT,13.262,31250000.0,0.0064,204.8,72000.0,S. Lee,An 81.6dB SNDR 15.625MHz BW 3rd Order CT SDM with a True TI NS Quantizer
+VLSI,2022,0.065,"SAR, Pipe",10.505,50000000.0,0.00046,9.2,49000.0,H. Yoon,A 50 MS/s 65 dB-SNDR Pipelined SAR ADC using Capacitively Degenerated Two-Stage Dynamic Amplifier
+VLSI,2022,0.008,SAR,10.007,250000000.0,0.00056,2.24,3600.0,J. Lee,A 0.56mW 63.6dB SNDR 250MS/s SAR ADC in 8nm FinFET
+VLSI,2022,0.028,Subranging,7.15,2500000000.0,0.0035,1.4,24000.0,J-C Wang,A 9.8-fJ/conv.-step FoMW 8b 2.5-GS/s Single-Channel CDAC-Assisted Subranging ADC with Reference-Embedded Comparators
+VLSI,2022,0.065,SAR,10.925,25000000.0,0.0005473511120895606,21.894,72000.0,R. Chen,"RaM-SAR: A Low Energy and Area Overhead, 11.3fJ/conv.-step 12b 25MS/s Secure Random-Mapping SAR ADC with Power and EM Side-channel Attacks Resilience"
+VLSI,2022,0.022,"SAR, TI",6.02,3800000000.0,0.006,1.5789,4500.0,A. Whitcombe,A 6.0mW 3.8GS/s 7b VTC/TDC-Assisted Interleaved SAR ADC with 13GHz ERBW
+VLSI,2022,0.005,"SAR, Pipe, TI",7.681,10000000000.0,0.625,62.5,1050000.0,K-J Moon,A 12-bit 10GS/s 16-Channel Time-Interleaved ADC with a Digital Processing Timing-Skew Background Calibration in 5nm FinFET
+VLSI,2022,0.028,TI,7.681,1400000000.0,0.00986,7.0429,150000.0,D-J Chang,A Relative-Prime Rotation Based Fully On-Chip Background Skew Calibration for Time-Interleaved ADCs
+ISSCC,2023,0.007,"Pipe, TI",9.701,1800000000.0,0.00755,4.1944,24300.0,Sung-En Hsieh,A 1.8-GHz 12-bit Pre-Sampling pipelined ADC with the reference buffer and OP power relaxations
+ISSCC,2023,0.028,"Pipe, Time-based",8.246,2600000000.0,0.0139,5.3462,5900.0,Junyan Hao,A Single-Channel 2.6GS/s 10b Dynamic Pipelined ADC with Time-Assisted Residue Generation Scheme Achieving Intrinsic PVT Robustness
+ISSCC,2023,0.028,"Pipe, Time-based",9.741,2000000000.0,0.027,13.5,33750.0,Yuefeng Cao,A Single-Channel 12b 2GS/s PVT-Robust Pipelined ADC with Ringingless Ring Amplifier and Time-Domain Quantizer
+ISSCC,2023,0.18,"Pipe, SAR",14.874,12000000.0,0.00943,785.8333,600000.0,Manxin Li,A Rail-to-Rail 12MS/s 91.3dB SNDR 94.1dB DR Two-Step SAR ADC with Integrated Input Buffer Using Predictive Level-Shifting
+ISSCC,2023,0.028,"Pipe, SAR",12.532,50000000.0,0.00203,40.6,50000.0,Hongshuai Zhang,A 25MHz-BW 77.2dB-SNDR 2nd-Order Gain Error Shaping and NS Pipelined SAR ADC Based on Quantization-Prediction-Unrolled Scheme
+ISSCC,2023,0.028,SAR,11.36,200000000.0,0.00452,22.6,9000.0,Yanbo Zhang,A Single-channel 70dB-SNDR 100MHz-BW 4th-Order Noise-Shaping Pipeline SAR ADC with Residue Amplifier Error Shaping
+ISSCC,2023,0.028,"SAR, TI",8.312,2800000000.0,0.01805,6.4464,9700.0,Hongzhi Zhao,A 2×-Interleaved 9b 2.8GS/s 5b/cycle SAR ADC with Linearized Configurable V2T Buffer Achieving >50dB SNDR at 3GHz Input
+ISSCC,2023,0.005,Time-based,6.236,1250000000.0,0.0019,1.52,313.0,Serdar Abdullah Yonar,An 8b 1.0-to-1.25GS/s 0.7-to-0.8V Single-Stage Time-Based Gated-Ring-Oscillator ADC with 2X‑ Interpolating Sense-Amplifier-Latches
+ISSCC,2023,0.007,"SAR, TI",7.432,24000000000.0,0.75,31.25,900000.0,Sandeep Santhosh Kumar,A 750mW 24GS/s 12-bit Time Interleaved ADC for Direct RF Sampling in Modern Wireless Systems
+ISSCC,2023,0.028,"Pipe, SAR, TI",10.09,1000000000.0,0.0106,10.6,16000.0,Mingtao Zhan,A 10mW 10-ENoB 1GS/s Ring-Amp-Based Pipelined TI-SAR ADC with Split MDAC and Switched Reference Decoupling Capacitor
+ISSCC,2023,0.028,"SAR, TI",6.075,4500000000.0,0.00656,1.4578,29000.0,Yi-Hu Wang,A 7b 4.5GS/s 4× Interleaved SAR ADC with Fully On-Chip Background Timing Skew Calibration
+ISSCC,2023,0.028,Subranging,7.332,2700000000.0,0.003,1.1111,18000.0,Jia-Ching Wang,A 3-mW 2.7-GS/s 8b Subranging ADC with Multiple-Reference-Embedded Comparators
+ISSCC,2023,0.028,Time-based,5.754,10000000000.0,0.0317,3.17,9000.0,Qian Chen,A Single-Channel 10GS/s  8b >36.4dB SNDR Time-Domain ADC Featuring Loop-Unrolled Asynchronous Successive Approximation in 28nm CMOS
+VLSI,2023,0.016,"Pipe, CT",9.674,2000000000.0,0.24,120.0,770000.0,R. Mittal,A 6.4-GS/s 1-GHz BW Continuous-Time Pipelined ADC with Time-Interleaved Sub-ADC-DAC Achieving 61.7-dB SNDR in 16-nm FinFET
+VLSI,2023,0.028,SDCT,11.801,240000000.0,0.115,479.1667,150000.0,S. Javvaji,A 6GHz Multi-Path Multi-Frequency Chopping CTΔΣ Modulator Achieving 122dBFS SFDR from 150kHz to 120MHz BW
+VLSI,2023,0.022,SDCT,10.007,440000000.0,0.022,50.0,60000.0,J. Edler,A 4.4 GS/s 220 MHz ΣΔ ADC with a Linearized Back-Gate Controlled GmC Filter
+VLSI,2023,0.028,"SAR, TI",9.226,2000000000.0,0.1186,59.3,540000.0,L. Ricci,A 2GS/s 11b 8x Interleaved ADC with 9.2 ENOB and 69.9dB SFDR in 28nm CMOS
+VLSI,2023,0.065,"SAR, Pipe",12.482,60000000.0,0.00155,25.8333,195000.0,M. Zhang,A 79.5dB-SNDR Pipelined-SAR ADC with a Linearity-Shifting 32× Dynamic Amplifier and Mounted-Over-Die Bypass Capacitors
+VLSI,2023,0.028,"SAR, Pipe",10.987,150000000.0,0.00172,11.4667,48000.0,S. Song,A 150-MS/s Fully Dynamic SAR-Assisted Pipeline ADC Using a Floating Ring Amplifier and Gain-Enhancing Miller Negative-C
+VLSI,2023,0.028,"SAR, SDSC, TI",9.342,48000000.0,0.012,250.0,90000.0,S. Oh,A 2.5mW 12MHz-BW 69dB SNDR Passive Bandpass ΔΣ ADC with Highpass Noise-Shaping SAR Quantizers
+ISSCC,2024,0.022,"SAR, TI",11.452,200000000.0,0.002,10.0,19000.0,Siyuan Ye,A 2mW 70.7dB SNDR 200MS/s Pipelined-SAR ADC with Continuous-Time SAR-Assisted Detect-and-Skip and  Open-then-Close Correlated Level Shifting
+ISSCC,2024,0.008,"Pipe, SAR",10.14,400000000.0,0.00208,5.2,16800.0,Yong Lim,A 2.08mW 64.4dB SNDR 400MS/s 12b Pipelined-SAR ADC using Mismatch and PVT Variation Tolerant  Dynamically Biased Ring Amplifier in 8nm
+ISSCC,2024,0.028,"Pipe, SAR, TI",11.535,400000000.0,0.0125,31.25,40000.0,Xiyu He,A 71dB SNDR 200MHz BW Interleaved Pipe-SAR ADC with a Shared Residue Integrating Amplifier Achieving 173dB  FoMs
+ISSCC,2024,0.022,"Pipe, SAR",11.983,50000000.0,0.00036,7.2,37000.0,Zhuoyi Chen,A 182.3dB FoMs 50MS/s Pipelined-SAR ADC using Cascode Capacitively Degenerated Dynamic Amplifier and  MSB Pre-Conversion Technique
+ISSCC,2024,0.04,"Pipe, SAR",14.99,40000000.0,0.05,1250.0,900000.0,Rares Bodnar,A 9.3nV/rtHz 20b 40MS/s 94.2dB DR Signal-Chain Friendly Precision SAR Converter
+ISSCC,2024,0.028,"Pipe, TI",8.694,12000000000.0,0.1798,14.9833,240000.0,Yuefeng Cao,A 12GS/s 12b 4× Time-Interleaved Pipelined ADC with Comprehensive Calibration of TI Errors and Linearized  Input Buffer
+ISSCC,2024,0.016,"Pipe, CT",11.535,1399999999.9999998,0.703,502.1429,3000000.0,Sharvil Patil,A 700MHz-BW –164dBFS/Hz-Small-Signal-NSD 703mW Continuous-Time Pipelined ADC with On-Chip Digital  Reconstruction Achieving <-85dBFS HD3 using Digital Cancellation of DAC Errors
+ISSCC,2024,0.028,"SAR, TI",7.066,4800000000.0,0.0077,1.6042,15000.0,Yunsong Tao,A 4.8GS/s 7-ENoB Time-Interleaved SAR ADC with Dither-Based Background Timing-Skew Calibration and  Bit-Distribution-Based Background Ping-Pong Comparator Offset Calibration
+VLSI,2024,0.065,SDCT,10.007,168000000.0,0.053,315.4762,1200000.0,A. Sayed,"A 10.8GS/s, 84MHz-BW RF Bandpass ΣΔ ADC with a 89dB-SFDR and a 62dB-SNDR for LTE/5G Receivers"
+VLSI,2024,0.038,"SAR, Pipe",10.654,475000000.0,0.00629,13.2421,38000.0,Chao Chen,A 71.5-dB SNDR 475-MS/s Ringamp-Based Pipelined SAR ADC with On-Chip Bit-Weight Calibration
+VLSI,2024,0.016,Pipe,10.912,1000000000.0,0.0178,17.8,39600.0,J. Lagos,"A Single-Channel, 1-GS/s, 10.91-ENOB, 81-dB SFDR, 9.2-fJ/conv.-step, Ringamp-Based Pipelined ADC with Background Calibration in 16nm CMOS"
+VLSI,2024,0.004,"Time-based, Pipe, SAR, TI",7.096,16000000000.0,0.0942,5.8875,8000.0,Juzheng Liu,A 16GS/s 10b Time-domain ADC using Pipelined-SAR TDC with Delay Variability Compensation and Background Calibration Achieving 153.8dB FoM in 4nm CMOS
+VLSI,2024,0.005,"SAR, TI",8.047,10000000000.0,0.386,38.6,710000.0,Junsang Park,A 12-bit 10GS/s Time-Interleaved SAR ADC with Even/Odd Channel-Correlated Absolute Error-Based Over-Nyquist Timing-Skew Calibration in 5nm FinFET
+VLSI,2024,0.016,"Pipe, TI",8.179,10000000000.0,0.35,35.0,1100000.0,Nereo Markulić,A 10GS/s Hierarchical Time-Interleaved ADC for RF-sampling applications
+ISSCC,2025,0.022,"Pipe, SAR",12.897,16000000.0,0.00162,101.25,60000.0,Zhuoyi Chen,An Easy-Drive 16MS/s Pipelined-SAR ADC Using Split Coarse-Fine Input Buffer Sampling Scheme and Fast-Robust  Background Inter-Stage Gain Calibration
+ISSCC,2025,0.028,"Pipe, SAR",11.352,160000000.0,0.00487,30.4375,36000.0,Siyu Huang,A 70dB SNDR 80MHz BW Filter-Embedded Pipeline-SAR ADC Achieving 172dB FoMS with Progressive Conversion  and Floating-Charge-Transfer Amplifier
+ISSCC,2025,0.04,SAR,6.475,800000000.0,0.00289,3.6125,5600.0,Bram Veraverbeke,A Cryo-CMOS 800MS/s 7b CI-SAR with only 4fF Input Capacitance and 64dB SFDR
+ISSCC,2025,0.028,Pipe,9.475,3000000000.0,0.0325,10.8333,40000.0,Mingyang Gu,A 12b 3GS/s Pipelined ADC with Gated-LMS-Based Piecewise-Linear Nonlinearity Calibration
+ISSCC,2025,0.028,Pipe,11.037,1000000000.0,0.0153,15.3,21900.0,Yue Cao,A 1GS/s Single-Channel Pipelined ADC with a Parallel-Operation SAR Sub-Quantizer and a Dynamic-Deadzone  Ring Amplifier
+ISSCC,2025,0.028,"Time-based, TI",7.316,2200000000.0,0.0069,3.1364,4000.0,Junlin Zhong,A PVT-Robust 2× Interleaved 2.2GS/s ADC with Gated-CCRO-Based Quantizer Shared Across Channels and Steps  Achieving >4.5GHz ERBW
+ISSCC,2025,0.028,Time-based,7.897,3000000000.0,0.0229,7.6333,32000.0,Zijian Liu,A 10b 3GS/s Time-Domain ADC with Mutually Exclusive Metastability Correction and Wide Common-Mode Input
+ISSCC,2025,0.016,"Pipe, SAR, TI",6.668,72000000000.0,0.3933,5.4625,282000.0,Yannan Zhang,A 72GS/s 9b Time-Interleaved Pipeline-SAR ADC Achieving 55.3/49.3dB SFDR at 20GHz/Nyquist Inputs in 16nm  FinFET
+ISSCC,2025,0.004,"Pipe, SAR, TI",7.515,16000000000.0,0.57,35.625,430000.0,Cheng-En Hsieh,A Power- and Area-Efficient 4nm Self-Calibrated 12b/16GS/s Hierarchical Time-Interleaving ADC
+ISSCC,2025,0.028,"Pipe, TI",6.635,10000000000.0,0.0219,2.19,9000.0,Yunsong Tao,"An 8b 10GS/s 2-Channel Time-Interleaved Pipelined ADC with Concurrent Residue Transfer and Quantization, and  Automatic Buffer Power Gating"
+ISSCC,2025,0.016,"SAR, TI",7.698,12000000000.0,0.16,13.3333,250000.0,Junhua Shen,A 12GS/s 9b 16× Time-Interleaved SAR ADC in 16nm FinFET
+VLSI,2025,0.028,"Pipe, SAR, TI",9.625,350000000.0,0.00338,9.6571,20000.0,Zhiyuan Zhao,A Calibration-Free 175MHz Bandwidth 60dB SNDR 6th-order Bandpass Cascaded Time-Interleaved Noise-Shaping SAR ADC with Optimum Zero Placement
+VLSI,2025,0.028,SDCT,12.083,200000000.0,0.0495,247.5,100000.0,Sundeep Javvaji,A 4GHz 2b 5th Order Continuous-Time ΔΣ Modulator with −100.1dBc THD and 122dBFS SFDR in 100MHz BW
+VLSI,2025,0.065,SAR,7.797,100000000.0,0.000599,5.99,30000.0,Ritaro Takenaka,A 76.5-dB Dynamic-Range 8-bit 100-MS/s Variable-Range SAR ADC
+VLSI,2025,0.028,Subranging,11.691,560000000.0,0.00976,17.4286,78000.0,Ritaro Takenaka and Tetsuya Iizuka,An 11.9-ENOB 560-MS/s Subranging ADC Employing Amplifier-Switching Architecture with Multi-Threshold Comparators
+VLSI,2025,0.028,Pipe,10.056,3000000000.0,0.12541,41.8033,136800.0,Buhui Rui,A Single-Channel 14b 3GS/s Pipelined ADC in 28nm Technology
+VLSI,2025,0.028,"Time-Based, TI",5.571,16000000000.0,0.0196,1.225,13900.0,Haoyu Li,A PVT-Robust 16GS/s 4×TI Time-Domain ADC with Vernier-based Multipath Flash TDC achieving 25.7fJ/c-s FoM in 28nm CMOS
+VLSI,2025,0.022,SAR,9.475,10000000.0,1.46e-05,1.46,14000.0,Remon Cents,A 0.5-0.8V 10-85 MS/s 12-bit SAR ADC in 22nm FDSOI Utilizing an Inverter-Based Comparator Architecture
+VLSI,2025,0.028,"SAR, Pipe, Incremental",13.013,10000000.0,0.00185,185.0,52000.0,Seungheun Song,An NS-SAR Quantizer-Based Pipeline Incremental Delta-Sigma ADC Using a Current-Regulated Floating Ring Amplifier and Two-Phase Miller Negative-C
+ISSCC,2026,0.028,"Pipe, SAR, Time-based",10.837,400000000.0,0.00459,11.475,16000.0,Jingpeng Wang,A 14b 400MS/s TDC-Assisted Pipelined-SAR ADC with Rail-to-Rail Input VTC and Background Time-Domain Error Calibration
+ISSCC,2026,0.028,"Pipe, SAR",11.252,540000000.0,0.155,287.037,1400000.0,Qilong Liu,A 28nm CMOS SAR-Based Continuous-Time Pipeline ADC with 103dB SFDR and 270MHz Bandwidth Using NCF and DAC Error Calibration
+ISSCC,2026,0.028,"Pipe, SAR",10.239,500000000.0,0.00269,5.38,11000.0,Michele Rocco,A 500MS/s 12b Pipe-SAR ADC Using a Triple-Cascode FIA with Virtual Supply Extension
+ISSCC,2026,0.028,"Pipe, SAR",10.92,500000000.0,0.0108,21.6,33000.0,Xiyu He,A 13b 500MS/s 94dB-SFDR Resistive-Input Pipelined-SAR ADC with Linear and Efficient Current-Buffer-Based Integrating Sampler
+ISSCC,2026,0.012,"SAR, Time-based, TI",5.854,20000000000.0,0.135,6.75,230000.0,Daisuke Miyazaki,An 8b 20GS/s Time-Interleaved ADC with 2.6mW 1GS/s Hybrid Voltage/Time-Domain Sub-ADC in 12nm FinFET
+ISSCC,2026,0.005,"Pipe, TI",8.429,12000000000.0,1.3,108.3333,1032000.0,Haiyang Zhu,A 12b 12GS/s Two-Way Interleaved Pipeline ADC with Integrated Broadband RF VGA in 5nm
+VLSI,2026,0.028,"Pipe, TI, Time-based",9.425,4000000000.0,0.04385,10.9625,138600.0,Yimeng Wang,A 12-bit 4-GS/s ADC with PLL-based Sub-ranging RO-TDC
+VLSI,2026,0.028,"Pipe, Time-based",10.837,800000000.0,0.0258,32.25,32000.0,Yuhang Peng,A 3.2GS/s 2nd-order Noise-Shaping-Pipelined ADC with 400MHz-BW 69dB-SNDR Featuring Gain/Quantizer-Embedded Parallel Voltage/Time-Domain Loop Filter
+VLSI,2026,0.014,"SAR, TI",6.601,4800000000.0,0.0051,1.0625,22000.0,Changjoo Kim,An 8bit 4.8GS/s 10.9fJ/conv.-step TI-SAR ADC with 4bit/3cycle Ping-Pong Architecture and Data-Driven Zero-Overhead Background Calibration
+VLSI,2026,0.028,"Pipe, SAR",11.355,500000000.0,0.0076,15.2,69000.0,Yong Huo,A 14b 500MS/s Pipelined-SAR ADC with Loop-Unrolled Correlated Level Shifting and Rapid Sequential Sampling
+VLSI,2026,0.028,"Pipe, SAR",9.807,2500000000.0,0.0194,7.76,30000.0,Jingxiang Wang,A 19.4mW 2.5GS/s Pipelined-SAR ADC Achieving 60.8dB SNDR Employing a Dual-Zero-Compensation Ring Amplifier
+VLSI,2026,0.022,"SDCT, SAR",11.369,240000000.0,0.0219,91.25,45000.0,Jonathan Ungethuem,A 120-MHz BW CT 0-4 MASH DS ADC Employing a 2xTI SAR ADC and a Digital 1-0 MASH DSM DAC in 22nm FDSOI
+VLSI,2026,0.028,"Pipe, CT",11.136,200000000.0,0.03,150.0,144000.0,Kai Xing,0.144mm2 Fully-Integrated-Onchip Fast-Converging Background Calibrations for 3-Stage 70.5dB-DR CT Pipelined ADC in 28nm CMOS
