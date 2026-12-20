@@ -33,9 +33,20 @@ LINES = A.ROWS + 2                       # sum lines a group converts per read: 
 GROUPS = G["stacks"] / A.BUS_TILES
 STREAMS = EL["speed"]["streams_by_memory"]
 CEREBRAS_TOK_S = 2100                    # [paper] Llama 70B on Cerebras CS-3, measured by Artificial Analysis (Cerebras press release, 24 Oct 2024)
-SRAM_MBIT_MM2 = 38.1                     # [paper] 2 nm SRAM array density used in the paper
+SRAM_MBIT_MM2 = 38.1                     # [paper] published 2 nm memory density, as architecture.py takes for these same constants. It is the figure for one large
+                                         # memory; a few thousand bits beside each group of stacks will be less dense (room() prints what half of it would mean)
 STRIP_SHARE = 0.5                        # [assumed] share of each block's digital strip converters may take; the rest holds the logic between matrices
 CAL_BITS = 32                            # [assumed] a 16-bit gain and a 16-bit offset per sum line per layer of a stack, as in architecture.modules()
+PULSE_TRANSISTORS = 300                  # [assumed] one input pulse maker in a block's strip: an 8-bit register, a comparison with a shared count, a line driver
+TR_PER_UM2 = 300                         # [assumed] 2 nm class logic, as architecture.py's budgets take it
+FIXED_POWER = ("Static draw: leakage and circuits that are always on", "Refreshing the conversations from outside memory",
+               "References, clock source, links to other chips")                      # rows of power.py that are watts, whatever the speed
+PER_TOKEN = ("Input drivers: pulse makers, input wires, row buffers", "Moving numbers between blocks and to the conversation band")
+
+
+def effective_bits(bits, noise_steps):
+    """What a converter is worth once its own noise (rms, in steps) is added to its rounding, which alone is 1 / sqrt(12) of a step."""
+    return bits - 0.5 * math.log2(1 + 12 * noise_steps ** 2)
 
 
 # ---------------------------------------------------------------- 1. what crosses the edge
@@ -85,7 +96,11 @@ def floor_converter(bits=8, v_fs=0.5, v_dd=0.5, tr_per_um2=300):
     tau = 4e-12                                       # [assumed] regeneration time constant of a latch at this node
     t_bit = tau * math.log(v_dd / (lsb / 4)) + 30e-12 + 20e-12     # decide, settle the capacitors, step the logic
     thermal_floor = 8 * KT * 10 ** ((6.02 * bits + 1.76) / 10)     # [paper-type] the bound 8 kT SNR per conversion used in Murmann's survey talks
-    return dict(bits=bits, c_dac_ff=c_dac * 1e15, c_comparator_ff=c_cmp * 1e15, transistors=transistors,
+    noise = math.hypot(0.5, 0.5)                      # capacitor and comparator each add half a step of noise, by the two lines above
+    enob = effective_bits(bits, noise)                # so the floor has 8-bit steps but is worth fewer bits; the survey's converters are listed by this measure
+    more = 12 * noise ** 2 / (2 ** (2 * (bits - 7.8)) - 1)         # capacitance and comparator energy over the floor's, for 7.8 effective bits
+    return dict(bits=bits, noise_steps=noise, effective_bits=enob, capacitance_times_for_7p8_effective_bits=more,
+                comparator_fj_for_7p8_effective_bits=e_cmp * more * 1e15, c_dac_ff=c_dac * 1e15, c_comparator_ff=c_cmp * 1e15, transistors=transistors,
                 energy_pj=(e_cmp + e_dac + e_logic) * 1e12, energy_parts_fj=dict(comparator=e_cmp * 1e15, capacitors=e_dac * 1e15, logic=e_logic * 1e15),
                 thermal_floor_pj=thermal_floor * 1e12, area_um2=area, conversion_ns=bits * t_bit * 1e9)
 
@@ -100,7 +115,11 @@ def room():
     e_used = sum(i["um2"] for i in e_items if not i["name"].startswith("Converters"))
     e_free = EL["budget"]["footprint_um2"] - e_used
     cal_um2 = LINES * A.LAYERS * CAL_BITS / (SRAM_MBIT_MM2 * 1e6) * 1e6 / A.BUS_TILES   # constants of a group, shared out per stack
-    return dict(ion_free_um2_per_stack=ion_free, strip_um2_per_stack=strip_per_stack, ion_group_um2=(ion_free + STRIP_SHARE * strip_per_stack) * A.BUS_TILES,
+    # the strip is not empty: every row line of every line of stacks gets its input pulse from there (architecture.py: "pulses come from the block strip")
+    pulse_per_stack = A.ROWS * A.STACKS_Y * PULSE_TRANSISTORS / TR_PER_UM2 / (A.STACKS_X * A.STACKS_Y)
+    strip_free = strip_per_stack - pulse_per_stack
+    return dict(ion_free_um2_per_stack=ion_free, strip_um2_per_stack=strip_per_stack, pulse_makers_um2_per_stack=pulse_per_stack, strip_free_um2_per_stack=strip_free,
+                ion_group_um2=(ion_free + STRIP_SHARE * strip_free) * A.BUS_TILES,
                 electron_free_um2_per_stack=e_free, electron_block_um2=e_free * A.E_STACKS_X * A.E_STACKS_Y,
                 calibration_memory_um2_per_ion_stack=cal_um2)
 
@@ -157,16 +176,18 @@ def chip(name, conv, dig, rm, t_read):
     err = math.sqrt(sum(v * v for v in parts.values()))
     # energy per token, mJ
     base = P.budget(SP, EL)
-    rest_rows = {r["name"]: r["mj_per_token"][dig["rest"]] for r in base["rows"]}
-    conv_old = SP["converter_mj_per_token"] + EL["energy"]["converters_uj"] / 1e3
-    analog_wo_conv = rest_rows["Ion arrays: cells, column buffers, sum amplifiers, converters"] + rest_rows["Conversation band: rows and converters"] - conv_old
-    analog_wo_conv *= t_read / A.T_READ if t_read != A.T_READ else 1.0          # cell and buffer energy grow with the read (power.py)
+    rows = {r["name"]: r for r in base["rows"]}
+    # the arrays without their converters. Only the cells and the column buffers stay on for the whole read (power.py's longer_read);
+    # the sum-line amplifiers and the conversation band's rows cost the same whatever the weight read lasts
+    analog_wo_conv = ((SP["cell_mj_per_token"] + SP["buffer_mj_per_token"]) * t_read / A.T_READ
+                      + SP["bus_amplifier_mj_per_token"] + EL["energy"]["rows_uj"] / 1e3)
     n_conv = SP["conversions_per_token"] + EL["energy"]["conversions_per_token"]
     e_conv = n_conv * conv["energy_pj"] * 1e-9
     e_cal = SP["conversions_per_token"] * CAL_BITS * dig["sram_pj_per_bit"] * 1e-9 if dig["calibration_local"] else 0.0
     e_dig = sum(base["digital_operations_per_token"].values()) * dig["pj_per_op"] * 1e-9
-    other = sum(v for k, v in rest_rows.items() if k not in ("Ion arrays: cells, column buffers, sum amplifiers, converters", "Conversation band: rows and converters",
-                                                             "Digital arithmetic, control and clock", "Loss in power delivery"))
+    # what is drawn all the time is watts, so a slower chip pays more of it for each token
+    other = (sum(rows[n]["mj_per_token"][dig["rest"]] for n in PER_TOKEN)
+             + sum(rows[n]["watts"][dig["rest"]] for n in FIXED_POWER) / (tok_s * STREAMS) * 1e3)
     sub = analog_wo_conv + e_conv + e_cal + e_dig + other
     total = sub * (1 + dig["delivery_loss"])
     area = pl["ion_extra_die_mm2"] + (0 if pl["electron_fits"] else pl["electron_converter_mm2"])
@@ -188,11 +209,11 @@ def main():
         "published today": dict(area_um2=k17["area_um2"], rate_sps=k17["fs_nyq_hz"], energy_pj=k17["energy_pj"], enob=k17["enob"],
                                 basis=f"[survey] smallest published at 8 effective bits and 100 MS/s or more: {k17['first_author']} {k17['year']}, {k17['node_um'] * 1000:.0f} nm, "
                                       f"{k17['area_um2']:.0f} um2, {k17['fs_nyq_hz'] / 1e9:.1f} GS/s, {k17['energy_pj']:.1f} pJ. Shared by many lines in turn."),
-        "engineered target": dict(area_um2=30.0, rate_sps=2e8, energy_pj=0.25, enob=8, per_line=True,
-                                  basis="[assumed] 10 x the floor's area and 4 x its energy, 5 ns. The area has a published precedent in "
+        "engineered target": dict(area_um2=30.0, rate_sps=2e8, energy_pj=0.25, enob=effective_bits(8, fl["noise_steps"] / 2), per_line=True,
+                                  basis="[assumed] 10 x the floor's area and 4 x its energy, 5 ns; four times the energy halves the floor's noise. The area has a published precedent in "
                                         "pixel-parallel image sensor converters, 14 bits in a 5.94 um pitch (35 um2) at 40 nm (Sakakibara, IISW 2025), "
                                         "but those convert in microseconds; no published converter this small is this fast"),
-        "physical floor": dict(area_um2=fl["area_um2"], rate_sps=1e9 / fl["conversion_ns"], energy_pj=fl["energy_pj"], enob=8, per_line=True,
+        "physical floor": dict(area_um2=fl["area_um2"], rate_sps=1e9 / fl["conversion_ns"], energy_pj=fl["energy_pj"], enob=fl["effective_bits"], per_line=True,
                                basis="[floor] worked out below for a 2 nm class node; nobody has built it"),
     }
     digs = {   # pj_per_op is per 16-bit digital operation including registers, control and clock (power.py's 4, 10 and 30 x 0.35 pJ)
@@ -242,22 +263,30 @@ def main():
     print(f"   energy {fl['energy_pj'] * 1000:.0f} fJ (comparator {fl['energy_parts_fj']['comparator']:.0f}, capacitors {fl['energy_parts_fj']['capacitors']:.0f}, logic {fl['energy_parts_fj']['logic']:.0f}); "
           f"the pure thermal bound 8kT*SNR is {fl['thermal_floor_pj'] * 1000:.1f} fJ")
     print(f"   area about {fl['area_um2']:.1f} um2, conversion about {fl['conversion_ns']:.2f} ns")
+    print(f"   Its steps are 8-bit, but that sizing leaves {fl['noise_steps']:.2f} of a step of noise, so it is worth {fl['effective_bits']:.1f} effective bits, the measure the survey lists converters by.")
+    print(f"   The cases below carry that into the error. For 7.8 effective bits the capacitors and comparator must be {fl['capacitance_times_for_7p8_effective_bits']:.0f} x larger, "
+          f"and the comparator alone then takes about {fl['comparator_fj_for_7p8_effective_bits']:.0f} fJ.")
     print(f"   Against the design's assumption: {A.CONV_UM2 / fl['area_um2']:.0f} x the floor's area, {A.E_ADC * 1e12 / fl['energy_pj']:.0f} x its energy. Against the smallest published: "
           f"{k17['area_um2'] / fl['area_um2']:.0f} x the area, {k17['energy_pj'] / fl['energy_pj']:.0f} x the energy.")
 
     print("\n4. Room for converters")
-    print(f"   under one ion stack after everything else: {rm['ion_free_um2_per_stack']:.0f} um2, plus half of {rm['strip_um2_per_stack']:.0f} um2 of digital strip -> {rm['ion_group_um2']:,.0f} um2 per group of {A.BUS_TILES}")
+    print(f"   under one ion stack after everything else: {rm['ion_free_um2_per_stack']:.0f} um2. A block's strip gives {rm['strip_um2_per_stack']:.0f} um2 per stack, of which the input pulse makers take "
+          f"{rm['pulse_makers_um2_per_stack']:.0f} um2")
+    print(f"   ({A.ROWS * A.STACKS_Y:,} to a block, {PULSE_TRANSISTORS} transistors each, assumed); converters may take half of the {rm['strip_free_um2_per_stack']:.0f} um2 left -> {rm['ion_group_um2']:,.0f} um2 per group of {A.BUS_TILES}")
     print(f"   calibration constants beside the converters ({CAL_BITS} bits per line per layer): {rm['calibration_memory_um2_per_ion_stack']:.0f} um2 per stack of SRAM, "
           f"{rm['calibration_memory_um2_per_ion_stack'] * G['stacks'] / 1e6:.1f} mm2 on the die ({LINES * A.LAYERS * CAL_BITS * GROUPS / 8e6:.0f} MB)")
     print(f"   The project keeps these constants in slow table stacks that read a row in {A.TABLE['read_s'] * 1e6:.1f} us; per token they are needed at "
           f"{SP['conversions_per_token'] * CAL_BITS / 8 * EL['speed']['tokens_per_s_all_streams'] / 1e12:.1f} TB/s. They have to sit in fast memory next to the converters,")
     print("   or the gain and offset have to be folded into the write and the calibration column, which removes them but leaves drift uncorrected.")
+    print(f"   {SRAM_MBIT_MM2} Mbit/mm2 is the density of one large memory. A memory of {LINES * A.LAYERS * CAL_BITS:,} bits per group will be less dense: at half that density the constants take "
+          f"{2 * rm['calibration_memory_um2_per_ion_stack']:.0f} um2 per stack,")
+    print(f"   more than the {rm['ion_free_um2_per_stack']:.0f} um2 free under it.")
     print(f"   under one electron stack: {rm['electron_free_um2_per_stack']:.0f} um2 free, {rm['electron_block_um2'] / 1e6:.3f} mm2 per block")
     print(f"   The electron band as costed: 4 converters per stack serve only that stack's tiles: {loc['converters_serving_a_layer']} converters for {loc['results_per_layer']:,} results per layer "
           f"-> {loc['conversion_ns_per_layer']:,.0f} ns per layer at 10 ns, against {EL['speed']['queries_in_sequence'] * EL['speed']['query_ns']:.0f} ns of analog attention.")
     print("   architecture.py charges one 10 ns conversion per layer. Pooling every converter in a block onto the block's value lines fixes the count.")
 
-    print("\n5-6. The whole chip under each assumption (11 conversations; Cerebras CS-3 runs a 70B model at 2,100 tokens/s for one user)")
+    print("\n5-6. The whole chip under each assumption (11 conversations; Cerebras reports 2,100 tokens/s for a 70B model on its CS-3)")
     hdr = f"   {'case':34s} {'conv/group':>10s} {'conv ns':>8s} {'read ns':>8s} {'attn ns':>8s} {'tok/s one':>10s} {'x Cerebras':>10s} {'error %':>8s} {'mJ/token':>9s} {'conv %':>7s} {'W':>6s} {'strip %':>8s}"
     print(hdr)
     for k, c in cases.items():
@@ -288,6 +317,8 @@ def main():
     print("   The speed advantage survives the converters in every case tried. What sets the speed is the integration time the noise needs,")
     print("   then the conversion, then the hand-overs. The energy advantage over digital arithmetic narrows with today's converters but does not close.")
 
+    print("   Not counted here: the noise of the buffers and amplifiers that sit between the arrays and the converters. Every case takes the error of a result")
+    print("   from architecture.py, which holds the cells' own thermal noise and none from that front end. It has not been sized, so the integration time above is a lower bound.")
     out = dict(crossings=cx, survey=sv, floor=fl, room=rm, electron_local=loc, cases=cases, cerebras_tokens_per_s=CEREBRAS_TOK_S)
     json.dump(out, open(os.path.join(HERE, "boundary_results.json"), "w"), indent=1)
 

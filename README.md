@@ -23,9 +23,9 @@ Computing inside resistive memory arrays, electrochemical cells as analog memory
 | Does the cell work at 60 nm? | The published device is 500 µm wide and conducts thousands of times more. |
 | Do weights hold for years at 85 °C? | Measured for hours at 400 °C in a device four billion times larger. The outcome ranges from seconds to millennia. |
 | How noisy is a read beyond thermal noise? | Estimated only to within a factor of 30. At the bad end, slow noise alone exceeds the whole error budget. |
-| Is there a converter small enough? | The design assumes one smaller than any published. A physical floor is about 2 µm²; the smallest published 8-bit converter, 1,600 µm², still fits if a group of stacks shares it, and leaves one conversation at 4,200 to 7,100 tokens per second. |
+| Is there a converter small enough? | The design assumes one smaller than any published. A floor for 8-bit steps is about 2 µm², though its own noise leaves it 6.6 effective bits; the smallest published 8-bit converter, 1,600 µm², still fits if a group of stacks shares it, and leaves one conversation at 4,200 to 7,100 tokens per second. |
 | Can 400 °C sit above logic? | The logic stays cool enough in a three-dimensional heat model, but each stack heats unevenly and stress is only a hand estimate. |
-| What does the digital side cost? | The whole chip is estimated at 20 to 91 W, against 9.6 W for the arrays alone. With published converters it is about 0.5 to 0.6 mJ per token, and the digital logic between matrices is the largest part. That logic has not been designed. |
+| What does the digital side cost? | The whole chip is estimated at 20 to 91 W, against 9.6 W for the arrays alone. With published converters it is about 0.5 to 0.7 mJ per token, and the digital logic between matrices is the largest part. That logic has not been designed. |
 | Does a real language model survive the chip's errors? | Three small models were tested without retraining. None survives the chip as first drawn. Revised, two run at 1.8 to 2.0 times the exact perplexity and one fails on bounded attention. Untested with retraining, or above half a billion weights. |
 
 Section 5 of the paper lists every open question with the first experiment that would answer it. [CORRECTIONS.md](CORRECTIONS.md) lists what has already been found wrong.

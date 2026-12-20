@@ -74,6 +74,10 @@
  },
  "floor": {
   "bits": 8,
+  "noise_steps": 0.7071067811865476,
+  "effective_bits": 6.596322538971197,
+  "capacitance_times_for_7p8_effective_bits": 18.77887776076,
+  "comparator_fj_for_7p8_effective_bits": 389.57239350611883,
   "c_dac_ff": 5.186310897664,
   "c_comparator_ff": 10.372621795328,
   "transistors": 252,
@@ -90,7 +94,9 @@
  "room": {
   "ion_free_um2_per_stack": 102.67350000000005,
   "strip_um2_per_stack": 43.75,
-  "ion_group_um2": 3985.5520000000015,
+  "pulse_makers_um2_per_stack": 16.0,
+  "strip_free_um2_per_stack": 27.75,
+  "ion_group_um2": 3729.5520000000015,
   "electron_free_um2_per_stack": 205.19360000000006,
   "electron_block_um2": 52529.561600000015,
   "calibration_memory_um2_per_ion_stack": 54.17322834645669
@@ -148,11 +154,11 @@
     "converters": 0.0544344832,
     "calibration_fetch": 0.0,
     "digital": 0.19543552,
-    "other": 0.05388829906305568,
-    "total": 0.38566975159822525
+    "other": 0.12052202176332076,
+    "total": 0.4589668465685169
    },
-   "converter_share_pct": 14.11427340993742,
-   "watts": 14.39554552962497,
+   "converter_share_pct": 11.860221191787923,
+   "watts": 17.131439810837076,
    "die_area_added_mm2": 0.0,
    "share_of_read_spent_converting_pct": 62.96296296296296
   },
@@ -200,11 +206,11 @@
     "converters": 0.1321697901824,
     "calibration_fetch": 0.008772976640000001,
     "digital": 0.19543552,
-    "other": 0.05388829906305568,
-    "total": 0.4808288635828653
+    "other": 0.06334803542405568,
+    "total": 0.49123457357996525
    },
-   "converter_share_pct": 27.487906860986943,
-   "watts": 37.38596790498694,
+   "converter_share_pct": 26.90563679571402,
+   "watts": 38.19504483327566,
    "die_area_added_mm2": 0.0,
    "share_of_read_spent_converting_pct": 57.91245791245792
   },
@@ -214,9 +220,9 @@
     "area_um2": 30.0,
     "rate_sps": 200000000.0,
     "energy_pj": 0.25,
-    "enob": 8,
+    "enob": 7.339035952556319,
     "per_line": true,
-    "basis": "[assumed] 10 x the floor's area and 4 x its energy, 5 ns. The area has a published precedent in pixel-parallel image sensor converters, 14 bits in a 5.94 um pitch (35 um2) at 40 nm (Sakakibara, IISW 2025), but those convert in microseconds; no published converter this small is this fast"
+    "basis": "[assumed] 10 x the floor's area and 4 x its energy, 5 ns; four times the energy halves the floor's noise. The area has a published precedent in pixel-parallel image sensor converters, 14 bits in a 5.94 um pitch (35 um2) at 40 nm (Sakakibara, IISW 2025), but those convert in microseconds; no published converter this small is this fast"
    },
    "digital": {
     "pj_per_op": 1.4000000000000001,
@@ -230,22 +236,22 @@
    },
    "read_ns": 100.0,
    "placement": {
-    "ion_converters_per_group": 75,
+    "ion_converters_per_group": 66,
     "ion_fits_under_stacks": true,
     "ion_conversion_ns_per_read": 20.0,
-    "ion_converter_mm2": 9.504,
+    "ion_converter_mm2": 8.36352,
     "ion_extra_die_mm2": 0.0,
     "electron_converters_per_block": 1750,
     "electron_fits": true,
     "electron_conversion_ns_per_layer": 75.0,
     "electron_converter_mm2": 6.3,
-    "digital_strip_taken_pct": 49.85652193475802
+    "digital_strip_taken_pct": 30.570807649043736
    },
    "read_cycle_ns": 130.0,
    "attention_ns_per_layer": 362.764705882353,
    "layer_ns": 906.5147058823529,
    "tokens_per_s_one_conversation": 13789.075807472056,
-   "error_pct": 9.438407089791045,
+   "error_pct": 9.55214784185305,
    "tokens_per_s_all": 151679.83388219262,
    "times_cerebras_70b": 6.566226574986693,
    "mj_per_token": {
@@ -253,11 +259,11 @@
     "converters": 0.007162432000000001,
     "calibration_fetch": 0.0043864883200000005,
     "digital": 0.07817420800000001,
-    "other": 0.05388829906305568,
-    "total": 0.2037943295239464
+    "other": 0.03761968304065776,
+    "total": 0.18638691037998065
    },
-   "converter_share_pct": 3.5145393970141816,
-   "watts": 30.911490048325014,
+   "converter_share_pct": 3.8427762901365736,
+   "watts": 28.27113560425059,
    "die_area_added_mm2": 0.0,
    "share_of_read_spent_converting_pct": 15.384615384615385
   },
@@ -267,7 +273,7 @@
     "area_um2": 2.1,
     "rate_sps": 1608215801.2855659,
     "energy_pj": 0.038193532452864,
-    "enob": 8,
+    "enob": 6.596322538971197,
     "per_line": true,
     "basis": "[floor] worked out below for a 2 nm class node; nobody has built it"
    },
@@ -298,7 +304,7 @@
    "attention_ns_per_layer": 358.3865129801322,
    "layer_ns": 778.6237413712489,
    "tokens_per_s_one_conversation": 16053.967193430315,
-   "error_pct": 9.438407089791045,
+   "error_pct": 9.885521149267644,
    "tokens_per_s_all": 176593.63912773348,
    "times_cerebras_70b": 7.6447462825858645,
    "mj_per_token": {
@@ -306,11 +312,11 @@
     "converters": 0.0010942343161337265,
     "calibration_fetch": 0.0010966220800000001,
     "digital": 0.0016751615999999999,
-    "other": 0.02386800002872611,
-    "total": 0.07831380989365481
+    "other": 0.015300103246058622,
+    "total": 0.06931751827185396
    },
-   "converter_share_pct": 1.3972431141067296,
-   "watts": 13.829720683078001,
+   "converter_share_pct": 1.5785826489665817,
+   "watts": 12.241032806929852,
    "die_area_added_mm2": 0.0,
    "share_of_read_spent_converting_pct": 0.6059210175345262
   },
@@ -357,15 +363,15 @@
    "tokens_per_s_all": 28154.594317890966,
    "times_cerebras_70b": 1.2188136068351068,
    "mj_per_token": {
-    "analog_arrays": 0.18740225130495997,
+    "analog_arrays": 0.16453850730495995,
     "converters": 0.0544344832,
     "calibration_fetch": 0.0,
     "digital": 0.19543552,
-    "other": 0.05388829906305568,
-    "total": 0.5402766089248173
+    "other": 0.15634282768419686,
+    "total": 0.6278264720080725
    },
-   "converter_share_pct": 10.075298893344257,
-   "watts": 15.211268743724064,
+   "converter_share_pct": 8.670307103473027,
+   "watts": 17.67619962142001,
    "die_area_added_mm2": 0.0,
    "share_of_read_spent_converting_pct": 29.82456140350877
   },
@@ -409,15 +415,15 @@
    "tokens_per_s_all": 46320.99042699532,
    "times_cerebras_70b": 2.005237680822308,
    "mj_per_token": {
-    "analog_arrays": 0.18740225130495997,
+    "analog_arrays": 0.16453850730495995,
     "converters": 0.1321697901824,
     "calibration_fetch": 0.008772976640000001,
     "digital": 0.19543552,
-    "other": 0.05388829906305568,
-    "total": 0.6354357209094572
+    "other": 0.09916884134493181,
+    "total": 0.6600941990195208
    },
-   "converter_share_pct": 20.799867843947155,
-   "watts": 29.434011945217833,
+   "converter_share_pct": 20.022868005614963,
+   "watts": 30.576217073698366,
    "die_area_added_mm2": 0.0,
    "share_of_read_spent_converting_pct": 28.8107202680067
   },
@@ -427,9 +433,9 @@
     "area_um2": 30.0,
     "rate_sps": 200000000.0,
     "energy_pj": 0.25,
-    "enob": 8,
+    "enob": 7.339035952556319,
     "per_line": true,
-    "basis": "[assumed] 10 x the floor's area and 4 x its energy, 5 ns. The area has a published precedent in pixel-parallel image sensor converters, 14 bits in a 5.94 um pitch (35 um2) at 40 nm (Sakakibara, IISW 2025), but those convert in microseconds; no published converter this small is this fast"
+    "basis": "[assumed] 10 x the floor's area and 4 x its energy, 5 ns; four times the energy halves the floor's noise. The area has a published precedent in pixel-parallel image sensor converters, 14 bits in a 5.94 um pitch (35 um2) at 40 nm (Sakakibara, IISW 2025), but those convert in microseconds; no published converter this small is this fast"
    },
    "digital": {
     "pj_per_op": 1.4000000000000001,
@@ -443,34 +449,34 @@
    },
    "read_ns": 400.0,
    "placement": {
-    "ion_converters_per_group": 75,
+    "ion_converters_per_group": 66,
     "ion_fits_under_stacks": true,
     "ion_conversion_ns_per_read": 20.0,
-    "ion_converter_mm2": 9.504,
+    "ion_converter_mm2": 8.36352,
     "ion_extra_die_mm2": 0.0,
     "electron_converters_per_block": 1750,
     "electron_fits": true,
     "electron_conversion_ns_per_layer": 75.0,
     "electron_converter_mm2": 6.3,
-    "digital_strip_taken_pct": 49.85652193475802
+    "digital_strip_taken_pct": 30.570807649043736
    },
    "read_cycle_ns": 430.0,
    "attention_ns_per_layer": 362.764705882353,
    "layer_ns": 2106.514705882353,
    "tokens_per_s_one_conversation": 5933.972340707748,
-   "error_pct": 6.639741438744968,
+   "error_pct": 6.800453394692672,
    "tokens_per_s_all": 65273.69574778523,
    "times_cerebras_70b": 2.825701114622737,
    "mj_per_token": {
-    "analog_arrays": 0.18740225130495997,
+    "analog_arrays": 0.16453850730495995,
     "converters": 0.007162432000000001,
     "calibration_fetch": 0.0043864883200000005,
     "digital": 0.07817420800000001,
-    "other": 0.05388829906305568,
-    "total": 0.3541846361961768
+    "other": 0.0734404889615339,
+    "total": 0.3506412733075484
    },
-   "converter_share_pct": 2.0222311382340292,
-   "watts": 23.118940181609243,
+   "converter_share_pct": 2.042666549900933,
+   "watts": 22.88765179049292,
    "die_area_added_mm2": 0.0,
    "share_of_read_spent_converting_pct": 4.651162790697675
   },
@@ -480,7 +486,7 @@
     "area_um2": 2.1,
     "rate_sps": 1608215801.2855659,
     "energy_pj": 0.038193532452864,
-    "enob": 8,
+    "enob": 6.596322538971197,
     "per_line": true,
     "basis": "[floor] worked out below for a 2 nm class node; nobody has built it"
    },
@@ -511,19 +517,19 @@
    "attention_ns_per_layer": 358.3865129801322,
    "layer_ns": 1978.623741371249,
    "tokens_per_s_one_conversation": 6317.522497398673,
-   "error_pct": 6.639741438744968,
+   "error_pct": 7.2612785632688075,
    "tokens_per_s_all": 69492.7474713854,
    "times_cerebras_70b": 3.0083440463803206,
    "mj_per_token": {
-    "analog_arrays": 0.18740225130495997,
+    "analog_arrays": 0.16453850730495995,
     "converters": 0.0010942343161337265,
     "calibration_fetch": 0.0010966220800000001,
     "digital": 0.0016751615999999999,
-    "other": 0.02386800002872611,
-    "total": 0.2258930827963108
+    "other": 0.03057966068025763,
+    "total": 0.20893339528041888
    },
-   "converter_share_pct": 0.48440364024798604,
-   "watts": 15.697930958296782,
+   "converter_share_pct": 0.5237239909230909,
+   "watts": 14.519355676561295,
    "die_area_added_mm2": 0.0,
    "share_of_read_spent_converting_pct": 0.15443949801461515
   },
@@ -548,36 +554,36 @@
    },
    "read_ns": 100.0,
    "placement": {
-    "ion_converters_per_group": 7,
+    "ion_converters_per_group": 6,
     "ion_fits_under_stacks": true,
-    "ion_conversion_ns_per_read": 29.6,
-    "ion_converter_mm2": 9.254784,
+    "ion_conversion_ns_per_read": 34.4,
+    "ion_converter_mm2": 7.932672,
     "ion_extra_die_mm2": 0.0,
     "electron_converters_per_block": 167,
     "electron_fits": true,
     "electron_conversion_ns_per_layer": 119.19999999999999,
     "electron_converter_mm2": 6.27252,
-    "digital_strip_taken_pct": 45.64223622047231
+    "digital_strip_taken_pct": 23.28509336332945
    },
-   "read_cycle_ns": 154.6,
+   "read_cycle_ns": 159.4,
    "attention_ns_per_layer": 358.564705882353,
-   "layer_ns": 1030.714705882353,
-   "tokens_per_s_one_conversation": 12127.507183764548,
+   "layer_ns": 1049.914705882353,
+   "tokens_per_s_one_conversation": 11905.729036812514,
    "error_pct": 10.210511690989813,
-   "tokens_per_s_all": 133402.57902141003,
-   "times_cerebras_70b": 5.775003420840261,
+   "tokens_per_s_all": 130963.01940493766,
+   "times_cerebras_70b": 5.669394779434531,
    "mj_per_token": {
     "analog_arrays": 0.04685056282623999,
     "converters": 0.043547586560000004,
     "calibration_fetch": 0.008772976640000001,
     "digital": 0.19543552,
-    "other": 0.05388829906305568,
-    "total": 0.3833444395982253
+    "other": 0.04190026934820246,
+    "total": 0.3701576069118867
    },
-   "converter_share_pct": 11.359910843011379,
-   "watts": 51.139136895920394,
+   "converter_share_pct": 11.764606682894993,
+   "watts": 48.4769578568867,
    "die_area_added_mm2": 0.0,
-   "share_of_read_spent_converting_pct": 19.146183699870637
+   "share_of_read_spent_converting_pct": 21.580928481806776
   },
   "published 6-bit, 400 ns read": {
    "name": "published 6-bit",
@@ -600,36 +606,36 @@
    },
    "read_ns": 400.0,
    "placement": {
-    "ion_converters_per_group": 7,
+    "ion_converters_per_group": 6,
     "ion_fits_under_stacks": true,
-    "ion_conversion_ns_per_read": 29.6,
-    "ion_converter_mm2": 9.254784,
+    "ion_conversion_ns_per_read": 34.4,
+    "ion_converter_mm2": 7.932672,
     "ion_extra_die_mm2": 0.0,
     "electron_converters_per_block": 167,
     "electron_fits": true,
     "electron_conversion_ns_per_layer": 119.19999999999999,
     "electron_converter_mm2": 6.27252,
-    "digital_strip_taken_pct": 45.64223622047231
+    "digital_strip_taken_pct": 23.28509336332945
    },
-   "read_cycle_ns": 454.6,
+   "read_cycle_ns": 459.4,
    "attention_ns_per_layer": 358.564705882353,
-   "layer_ns": 2230.714705882353,
-   "tokens_per_s_one_conversation": 5603.585239760931,
+   "layer_ns": 2249.914705882353,
+   "tokens_per_s_one_conversation": 5555.766166299115,
    "error_pct": 7.697868989052028,
-   "tokens_per_s_all": 61639.43763737024,
-   "times_cerebras_70b": 2.668373923695681,
+   "tokens_per_s_all": 61113.42782929027,
+   "times_cerebras_70b": 2.645602936332912,
    "mj_per_token": {
-    "analog_arrays": 0.18740225130495997,
+    "analog_arrays": 0.16453850730495995,
     "converters": 0.043547586560000004,
     "calibration_fetch": 0.008772976640000001,
     "digital": 0.19543552,
-    "other": 0.05388829906305568,
-    "total": 0.5379512969248174
+    "other": 0.0777210752690786,
+    "total": 0.5390172323514424
    },
-   "converter_share_pct": 8.095079760740145,
-   "watts": 33.15901541873972,
+   "converter_share_pct": 8.079071307242867,
+   "watts": 32.941190728053655,
    "die_area_added_mm2": 0.0,
-   "share_of_read_spent_converting_pct": 6.511218653761548
+   "share_of_read_spent_converting_pct": 7.488027862429256
   },
   "as drawn, pooled, 100 ns read": {
    "name": "as drawn, pooled",
@@ -729,15 +735,15 @@
    "tokens_per_s_all": 51857.15157263051,
    "times_cerebras_70b": 2.2448983364775112,
    "mj_per_token": {
-    "analog_arrays": 0.18740225130495997,
+    "analog_arrays": 0.16453850730495995,
     "converters": 0.0544344832,
     "calibration_fetch": 0.0,
     "digital": 0.19543552,
-    "other": 0.05388829906305568,
-    "total": 0.5402766089248173
+    "other": 0.08970910498393182,
+    "total": 0.554529377037781
    },
-   "converter_share_pct": 10.075298893344257,
-   "watts": 28.017206000161075,
+   "converter_share_pct": 9.81633894506752,
+   "watts": 28.756313956524586,
    "die_area_added_mm2": 0.0,
    "share_of_read_spent_converting_pct": 29.82456140350877
   }

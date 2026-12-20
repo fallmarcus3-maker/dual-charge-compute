@@ -686,7 +686,7 @@ def build_findings():
     order = ["as drawn, pooled", "as drawn", "published today", "published 6-bit", "engineered target", "physical floor"]
     label = {"as drawn, pooled": "As drawn, as the project reported it", "as drawn": "As drawn, electron converters counted where they sit",
              "published today": "Smallest published 8-bit converter, shared", "published 6-bit": "Smallest published 6-bit converter, shared",
-             "engineered target": "Engineered target, 30 µm², 5 ns (assumed)", "physical floor": "Physical floor, 2 µm², under 1 ns"}
+             "engineered target": "Engineered target, 30 µm², 5 ns (assumed)", "physical floor": "Physical floor, 2 µm², under 1 ns (8-bit steps, 6.6 effective bits)"}
     rows = []
     for k in order:
         a, b = bc[f"{k}, 100 ns read"], bc[f"{k}, 400 ns read"]
@@ -695,11 +695,13 @@ def build_findings():
     pub = bc["published today, 400 ns read"]
     add("The analog-digital edge",
         f"Every token sends {BD['crossings']['ion_results_per_token'] / 1e6:.1f} million results out of the weight arrays and {BD['crossings']['electron_results_per_token'] / 1e6:.1f} million out of the conversation band through converters. "
-        f"The smallest published 8-bit converter is {sv['smallest_8b']['area_um2']:,.0f} µm²; a physical floor worked out here is about {fl['area_um2']:.0f} µm² and {fl['energy_pj'] * 1000:.0f} fJ. "
+        f"The smallest published 8-bit converter is {sv['smallest_8b']['area_um2']:,.0f} µm²; a physical floor worked out here is about {fl['area_um2']:.0f} µm² and {fl['energy_pj'] * 1000:.0f} fJ, with 8-bit steps but only {fl['effective_bits']:.1f} effective bits once its own noise is counted. "
         f"With today's converter shared in turn, one conversation still runs at {pub['tokens_per_s_one_conversation']:,.0f} tokens per second with the 400 ns read, {pub['times_cerebras_70b']:.1f} times the fastest published digital result for a 70B model. "
         "The design as drawn has too few converters in the conversation band, and its calibration constants sit in memory far too slow to read every token.",
         table(["Converter", "Conversion per read", "Tokens/s, one conversation (100 / 400 ns read)", "Times Cerebras", "Error of a result", "mJ per token"], rows, pick=2),
-        f"<p class='src'>Cerebras reported 2,100 tokens per second for one user of a 70B model in October 2024, measured by Artificial Analysis, on a system of wafer-scale chips. "
+        f"<p class='src'>Cerebras reported 2,100 tokens per second for a 70B model in October 2024, measured by Artificial Analysis, on a system of wafer-scale chips; its release does not say whether that is for one user. "
+        f"The converter table further up this page counts the conversion time alone, which is why it gives higher speeds for the same converters. "
+        f"The error of a result here holds the arrays' own noise only: the buffers and amplifiers in front of the converters have not been sized. "
         f"The engineered target and the floor are estimates, not circuits; the target's area has a precedent in image-sensor converters of 35 µm², which convert thousands of times more slowly. "
         f"The digital logic between matrices is still the largest share of the energy, and its cost per operation is an assumption.</p>",
         src("boundary.py", "boundary_results.json"), log_block("boundary_run.log"))
@@ -939,7 +941,7 @@ def build_contribute():
         ("Does the cell work at 60 nm?", "The published device is 500 µm wide and conducts thousands of times more. A 16 nm pillar holding 12,000 mobile ions is an extrapolation."),
         ("Do weights hold for years at 85 °C?", "Measured for hours at 400 °C in a device four billion times larger. The loss reported there does not follow one barrier, its authors credit phase separation, and nobody knows whether the phases still separate in a 16 nm pillar. The outcome ranges from seconds to millennia."),
         ("How noisy is a read beyond thermal noise?", "Our estimate spans a factor of 30, because the number of conduction electrons in a cell depends on a mobility nobody has measured for this oxide. At the bad end, slow noise alone exceeds the whole error budget."),
-        ("Is there a converter small enough?", "The design assumes 150 µm². The smallest published ones are 313 µm² and 1,600 µm²; a physical floor is about 2 µm². Shared in turn, the published 1,600 µm² converter keeps the chip about twice as fast as the fastest digital result, but nobody has built the hold-and-switch circuit it needs, and the conversation band needs its converters pooled per block."),
+        ("Is there a converter small enough?", "The design assumes 150 µm². The smallest published ones are 313 µm² and 1,600 µm²; a floor for 8-bit steps is about 2 µm², at 6.6 effective bits. Shared in turn, the published 1,600 µm² converter keeps the chip about twice as fast as the fastest digital result, but nobody has built the hold-and-switch circuit it needs, and the conversation band needs its converters pooled per block."),
         ("Can 400 °C sit above logic?", "A three-dimensional heat model keeps the logic cool enough, but finds the cells of one hot stack spread over about 250 °C and, on a hand estimate, the copper under the staircases stressed past yield. No stress simulation has been run."),
         ("What does the digital side cost?", f"The whole chip is estimated at {J('power_results.json')['total_w']['low']:.0f} to {J('power_results.json')['total_w']['high']:.0f} W, against 9.6 W for the arrays alone. The digital logic, the clock and the control have not been designed."),
         ("Does the attention circuit work at this size?", "It exists only as a published simulation with 3-bit cells and 1,024 tokens. The design asks for 32 levels and 8,192 tokens."),
