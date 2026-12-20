@@ -56,6 +56,10 @@ FILES = [
         ("power.py", "Power of the whole chip: drivers, digital logic, clock, static draw and the refresh of conversations from outside memory, as low, middle and high estimates."),
         ("power_run.log", "Output of power.py."),
         ("power_results.json", "The power budget as data."),
+        ("operating_point.py", "A more forgiving operating point: wider cells (120 to 250 nm), fewer levels per cell split over several cells, and more layers or dies, with what each costs in silicon, error, retention and reload time."),
+        ("operating_point_run.log", "Output of operating_point.py."),
+        ("operating_point_results.json", "The operating-point sweep as data."),
+        ("OPERATING_POINT.md", "What the operating-point sweep found, in plain words."),
     ]),
     ("Earlier steps", [
         ("sim.py", "First comparison: candidate ion chips against a conventional memory chip in the same area."),
