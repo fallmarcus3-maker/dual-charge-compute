@@ -42,6 +42,7 @@ Challenge a claim, correct a number, share a measurement, break a simulation or 
 | `architecture.py` | The whole chip from one set of dimensions: cell, tile, stack, block, die, speed, energy, heat. It computes the first design and, beside it, the chip as revised after the trained-model test. Writes `architecture.json`. |
 | `modules.py`, `network.py`, `context.py`, `limits.py` | Tests of the cell arrangements, many chips for one model, the conversation memory, and the limits set by physics. |
 | `llm_test.py`, `thermal3d.py`, `retention.py`, `noise.py`, `power.py` | Tests added in answer to review: trained language models run with the chip's error, the write in three dimensions, how long a weight holds, slow noise, and the power of the whole chip. |
+| `operating_point.py`, `OPERATING_POINT.md` | A more forgiving operating point: wider cells (120 to 250 nm), fewer levels per cell split over several cells, more layers or dies. What each costs in silicon, error, retention and reload time. |
 | `sim.py`, `inference.py`, `stress.py`, `cells.py`, `chip.py`, `levels.py`, `shrink.py` | Earlier steps, kept so the path to the design can be checked. |
 | `*.json`, `*_run.log` | What each script wrote, committed so the numbers can be checked without running anything. |
 | `chip3d/index.html` | The interactive 3D model. |
@@ -61,7 +62,7 @@ python3 -m venv .venv
 
 The scripts run on a laptop. Each one says at its top what it tests and which files it writes, and marks every input as simulated, published or assumed. `architecture.py` reports the three-dimensional heat figures and the trained-model results when `thermal3d_results.json` and `llm_results.json` are present, as they are here.
 
-`thermal3d.py`, `retention.py`, `noise.py` and `power.py` run the same way. `llm_test.py` needs more, and nothing is downloaded for you:
+`thermal3d.py`, `retention.py`, `noise.py`, `power.py` and `operating_point.py` run the same way. `llm_test.py` needs more, and nothing is downloaded for you:
 
 ```bash
 .venv/bin/pip install torch transformers
