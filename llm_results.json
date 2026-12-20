@@ -1,0 +1,4737 @@
+{
+ "SmolLM2-135M": {
+  "facts": {
+   "layers": 30,
+   "width": 576,
+   "weights_million": 135.0,
+   "start_token": true,
+   "score_spread_nats": {
+    "median": 14.0,
+    "p99": 34.5,
+    "max": 76.0
+   },
+   "score_size_nats_per_head": {
+    "median": 18.5,
+    "max": 68.9,
+    "share_of_heads_over_16": 0.7
+   },
+   "share_of_scores_beyond_16_nats": 0.0111,
+   "score_size_nats_per_head_without_first_token": {
+    "median": 18.5,
+    "max": 68.9,
+    "share_of_heads_over_16": 0.7
+   },
+   "share_of_scores_beyond_16_nats_without_first_token": 0.0112,
+   "input_peak_over_typical": {
+    "median": 21.1,
+    "max": 15400.0
+   },
+   "input_peak_over_typical_without_first_token": {
+    "median": 21.0,
+    "max": 448.0
+   },
+   "input_p999_over_typical": {
+    "median": 11.2
+   },
+   "input_kurtosis_median": 69.4,
+   "result_size_all_tokens_over_typical_token": {
+    "median": 1.01,
+    "max": 31.9
+   },
+   "list_peak_over_typical": {
+    "median": 854.0,
+    "max": 3490.0
+   },
+   "list_peak_over_typical_rotated_without_first_token": {
+    "median": 6.06,
+    "max": 35.7
+   },
+   "list_peak_over_typical_without_first_token": {
+    "median": 21.5,
+    "max": 205.0
+   }
+  },
+  "windows": 6,
+  "tokens": 3066,
+  "chips_per_noisy_setting": 2,
+  "tuned": {
+   "rotated": [
+    2.5,
+    "rms/0.25"
+   ],
+   "rotated analog": [
+    2.5,
+    "rms/0.25"
+   ],
+   "plain": [
+    4.0,
+    "rms/0.12"
+   ]
+  },
+  "results": {
+   "exact model": {
+    "perplexity": 20.457298033184706,
+    "times_exact": 1.0,
+    "nats_per_token": 3.018339690863503,
+    "each_chip": [
+     20.457298033184706
+    ],
+    "same_top_word_pct": 100.0,
+    "group": "Reference",
+    "on_tuning_text": false,
+    "setting": {}
+   },
+   "A. matrix error 8.4% on every matrix, attention exact": {
+    "perplexity": 29.000724078955805,
+    "times_exact": 1.4176224070213193,
+    "nats_per_token": 3.367320797914628,
+    "each_chip": [
+     29.630051153146052,
+     28.384763588719874
+    ],
+    "same_top_word_pct": 66.4709746837616,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084
+     }
+    }
+   },
+   "B. attention scores clipped to +-16 nats, nothing else": {
+    "perplexity": 20.45813208875622,
+    "times_exact": 1.0000407705636472,
+    "nats_per_token": 3.0183804605960534,
+    "each_chip": [
+     20.45813208875622
+    ],
+    "same_top_word_pct": 99.83692169189453,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0
+     }
+    }
+   },
+   "B. scores clipped to +-16 nats, the first token's score left exact": {
+    "perplexity": 20.456815860319132,
+    "times_exact": 0.9999764302761395,
+    "nats_per_token": 3.018316120861872,
+    "each_chip": [
+     20.456815860319132
+    ],
+    "same_top_word_pct": 99.90215301513672,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "first_exact": true
+     }
+    }
+   },
+   "B. attention as the chip reads it, scores bounded to 16 nats": {
+    "perplexity": 24.12927259939884,
+    "times_exact": 1.1794946018901253,
+    "nats_per_token": 3.1834257341099965,
+    "each_chip": [
+     24.12342080090513,
+     24.135125817407054
+    ],
+    "same_top_word_pct": 77.38095223903656,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true
+     }
+    }
+   },
+   "B. attention as the chip reads it, first token held digitally": {
+    "perplexity": 23.08268104920933,
+    "times_exact": 1.1283347884831063,
+    "nats_per_token": 3.1390825982040935,
+    "each_chip": [
+     23.14741539894392,
+     23.01812773636215
+    ],
+    "same_top_word_pct": 81.80038928985596,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true
+     }
+    }
+   },
+   "B, part: keys and values stored at 32 levels": {
+    "perplexity": 23.903086847038104,
+    "times_exact": 1.168438119651179,
+    "nats_per_token": 3.174007607377283,
+    "each_chip": [
+     23.704885965797526,
+     24.102944922047982
+    ],
+    "same_top_word_pct": 78.44096720218658,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv"
+     }
+    }
+   },
+   "B, part: keys and values at 32 levels, first token held digitally": {
+    "perplexity": 23.12700921241682,
+    "times_exact": 1.1305016515329374,
+    "nats_per_token": 3.141001164485486,
+    "each_chip": [
+     23.029655874217912,
+     23.224774092694798
+    ],
+    "same_top_word_pct": 82.02870190143585,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv",
+      "first_exact": true
+     }
+    }
+   },
+   "B, part: keys and values at 32 levels, first token digital, values rotated": {
+    "perplexity": 22.90461501642519,
+    "times_exact": 1.1196305093307328,
+    "nats_per_token": 3.131338419357469,
+    "each_chip": [
+     22.905585329155322,
+     22.903644744798857
+    ],
+    "same_top_word_pct": 82.92563557624817,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv",
+      "first_exact": true,
+      "rotate": true
+     }
+    }
+   },
+   "B, part: scores read with noise and a ramp, bounded to 16 nats": {
+    "perplexity": 20.773874923184902,
+    "times_exact": 1.015475009920013,
+    "nats_per_token": 3.033696183953033,
+    "each_chip": [
+     20.73380282058933,
+     20.814024472904883
+    ],
+    "same_top_word_pct": 93.08545589447021,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": "score"
+     }
+    }
+   },
+   "B, part: scores read with noise and a ramp, first token digital": {
+    "perplexity": 20.70592959224898,
+    "times_exact": 1.012153685137742,
+    "nats_per_token": 3.0304201129831214,
+    "each_chip": [
+     20.655903491945782,
+     20.756076849717374
+    ],
+    "same_top_word_pct": 94.35746669769287,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": "score",
+      "first_exact": true
+     }
+    }
+   },
+   "B. what it would take: scores clipped to +-32 nats, nothing else": {
+    "perplexity": 20.457298033184706,
+    "times_exact": 1.0,
+    "nats_per_token": 3.018339690863503,
+    "each_chip": [
+     20.457298033184706
+    ],
+    "same_top_word_pct": 100.0,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 32.0
+     }
+    }
+   },
+   "B. what it would take: scores clipped to +-64 nats, nothing else": {
+    "perplexity": 20.457298033184706,
+    "times_exact": 1.0,
+    "nats_per_token": 3.018339690863503,
+    "each_chip": [
+     20.457298033184706
+    ],
+    "same_top_word_pct": 100.0,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 64.0
+     }
+    }
+   },
+   "B. what it would take: scores clipped to +-128 nats, nothing else": {
+    "perplexity": 20.457298033184706,
+    "times_exact": 1.0,
+    "nats_per_token": 3.018339690863503,
+    "each_chip": [
+     20.457298033184706
+    ],
+    "same_top_word_pct": 100.0,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 128.0
+     }
+    }
+   },
+   "B. what it would take: keys and values at 256 levels, first token digital": {
+    "perplexity": 21.318238771927767,
+    "times_exact": 1.0420847727469429,
+    "nats_per_token": 3.0595629866886824,
+    "each_chip": [
+     21.13503786121158,
+     21.503027688963492
+    ],
+    "same_top_word_pct": 88.43770325183868,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv",
+      "first_exact": true,
+      "kv_steps": 127
+     }
+    }
+   },
+   "B. attention as the chip reads it, over the model's own score range": {
+    "perplexity": 24.399634041009975,
+    "times_exact": 1.1927104938995476,
+    "nats_per_token": 3.194568133867417,
+    "each_chip": [
+     24.42474927031835,
+     24.374544636930594
+    ],
+    "same_top_word_pct": 75.78277885913849,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": true
+     }
+    }
+   },
+   "B. the same, first token held digitally": {
+    "perplexity": 23.639443403177058,
+    "times_exact": 1.155550618895538,
+    "nats_per_token": 3.1629166475558543,
+    "each_chip": [
+     23.557518096321083,
+     23.721653619329345
+    ],
+    "same_top_word_pct": 80.30006289482117,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": true,
+      "first_exact": true
+     }
+    }
+   },
+   "B. 16 x cosine in place of the scores, no retraining": {
+    "perplexity": 264.86393131277833,
+    "times_exact": 12.94716100254934,
+    "nats_per_token": 5.5792162273727985,
+    "each_chip": [
+     264.86393131277833
+    ],
+    "same_top_word_pct": 25.244617462158203,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "cos",
+      "bound": 16.0
+     }
+    }
+   },
+   "C. both: matrix error 8.4% and attention as the chip reads it": {
+    "perplexity": 36.767161658051265,
+    "times_exact": 1.7972638223488553,
+    "nats_per_token": 3.604605100548353,
+    "each_chip": [
+     36.637056619960035,
+     36.89772872345851
+    ],
+    "same_top_word_pct": 58.251795172691345,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true
+     }
+    }
+   },
+   "C. both, first token held digitally in attention": {
+    "perplexity": 34.781993233516445,
+    "times_exact": 1.7002242024872984,
+    "nats_per_token": 3.5490998170458252,
+    "each_chip": [
+     34.620919849839254,
+     34.94381600903653
+    ],
+    "same_top_word_pct": 59.1976523399353,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true
+     }
+    }
+   },
+   "matrix error 2%": {
+    "perplexity": 20.865599859288174,
+    "times_exact": 1.0199587367520941,
+    "nats_per_token": 3.0381018631767773,
+    "each_chip": [
+     20.949620852146854,
+     20.78191584280205
+    ],
+    "same_top_word_pct": 91.60143733024597,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.02
+     }
+    }
+   },
+   "matrix error 4%": {
+    "perplexity": 22.089243768330682,
+    "times_exact": 1.079773278587364,
+    "nats_per_token": 3.095090782727903,
+    "each_chip": [
+     22.275106601589094,
+     21.90493176907744
+    ],
+    "same_top_word_pct": 83.59425961971283,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.04
+     }
+    }
+   },
+   "matrix error 12%": {
+    "perplexity": 44.23263528571361,
+    "times_exact": 2.1621934242714684,
+    "nats_per_token": 3.789462871514188,
+    "each_chip": [
+     45.97607616538204,
+     42.55530674868977
+    ],
+    "same_top_word_pct": 52.21787393093109,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.12
+     }
+    }
+   },
+   "matrix error 17%": {
+    "perplexity": 125.72549899043773,
+    "times_exact": 6.145752913532018,
+    "nats_per_token": 4.834100950954012,
+    "each_chip": [
+     134.15918847389395,
+     117.82197906981546
+    ],
+    "same_top_word_pct": 33.02348256111145,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.17
+     }
+    }
+   },
+   "matrix error 24%": {
+    "perplexity": 1873.0149369788544,
+    "times_exact": 91.5572982287569,
+    "nats_per_token": 7.5353046773075665,
+    "each_chip": [
+     1473.9666184729392,
+     2380.097968419705
+    ],
+    "same_top_word_pct": 10.66536195576191,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.24
+     }
+    }
+   },
+   "8.4%, all of it new on every read": {
+    "perplexity": 28.27466924660362,
+    "times_exact": 1.3821311690692486,
+    "nats_per_token": 3.3419663242009134,
+    "each_chip": [
+     28.724147891430732,
+     27.832224093350177
+    ],
+    "same_top_word_pct": 66.079580783844,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084,
+      "split": "fresh"
+     }
+    }
+   },
+   "8.4%, all of it fixed per chip": {
+    "perplexity": 29.882899451386134,
+    "times_exact": 1.4607451777312788,
+    "nats_per_token": 3.397286392082518,
+    "each_chip": [
+     30.56004695537493,
+     29.220756137110406
+    ],
+    "same_top_word_pct": 66.06327593326569,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084,
+      "split": "fixed"
+     }
+    }
+   },
+   "8.4% on the attention matrices only": {
+    "perplexity": 22.496672466851628,
+    "times_exact": 1.0996893348456263,
+    "nats_per_token": 3.1133674079113667,
+    "each_chip": [
+     22.27309173460054,
+     22.722497536998397
+    ],
+    "same_top_word_pct": 83.67579877376556,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084,
+      "where": "attn"
+     }
+    }
+   },
+   "8.4% on the feed-forward matrices only": {
+    "perplexity": 23.270097775794365,
+    "times_exact": 1.1374961511557826,
+    "nats_per_token": 3.147169179101435,
+    "each_chip": [
+     23.345241497929397,
+     23.19519592646142
+    ],
+    "same_top_word_pct": 79.59882616996765,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084,
+      "where": "mlp"
+     }
+    }
+   },
+   "8.4% on the output matrix only": {
+    "perplexity": 22.903010078077205,
+    "times_exact": 1.1195520562356378,
+    "nats_per_token": 3.131268346379648,
+    "each_chip": [
+     23.02453643385597,
+     22.782125153459976
+    ],
+    "same_top_word_pct": 78.26157808303833,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084,
+      "where": "head"
+     }
+    }
+   },
+   "8.4% of the result size averaged over all tokens, the first included": {
+    "perplexity": 50.61090279813136,
+    "times_exact": 2.4739778789961964,
+    "nats_per_token": 3.9241670234018264,
+    "each_chip": [
+     52.30227399039149,
+     48.97422782253159
+    ],
+    "same_top_word_pct": 49.722765386104584,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084,
+      "ref": "matrix"
+     }
+    }
+   },
+   "8.4% of each token's own result": {
+    "perplexity": 31.605376739243944,
+    "times_exact": 1.5449438478129143,
+    "nats_per_token": 3.453327256095075,
+    "each_chip": [
+     32.49237496370025,
+     30.742592375764794
+    ],
+    "same_top_word_pct": 64.0574038028717,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084,
+      "ref": "token"
+     }
+    }
+   },
+   "8-bit inputs, full scale 3.3 x typical (as designed)": {
+    "perplexity": 201475.77980906033,
+    "times_exact": 9848.601681523991,
+    "nats_per_token": 12.213424453685583,
+    "each_chip": [
+     201475.77980906033
+    ],
+    "same_top_word_pct": 0.5218525882810354,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8
+     }
+    }
+   },
+   "8-bit inputs, full scale at the 99th percentile (top 1% of values clamped)": {
+    "perplexity": 157851.29311334607,
+    "times_exact": 7716.135965624021,
+    "nats_per_token": 11.96940868599152,
+    "each_chip": [
+     157851.29311334607
+    ],
+    "same_top_word_pct": 0.2609262941405177,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "p99",
+      "in_bits": 8
+     }
+    }
+   },
+   "8-bit inputs, full scale at the largest value seen": {
+    "perplexity": 40.24210039215791,
+    "times_exact": 1.9671268574608134,
+    "nats_per_token": 3.69491372105349,
+    "each_chip": [
+     40.24210039215791
+    ],
+    "same_top_word_pct": 57.2407066822052,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "max",
+      "in_bits": 8
+     }
+    }
+   },
+   "8-bit inputs as designed, first token exact": {
+    "perplexity": 25618.034602479413,
+    "times_exact": 1252.2687287892684,
+    "nats_per_token": 10.151051859099804,
+    "each_chip": [
+     25618.034602479413
+    ],
+    "same_top_word_pct": 1.4677103608846664,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true
+     }
+    }
+   },
+   "8-bit inputs, first token exact, top 1% of input channels computed exactly": {
+    "perplexity": 145.12042377843864,
+    "times_exact": 7.093821654405789,
+    "nats_per_token": 4.977563906555773,
+    "each_chip": [
+     145.12042377843864
+    ],
+    "same_top_word_pct": 38.225701451301575,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "protect_in": 0.01
+     }
+    }
+   },
+   "8-bit inputs, first token exact, input channels rescaled to share the range": {
+    "perplexity": 1318.6619590791993,
+    "times_exact": 64.45924368604975,
+    "nats_per_token": 7.1843728341079585,
+    "each_chip": [
+     1318.6619590791993
+    ],
+    "same_top_word_pct": 12.557077407836914,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "balance": 0.5
+     }
+    }
+   },
+   "8-bit inputs, first token exact, full scale at the 99.99th percentile": {
+    "perplexity": 22.264842613529943,
+    "times_exact": 1.0883569559094821,
+    "nats_per_token": 3.103008869964938,
+    "each_chip": [
+     22.264842613529943
+    ],
+    "same_top_word_pct": 82.45270848274231,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "p9999",
+      "in_bits": 8,
+      "first_exact": true
+     }
+    }
+   },
+   "8-bit inputs, first token exact, rotated layout without the feed-forward part": {
+    "perplexity": 338.2658330131553,
+    "times_exact": 16.53521557267431,
+    "nats_per_token": 5.823832074567841,
+    "each_chip": [
+     338.2658330131553
+    ],
+    "same_top_word_pct": 26.09262764453888,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "rotate": true
+     }
+    }
+   },
+   "8-bit inputs, first token exact, rotated layout": {
+    "perplexity": 24.480257553256013,
+    "times_exact": 1.1966515574806351,
+    "nats_per_token": 3.197866978555121,
+    "each_chip": [
+     24.480257553256013
+    ],
+    "same_top_word_pct": 80.33267855644226,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "rotate": "all"
+     }
+    }
+   },
+   "16 levels, one scale per matrix, clipped at 2.5 sd (as designed)": {
+    "perplexity": 405441972.21682525,
+    "times_exact": 19818940.485646714,
+    "nats_per_token": 19.820488319471625,
+    "each_chip": [
+     405441972.21682525
+    ],
+    "same_top_word_pct": 0.0,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "matrix",
+      "clip": 2.5
+     }
+    }
+   },
+   "16 levels, one scale per output, range at the largest weight": {
+    "perplexity": 173.50150909324978,
+    "times_exact": 8.481154686792221,
+    "nats_per_token": 5.15618629729289,
+    "each_chip": [
+     173.50150909324978
+    ],
+    "same_top_word_pct": 28.375732898712158,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": "max"
+     }
+    }
+   },
+   "16 levels per output, top 1% of weights kept exact": {
+    "perplexity": 39.75140620460632,
+    "times_exact": 1.9431405916912277,
+    "nats_per_token": 3.6826452166911285,
+    "each_chip": [
+     39.75140620460632
+    ],
+    "same_top_word_pct": 54.794520139694214,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": "max",
+      "protect_w": 0.01
+     }
+    }
+   },
+   "16 levels per output, input channels rescaled": {
+    "perplexity": 84.92534195283459,
+    "times_exact": 4.15134695770054,
+    "nats_per_token": 4.441772540565884,
+    "each_chip": [
+     84.92534195283459
+    ],
+    "same_top_word_pct": 37.47553825378418,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": "max",
+      "balance": 0.5
+     }
+    }
+   },
+   "16 levels per output, rotated layout, clipped at 2.5 sd": {
+    "perplexity": 46.50330221197977,
+    "times_exact": 2.2731888706194074,
+    "nats_per_token": 3.8395233253832357,
+    "each_chip": [
+     46.50330221197977
+    ],
+    "same_top_word_pct": 52.28310227394104,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": 2.5,
+      "rotate": "all"
+     }
+    }
+   },
+   "64 levels per output, rotated layout, clipped at 3 sd": {
+    "perplexity": 22.131840358294983,
+    "times_exact": 1.0818554983357982,
+    "nats_per_token": 3.0970173118476843,
+    "each_chip": [
+     22.131840358294983
+    ],
+    "same_top_word_pct": 84.21396017074585,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 64,
+      "scale": "row",
+      "clip": 3.0,
+      "rotate": "all"
+     }
+    }
+   },
+   "8-bit results, rotated layout, first token exact": {
+    "perplexity": 20.851734316397994,
+    "times_exact": 1.0192809569755232,
+    "nats_per_token": 3.0374371254280823,
+    "each_chip": [
+     20.851734316397994
+    ],
+    "same_top_word_pct": 90.41095972061157,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "scale": "row",
+      "clip": 2.5,
+      "rotate": "all",
+      "adc_bits": 8,
+      "adc_range": "max",
+      "first_exact": true
+     }
+    }
+   },
+   "list between layers at 8 bits, range at the largest value": {
+    "perplexity": 16817861.000387557,
+    "times_exact": 822095.9079300964,
+    "nats_per_token": 16.637952034409654,
+    "each_chip": [
+     16817861.000387557
+    ],
+    "same_top_word_pct": 1.5981735661625862,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "stream": {
+      "bits": 8,
+      "range": "max"
+     }
+    }
+   },
+   "list at 8 bits, first token exact": {
+    "perplexity": 239.09827102646543,
+    "times_exact": 11.687675989205092,
+    "nats_per_token": 5.47687464326484,
+    "each_chip": [
+     239.09827102646543
+    ],
+    "same_top_word_pct": 29.35420870780945,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "stream": {
+      "bits": 8,
+      "range": "max_rest",
+      "first_exact": true
+     }
+    }
+   },
+   "list at 8 bits, first token exact, rotated layout": {
+    "perplexity": 21.2040299567366,
+    "times_exact": 1.0365019819499421,
+    "nats_per_token": 3.0541912559116113,
+    "each_chip": [
+     21.2040299567366
+    ],
+    "same_top_word_pct": 90.18265008926392,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   },
+   "list at 16 bits, range at the largest value": {
+    "perplexity": 20.575524487827817,
+    "times_exact": 1.005779182297258,
+    "nats_per_token": 3.0241022377486955,
+    "each_chip": [
+     20.575524487827817
+    ],
+    "same_top_word_pct": 94.48792934417725,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "stream": {
+      "bits": 16,
+      "range": "max"
+     }
+    }
+   },
+   "chip as designed": {
+    "perplexity": 11474272.827381214,
+    "times_exact": 560888.9702231585,
+    "nats_per_token": 16.255617941740052,
+    "each_chip": [
+     10267737.290741056,
+     12822585.267730065
+    ],
+    "same_top_word_pct": 0.19569472060538828,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "matrix",
+      "clip": 2.5,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "chip as designed, first token exact": {
+    "perplexity": 9002938.689556135,
+    "times_exact": 440084.4468781782,
+    "nats_per_token": 16.013061603065886,
+    "each_chip": [
+     13365319.617098976,
+     6064419.510343104
+    ],
+    "same_top_word_pct": 0.34246575087308884,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "matrix",
+      "clip": 2.5,
+      "in_range": "rms/0.3",
+      "first_exact": true
+     }
+    }
+   },
+   "tuning the plain layout: weights 2.5, inputs rms/0.2": {
+    "perplexity": 180567.78577208804,
+    "times_exact": 13890.85926042412,
+    "nats_per_token": 12.103861530699609,
+    "each_chip": [
+     180567.78577208804
+    ],
+    "same_top_word_pct": 1.956947147846222,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 2.5,
+      "in_range": "rms/0.2"
+     }
+    }
+   },
+   "tuning the plain layout: weights 4.0, inputs rms/0.12": {
+    "perplexity": 37400.782097253395,
+    "times_exact": 2877.1964950519164,
+    "nats_per_token": 10.529446894875244,
+    "each_chip": [
+     37400.782097253395
+    ],
+    "same_top_word_pct": 3.3757340162992477,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "tuning the plain layout: weights 4.0, inputs p9999": {
+    "perplexity": 315271322.03750926,
+    "times_exact": 24253437.813091084,
+    "nats_per_token": 19.56894416585127,
+    "each_chip": [
+     315271322.03750926
+    ],
+    "same_top_word_pct": 0.3913894295692444,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 4.0,
+      "in_range": "p9999"
+     }
+    }
+   },
+   "tuning the plain layout: weights 2.5, inputs rms/0.12": {
+    "perplexity": 132238.19336779686,
+    "times_exact": 10172.922734088057,
+    "nats_per_token": 11.792360070633562,
+    "each_chip": [
+     132238.19336779686
+    ],
+    "same_top_word_pct": 2.6418786495923996,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 2.5,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "tuning the plain layout: weights 2.5, inputs p9999": {
+    "perplexity": 5730636.170691836,
+    "times_exact": 440850.8426871407,
+    "nats_per_token": 15.561337107081702,
+    "each_chip": [
+     5730636.170691836
+    ],
+    "same_top_word_pct": 1.4677103608846664,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 2.5,
+      "in_range": "p9999"
+     }
+    }
+   },
+   "tuning the plain layout: weights max, inputs p9999": {
+    "perplexity": 1789004446764.3308,
+    "times_exact": 137625927459.96692,
+    "nats_per_token": 28.212680406066536,
+    "each_chip": [
+     1789004446764.3308
+    ],
+    "same_top_word_pct": 0.1956947147846222,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": "max",
+      "in_range": "p9999"
+     }
+    }
+   },
+   "plain layout, ranges tuned to the model, first token exact": {
+    "perplexity": 94795.21846305873,
+    "times_exact": 4633.809328548038,
+    "nats_per_token": 11.459474248817678,
+    "each_chip": [
+     128311.1025877222,
+     70033.95078236115
+    ],
+    "same_top_word_pct": 2.185257663950324,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "plain layout tuned, top 1% of input channels computed exactly": {
+    "perplexity": 666.7649493863083,
+    "times_exact": 32.59301146733644,
+    "nats_per_token": 6.502437584087573,
+    "each_chip": [
+     680.7584424915602,
+     653.0591028779462
+    ],
+    "same_top_word_pct": 18.37899535894394,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "protect_in": 0.01,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "plain layout tuned, top 1% of weights kept exact": {
+    "perplexity": 5475.963715654002,
+    "times_exact": 267.67776012116525,
+    "nats_per_token": 8.60812356031882,
+    "each_chip": [
+     5311.126931965569,
+     5645.91639387946
+    ],
+    "same_top_word_pct": 5.51206786185503,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "protect_w": 0.01,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "plain layout tuned, input channels rescaled": {
+    "perplexity": 2106993.025413495,
+    "times_exact": 102994.68786130243,
+    "nats_per_token": 14.56077238258317,
+    "each_chip": [
+     2433146.6826722394,
+     1824558.9716216591
+    ],
+    "same_top_word_pct": 0.978473573923111,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "balance": 0.5,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 2.5 sd, inputs rms/0.3": {
+    "perplexity": 34.45752194221986,
+    "times_exact": 2.6507750854656624,
+    "nats_per_token": 3.5397273173770794,
+    "each_chip": [
+     34.45752194221986
+    ],
+    "same_top_word_pct": 52.397263050079346,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 2.5 sd, inputs rms/0.25": {
+    "perplexity": 34.108675501202036,
+    "times_exact": 2.623938754749425,
+    "nats_per_token": 3.5295517654568247,
+    "each_chip": [
+     34.108675501202036
+    ],
+    "same_top_word_pct": 54.843443632125854,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 3.0 sd, inputs rms/0.3": {
+    "perplexity": 47.118014415663254,
+    "times_exact": 3.6247313111804598,
+    "nats_per_token": 3.85265539956886,
+    "each_chip": [
+     47.118014415663254
+    ],
+    "same_top_word_pct": 52.152639627456665,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 3.0,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 2.0 sd, inputs rms/0.3": {
+    "perplexity": 44.387292453232305,
+    "times_exact": 3.4146602052116735,
+    "nats_per_token": 3.7929532224651417,
+    "each_chip": [
+     44.387292453232305
+    ],
+    "same_top_word_pct": 49.706459045410156,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.0,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 2.5 sd, inputs rms/0.4": {
+    "perplexity": 45.488845359116624,
+    "times_exact": 3.4994013251081304,
+    "nats_per_token": 3.8174671389585373,
+    "each_chip": [
+     45.488845359116624
+    ],
+    "same_top_word_pct": 46.28179967403412,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.4"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 2.0 sd, inputs rms/0.4": {
+    "perplexity": 57.106778964841105,
+    "times_exact": 4.3931547702424005,
+    "nats_per_token": 4.044922830540607,
+    "each_chip": [
+     57.106778964841105
+    ],
+    "same_top_word_pct": 44.129157066345215,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.0,
+      "in_range": "rms/0.4"
+     }
+    }
+   },
+   "revised chip: rotated layout, first token exact, ranges tuned, 16 levels": {
+    "perplexity": 72.00136405237558,
+    "times_exact": 3.5195930535684097,
+    "nats_per_token": 4.276685064008481,
+    "each_chip": [
+     69.71571053662359,
+     74.361953503713
+    ],
+    "same_top_word_pct": 41.14481508731842,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, without the first token computed exactly": {
+    "perplexity": 844.1363695954803,
+    "times_exact": 41.26333635195463,
+    "nats_per_token": 6.738314056894161,
+    "each_chip": [
+     884.3878457253477,
+     805.7168740140397
+    ],
+    "same_top_word_pct": 19.7162427008152,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": false,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, without rotating the feed-forward hidden values": {
+    "perplexity": 857.2403437083465,
+    "times_exact": 41.90388888687931,
+    "nats_per_token": 6.753718327014025,
+    "each_chip": [
+     747.4292535599494,
+     983.1847006002457
+    ],
+    "same_top_word_pct": 13.372472673654556,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": true,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, thermal noise switched off": {
+    "perplexity": 51.25319357906266,
+    "times_exact": 2.505374536555245,
+    "nats_per_token": 3.9367779298149053,
+    "each_chip": [
+     49.60299927040516,
+     52.9582866094987
+    ],
+    "same_top_word_pct": 48.727984726428986,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": false,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, 400 ns read": {
+    "perplexity": 55.43217984534429,
+    "times_exact": 2.7096530419327736,
+    "nats_per_token": 4.0151602887516304,
+    "each_chip": [
+     53.707171833513506,
+     57.212592983516586
+    ],
+    "same_top_word_pct": 47.04827070236206,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning analog targets: weights 2.5 sd, inputs rms/0.3": {
+    "perplexity": 22.72743761514556,
+    "times_exact": 1.7483940222899788,
+    "nats_per_token": 3.1235729001039627,
+    "each_chip": [
+     22.72743761514556
+    ],
+    "same_top_word_pct": 64.48140740394592,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "tuning analog targets: weights 2.5 sd, inputs rms/0.25": {
+    "perplexity": 22.38421795194329,
+    "times_exact": 1.7219905527199935,
+    "nats_per_token": 3.1083561548281557,
+    "each_chip": [
+     22.38421795194329
+    ],
+    "same_top_word_pct": 65.01957178115845,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning analog targets: weights 3.0 sd, inputs rms/0.25": {
+    "perplexity": 23.18838335898617,
+    "times_exact": 1.7838540154831342,
+    "nats_per_token": 3.1436514359864236,
+    "each_chip": [
+     23.18838335898617
+    ],
+    "same_top_word_pct": 64.53033089637756,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 3.0,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning analog targets: weights 3.0 sd, inputs rms/0.3": {
+    "perplexity": 22.578390727690095,
+    "times_exact": 1.7369280272455394,
+    "nats_per_token": 3.116993286371698,
+    "each_chip": [
+     22.578390727690095
+    ],
+    "same_top_word_pct": 65.01957178115845,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 3.0,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "tuning analog targets: weights 2.5 sd, inputs rms/0.4": {
+    "perplexity": 28.679026044491724,
+    "times_exact": 2.2062424524211726,
+    "nats_per_token": 3.3561660557577055,
+    "each_chip": [
+     28.679026044491724
+    ],
+    "same_top_word_pct": 56.653618812561035,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.4"
+     }
+    }
+   },
+   "tuning analog targets: weights 2.0 sd, inputs rms/0.3": {
+    "perplexity": 33.03136436298468,
+    "times_exact": 2.5410625244369314,
+    "nats_per_token": 3.4974575453308465,
+    "each_chip": [
+     33.03136436298468
+    ],
+    "same_top_word_pct": 53.76712083816528,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.0,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "revised chip, cells written to analog targets": {
+    "perplexity": 40.181025803368314,
+    "times_exact": 1.9641413904313687,
+    "nats_per_token": 3.693394889259214,
+    "each_chip": [
+     40.26419127060765,
+     40.09803211394751
+    ],
+    "same_top_word_pct": 53.99543344974518,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, analog targets, 400 ns read": {
+    "perplexity": 32.592840176083804,
+    "times_exact": 1.593213342407853,
+    "nats_per_token": 3.4840926377507335,
+    "each_chip": [
+     32.80789363290515,
+     32.379196379687755
+    ],
+    "same_top_word_pct": 62.1004581451416,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, analog targets, thermal noise switched off": {
+    "perplexity": 30.68204980271423,
+    "times_exact": 1.499809493557922,
+    "nats_per_token": 3.4236777866112202,
+    "each_chip": [
+     30.766885960255852,
+     30.59744757114208
+    ],
+    "same_top_word_pct": 64.8075670003891,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": false,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "everything: revised chip, attention as the chip reads it, 8-bit list": {
+    "perplexity": 98.51085279071971,
+    "times_exact": 4.815438120465411,
+    "nats_per_token": 4.590166722725049,
+    "each_chip": [
+     94.7783704383787,
+     102.39032463492579
+    ],
+    "same_top_word_pct": 35.38812845945358,
+    "group": "5. Everything together",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true,
+      "rotate": true
+     },
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   },
+   "everything, analog targets and a 400 ns read": {
+    "perplexity": 41.03994824784346,
+    "times_exact": 2.0061275042906797,
+    "nats_per_token": 3.7145459398442595,
+    "each_chip": [
+     41.17852030528909,
+     40.901842506694855
+    ],
+    "same_top_word_pct": 54.582518339157104,
+    "group": "5. Everything together",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true,
+      "rotate": true
+     },
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   },
+   "everything, analog targets, 400 ns, attention over the model's own score range": {
+    "perplexity": 41.18600361530203,
+    "times_exact": 2.013267028152611,
+    "nats_per_token": 3.7180984805630297,
+    "each_chip": [
+     42.11582547357829,
+     40.27671011372796
+    ],
+    "same_top_word_pct": 54.59882616996765,
+    "group": "5. Everything together",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     },
+     "attn": {
+      "mode": "own",
+      "chip": true,
+      "first_exact": true,
+      "rotate": true
+     },
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   }
+  }
+ },
+ "SmolLM2-360M": {
+  "facts": {
+   "layers": 32,
+   "width": 960,
+   "weights_million": 362.0,
+   "start_token": true,
+   "score_spread_nats": {
+    "median": 14.2,
+    "p99": 30.8,
+    "max": 68.6
+   },
+   "score_size_nats_per_head": {
+    "median": 18.8,
+    "max": 61.6,
+    "share_of_heads_over_16": 0.7
+   },
+   "share_of_scores_beyond_16_nats": 0.0109,
+   "score_size_nats_per_head_without_first_token": {
+    "median": 18.8,
+    "max": 61.6,
+    "share_of_heads_over_16": 0.7
+   },
+   "share_of_scores_beyond_16_nats_without_first_token": 0.011,
+   "input_peak_over_typical": {
+    "median": 33.8,
+    "max": 10100.0
+   },
+   "input_peak_over_typical_without_first_token": {
+    "median": 30.9,
+    "max": 1050.0
+   },
+   "input_p999_over_typical": {
+    "median": 10.1
+   },
+   "input_kurtosis_median": 112.0,
+   "result_size_all_tokens_over_typical_token": {
+    "median": 1.01,
+    "max": 30.4
+   },
+   "list_peak_over_typical": {
+    "median": 1700.0,
+    "max": 3270.0
+   },
+   "list_peak_over_typical_rotated_without_first_token": {
+    "median": 5.99,
+    "max": 45.1
+   },
+   "list_peak_over_typical_without_first_token": {
+    "median": 32.5,
+    "max": 388.0
+   }
+  },
+  "windows": 5,
+  "tokens": 2555,
+  "chips_per_noisy_setting": 1,
+  "tuned": {
+   "rotated": [
+    2.5,
+    "rms/0.25"
+   ],
+   "rotated analog": [
+    2.5,
+    "rms/0.25"
+   ],
+   "plain": [
+    4.0,
+    "rms/0.12"
+   ]
+  },
+  "results": {
+   "exact model": {
+    "perplexity": 15.795624092636798,
+    "times_exact": 1.0,
+    "nats_per_token": 2.7597329455112525,
+    "each_chip": [
+     15.795624092636798
+    ],
+    "same_top_word_pct": 100.0,
+    "group": "Reference",
+    "on_tuning_text": false,
+    "setting": {}
+   },
+   "A. matrix error 8.4% on every matrix, attention exact": {
+    "perplexity": 20.990956483373576,
+    "times_exact": 1.3289095992831714,
+    "nats_per_token": 3.0440917013209394,
+    "each_chip": [
+     20.990956483373576
+    ],
+    "same_top_word_pct": 70.52837610244751,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084
+     }
+    }
+   },
+   "B. attention scores clipped to +-16 nats, nothing else": {
+    "perplexity": 15.910203845162496,
+    "times_exact": 1.0072538920813587,
+    "nats_per_token": 2.7669606546599805,
+    "each_chip": [
+     15.910203845162496
+    ],
+    "same_top_word_pct": 95.53816318511963,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0
+     }
+    }
+   },
+   "B. scores clipped to +-16 nats, the first token's score left exact": {
+    "perplexity": 15.881857575735589,
+    "times_exact": 1.0054593273803591,
+    "nats_per_token": 2.7651774247798433,
+    "each_chip": [
+     15.881857575735589
+    ],
+    "same_top_word_pct": 95.61643600463867,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "first_exact": true
+     }
+    }
+   },
+   "B. attention as the chip reads it, scores bounded to 16 nats": {
+    "perplexity": 18.88529341249041,
+    "times_exact": 1.1956028645486616,
+    "nats_per_token": 2.938383492844912,
+    "each_chip": [
+     18.88529341249041
+    ],
+    "same_top_word_pct": 79.64774966239929,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true
+     }
+    }
+   },
+   "B. attention as the chip reads it, first token held digitally": {
+    "perplexity": 17.814796792067984,
+    "times_exact": 1.1278311440934095,
+    "nats_per_token": 2.8800293924290608,
+    "each_chip": [
+     17.814796792067984
+    ],
+    "same_top_word_pct": 83.09197425842285,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true
+     }
+    }
+   },
+   "B, part: keys and values stored at 32 levels": {
+    "perplexity": 18.472108824713427,
+    "times_exact": 1.169444696605833,
+    "nats_per_token": 2.9162619633683953,
+    "each_chip": [
+     18.472108824713427
+    ],
+    "same_top_word_pct": 80.6653618812561,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv"
+     }
+    }
+   },
+   "B, part: keys and values at 32 levels, first token held digitally": {
+    "perplexity": 17.48729319106346,
+    "times_exact": 1.1070973257217005,
+    "nats_per_token": 2.8614745138209394,
+    "each_chip": [
+     17.48729319106346
+    ],
+    "same_top_word_pct": 84.85323190689087,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv",
+      "first_exact": true
+     }
+    }
+   },
+   "B, part: scores read with noise and a ramp, bounded to 16 nats": {
+    "perplexity": 16.12463701746335,
+    "times_exact": 1.0208293716599601,
+    "nats_per_token": 2.7803483518835614,
+    "each_chip": [
+     16.12463701746335
+    ],
+    "same_top_word_pct": 92.91585087776184,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": "score"
+     }
+    }
+   },
+   "B, part: scores read with noise and a ramp, first token digital": {
+    "perplexity": 16.021009220563172,
+    "times_exact": 1.014268833355653,
+    "nats_per_token": 2.773900937194227,
+    "each_chip": [
+     16.021009220563172
+    ],
+    "same_top_word_pct": 93.85518431663513,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": "score",
+      "first_exact": true
+     }
+    }
+   },
+   "B. what it would take: scores clipped to +-32 nats, nothing else": {
+    "perplexity": 15.793411560999203,
+    "times_exact": 0.999859927558125,
+    "nats_per_token": 2.759592863258317,
+    "each_chip": [
+     15.793411560999203
+    ],
+    "same_top_word_pct": 99.96086359024048,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 32.0
+     }
+    }
+   },
+   "B. what it would take: scores clipped to +-64 nats, nothing else": {
+    "perplexity": 15.795624092636798,
+    "times_exact": 1.0,
+    "nats_per_token": 2.7597329455112525,
+    "each_chip": [
+     15.795624092636798
+    ],
+    "same_top_word_pct": 100.0,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 64.0
+     }
+    }
+   },
+   "B. what it would take: scores clipped to +-128 nats, nothing else": {
+    "perplexity": 15.795624092636798,
+    "times_exact": 1.0,
+    "nats_per_token": 2.7597329455112525,
+    "each_chip": [
+     15.795624092636798
+    ],
+    "same_top_word_pct": 100.0,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 128.0
+     }
+    }
+   },
+   "B. what it would take: keys and values at 256 levels, first token digital": {
+    "perplexity": 16.4260367788919,
+    "times_exact": 1.039910590588755,
+    "nats_per_token": 2.7988676843811153,
+    "each_chip": [
+     16.4260367788919
+    ],
+    "same_top_word_pct": 91.03718400001526,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv",
+      "first_exact": true,
+      "kv_steps": 127
+     }
+    }
+   },
+   "B. the same, first token held digitally": {
+    "perplexity": 17.755761156734735,
+    "times_exact": 1.1240936763626619,
+    "nats_per_token": 2.8767100354696673,
+    "each_chip": [
+     17.755761156734735
+    ],
+    "same_top_word_pct": 82.50489234924316,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": true,
+      "first_exact": true
+     }
+    }
+   },
+   "B. 16 x cosine in place of the scores, no retraining": {
+    "perplexity": 345.6624465939474,
+    "times_exact": 21.8834307885992,
+    "nats_per_token": 5.845462710983366,
+    "each_chip": [
+     345.6624465939474
+    ],
+    "same_top_word_pct": 21.60469740629196,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "cos",
+      "bound": 16.0
+     }
+    }
+   },
+   "C. both: matrix error 8.4% and attention as the chip reads it": {
+    "perplexity": 26.111089492353713,
+    "times_exact": 1.6530584254993455,
+    "nats_per_token": 3.262360108855186,
+    "each_chip": [
+     26.111089492353713
+    ],
+    "same_top_word_pct": 61.68297529220581,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true
+     }
+    }
+   },
+   "C. both, first token held digitally in attention": {
+    "perplexity": 24.400659915584647,
+    "times_exact": 1.54477339878955,
+    "nats_per_token": 3.1946101776541096,
+    "each_chip": [
+     24.400659915584647
+    ],
+    "same_top_word_pct": 64.34442400932312,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true
+     }
+    }
+   },
+   "matrix error 4%": {
+    "perplexity": 16.80216083186646,
+    "times_exact": 1.0637225052537724,
+    "nats_per_token": 2.821507499082681,
+    "each_chip": [
+     16.80216083186646
+    ],
+    "same_top_word_pct": 86.41878962516785,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.04
+     }
+    }
+   },
+   "matrix error 17%": {
+    "perplexity": 65.04675090890416,
+    "times_exact": 4.118023480897219,
+    "nats_per_token": 4.17510625611546,
+    "each_chip": [
+     65.04675090890416
+    ],
+    "same_top_word_pct": 39.686888456344604,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.17
+     }
+    }
+   },
+   "8.4% of the result size averaged over all tokens, the first included": {
+    "perplexity": 29.132565960572276,
+    "times_exact": 1.8443440911051152,
+    "nats_per_token": 3.3718566536203523,
+    "each_chip": [
+     29.132565960572276
+    ],
+    "same_top_word_pct": 58.19960832595825,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084,
+      "ref": "matrix"
+     }
+    }
+   },
+   "8-bit inputs, full scale 3.3 x typical (as designed)": {
+    "perplexity": 160668.52536269728,
+    "times_exact": 10171.711128374704,
+    "nats_per_token": 11.987098672945205,
+    "each_chip": [
+     160668.52536269728
+    ],
+    "same_top_word_pct": 0.2739726100116968,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8
+     }
+    }
+   },
+   "8-bit inputs, full scale at the largest value seen": {
+    "perplexity": 95.38705102382639,
+    "times_exact": 6.038827618611885,
+    "nats_per_token": 4.557942835738747,
+    "each_chip": [
+     95.38705102382639
+    ],
+    "same_top_word_pct": 37.886497378349304,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "max",
+      "in_bits": 8
+     }
+    }
+   },
+   "8-bit inputs as designed, first token exact": {
+    "perplexity": 74550.3536218975,
+    "times_exact": 4719.683957068179,
+    "nats_per_token": 11.219230063600783,
+    "each_chip": [
+     74550.3536218975
+    ],
+    "same_top_word_pct": 1.4872798696160316,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true
+     }
+    }
+   },
+   "8-bit inputs, first token exact, top 1% of input channels computed exactly": {
+    "perplexity": 106.41511750254037,
+    "times_exact": 6.73699987277782,
+    "nats_per_token": 4.667347648605675,
+    "each_chip": [
+     106.41511750254037
+    ],
+    "same_top_word_pct": 41.25244617462158,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "protect_in": 0.01
+     }
+    }
+   },
+   "8-bit inputs, first token exact, input channels rescaled to share the range": {
+    "perplexity": 4301.926734474677,
+    "times_exact": 272.3492727634636,
+    "nats_per_token": 8.366818279109589,
+    "each_chip": [
+     4301.926734474677
+    ],
+    "same_top_word_pct": 6.810176372528076,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "balance": 0.5
+     }
+    }
+   },
+   "8-bit inputs, first token exact, full scale at the 99.99th percentile": {
+    "perplexity": 21.021470373148542,
+    "times_exact": 1.3308413931519043,
+    "nats_per_token": 3.045544314151174,
+    "each_chip": [
+     21.021470373148542
+    ],
+    "same_top_word_pct": 73.26810359954834,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "p9999",
+      "in_bits": 8,
+      "first_exact": true
+     }
+    }
+   },
+   "8-bit inputs, first token exact, rotated layout": {
+    "perplexity": 17.863896693762243,
+    "times_exact": 1.130939593712513,
+    "nats_per_token": 2.8827817315924658,
+    "each_chip": [
+     17.863896693762243
+    ],
+    "same_top_word_pct": 85.40117144584656,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "rotate": "all"
+     }
+    }
+   },
+   "16 levels, one scale per matrix, clipped at 2.5 sd (as designed)": {
+    "perplexity": 694575.7077640457,
+    "times_exact": 43972.66633407827,
+    "nats_per_token": 13.451056445694716,
+    "each_chip": [
+     694575.7077640457
+    ],
+    "same_top_word_pct": 0.5870841443538666,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "matrix",
+      "clip": 2.5
+     }
+    }
+   },
+   "16 levels, one scale per output, range at the largest weight": {
+    "perplexity": 3421.9411134781053,
+    "times_exact": 216.63855086759494,
+    "nats_per_token": 8.137963246086105,
+    "each_chip": [
+     3421.9411134781053
+    ],
+    "same_top_word_pct": 10.058708488941193,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": "max"
+     }
+    }
+   },
+   "16 levels per output, top 1% of weights kept exact": {
+    "perplexity": 30.549939114502795,
+    "times_exact": 1.9340761045803685,
+    "nats_per_token": 3.4193626926369864,
+    "each_chip": [
+     30.549939114502795
+    ],
+    "same_top_word_pct": 58.23874473571777,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": "max",
+      "protect_w": 0.01
+     }
+    }
+   },
+   "16 levels per output, rotated layout, clipped at 2.5 sd": {
+    "perplexity": 39.03658850672776,
+    "times_exact": 2.471354615543481,
+    "nats_per_token": 3.664499373165362,
+    "each_chip": [
+     39.03658850672776
+    ],
+    "same_top_word_pct": 55.029356479644775,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": 2.5,
+      "rotate": "all"
+     }
+    }
+   },
+   "list between layers at 8 bits, range at the largest value": {
+    "perplexity": 123319.0426261407,
+    "times_exact": 7807.164940296751,
+    "nats_per_token": 11.722530118639922,
+    "each_chip": [
+     123319.0426261407
+    ],
+    "same_top_word_pct": 0.9001957252621651,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "stream": {
+      "bits": 8,
+      "range": "max"
+     }
+    }
+   },
+   "list at 8 bits, first token exact, rotated layout": {
+    "perplexity": 16.23071855397417,
+    "times_exact": 1.027545252962825,
+    "nats_per_token": 2.7869056537426613,
+    "each_chip": [
+     16.23071855397417
+    ],
+    "same_top_word_pct": 91.78082346916199,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   },
+   "chip as designed": {
+    "perplexity": 643370.2148261688,
+    "times_exact": 40730.9145275291,
+    "nats_per_token": 13.374475599315069,
+    "each_chip": [
+     643370.2148261688
+    ],
+    "same_top_word_pct": 0.11741683119907975,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "matrix",
+      "clip": 2.5,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "chip as designed, first token exact": {
+    "perplexity": 635150.8729890785,
+    "times_exact": 40210.558903155776,
+    "nats_per_token": 13.361617844911937,
+    "each_chip": [
+     635150.8729890785
+    ],
+    "same_top_word_pct": 0.5479452200233936,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "matrix",
+      "clip": 2.5,
+      "in_range": "rms/0.3",
+      "first_exact": true
+     }
+    }
+   },
+   "tuning the plain layout: weights 2.5, inputs rms/0.2": {
+    "perplexity": 584166.8472892712,
+    "times_exact": 57142.29639682059,
+    "nats_per_token": 13.277941918419765,
+    "each_chip": [
+     584166.8472892712
+    ],
+    "same_top_word_pct": 0.7827788591384888,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 2.5,
+      "in_range": "rms/0.2"
+     }
+    }
+   },
+   "tuning the plain layout: weights 4.0, inputs rms/0.12": {
+    "perplexity": 272877.78312105424,
+    "times_exact": 26692.482183072676,
+    "nats_per_token": 12.516779293052837,
+    "each_chip": [
+     272877.78312105424
+    ],
+    "same_top_word_pct": 0.7827788591384888,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "tuning the plain layout: weights 4.0, inputs p9999": {
+    "perplexity": 182044063281.11212,
+    "times_exact": 17807268367.867073,
+    "nats_per_token": 25.92751460066047,
+    "each_chip": [
+     182044063281.11212
+    ],
+    "same_top_word_pct": 0.24461839348077774,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 4.0,
+      "in_range": "p9999"
+     }
+    }
+   },
+   "plain layout, ranges tuned to the model, first token exact": {
+    "perplexity": 244594.65810098397,
+    "times_exact": 15484.963219338886,
+    "nats_per_token": 12.407357662671233,
+    "each_chip": [
+     244594.65810098397
+    ],
+    "same_top_word_pct": 0.7827788591384888,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "plain layout tuned, top 1% of input channels computed exactly": {
+    "perplexity": 444.972837052012,
+    "times_exact": 28.170639820394186,
+    "nats_per_token": 6.098013239970646,
+    "each_chip": [
+     444.972837052012
+    ],
+    "same_top_word_pct": 19.099804759025574,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "protect_in": 0.01,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "plain layout tuned, top 1% of weights kept exact": {
+    "perplexity": 2625.3082960317156,
+    "times_exact": 166.20478435261796,
+    "nats_per_token": 7.87295361423679,
+    "each_chip": [
+     2625.3082960317156
+    ],
+    "same_top_word_pct": 8.06262195110321,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "protect_w": 0.01,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 2.5 sd, inputs rms/0.3": {
+    "perplexity": 26.467102742867695,
+    "times_exact": 2.588971004972376,
+    "nats_per_token": 3.2759025558800148,
+    "each_chip": [
+     26.467102742867695
+    ],
+    "same_top_word_pct": 57.38747715950012,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 2.5 sd, inputs rms/0.25": {
+    "perplexity": 25.064075022306422,
+    "times_exact": 2.451729005989905,
+    "nats_per_token": 3.221435546875,
+    "each_chip": [
+     25.064075022306422
+    ],
+    "same_top_word_pct": 59.68688726425171,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 3.0 sd, inputs rms/0.3": {
+    "perplexity": 27.76211109319884,
+    "times_exact": 2.71564671643112,
+    "nats_per_token": 3.323672180772994,
+    "each_chip": [
+     27.76211109319884
+    ],
+    "same_top_word_pct": 54.64774966239929,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 3.0,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "revised chip: rotated layout, first token exact, ranges tuned, 16 levels": {
+    "perplexity": 43.8254948764497,
+    "times_exact": 2.7745339227766985,
+    "nats_per_token": 3.780215722847358,
+    "each_chip": [
+     43.8254948764497
+    ],
+    "same_top_word_pct": 49.98043179512024,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, without the first token computed exactly": {
+    "perplexity": 2848.2294062265905,
+    "times_exact": 180.3176240155212,
+    "nats_per_token": 7.954452819227006,
+    "each_chip": [
+     2848.2294062265905
+    ],
+    "same_top_word_pct": 12.48532310128212,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": false,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, without rotating the feed-forward hidden values": {
+    "perplexity": 1007.2191314625946,
+    "times_exact": 63.76570660048275,
+    "nats_per_token": 6.91494847725049,
+    "each_chip": [
+     1007.2191314625946
+    ],
+    "same_top_word_pct": 11.076320707798004,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": true,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, 400 ns read": {
+    "perplexity": 35.54256622490911,
+    "times_exact": 2.2501527015622913,
+    "nats_per_token": 3.5707310267857144,
+    "each_chip": [
+     35.54256622490911
+    ],
+    "same_top_word_pct": 55.92954754829407,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning analog targets: weights 2.5 sd, inputs rms/0.3": {
+    "perplexity": 16.508324676715024,
+    "times_exact": 1.61481875609534,
+    "nats_per_token": 2.803864779537671,
+    "each_chip": [
+     16.508324676715024
+    ],
+    "same_top_word_pct": 69.17808055877686,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "tuning analog targets: weights 2.5 sd, inputs rms/0.25": {
+    "perplexity": 15.848053933400728,
+    "times_exact": 1.5502320944391856,
+    "nats_per_token": 2.763046712558097,
+    "each_chip": [
+     15.848053933400728
+    ],
+    "same_top_word_pct": 70.05870938301086,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning analog targets: weights 3.0 sd, inputs rms/0.25": {
+    "perplexity": 16.076607251449758,
+    "times_exact": 1.572588826087066,
+    "nats_per_token": 2.77736524966365,
+    "each_chip": [
+     16.076607251449758
+    ],
+    "same_top_word_pct": 69.6183979511261,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 3.0,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, cells written to analog targets": {
+    "perplexity": 26.684564245570872,
+    "times_exact": 1.68936435110595,
+    "nats_per_token": 3.2840852800880627,
+    "each_chip": [
+     26.684564245570872
+    ],
+    "same_top_word_pct": 63.09197545051575,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, analog targets, 400 ns read": {
+    "perplexity": 23.071884007407775,
+    "times_exact": 1.4606503593715452,
+    "nats_per_token": 3.138614733671722,
+    "each_chip": [
+     23.071884007407775
+    ],
+    "same_top_word_pct": 69.62817907333374,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, analog targets, thermal noise switched off": {
+    "perplexity": 22.071829482264764,
+    "times_exact": 1.3973382344894905,
+    "nats_per_token": 3.0943021113625244,
+    "each_chip": [
+     22.071829482264764
+    ],
+    "same_top_word_pct": 71.4677095413208,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": false,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "everything: revised chip, attention as the chip reads it, 8-bit list": {
+    "perplexity": 69.2370893813052,
+    "times_exact": 4.383308248870039,
+    "nats_per_token": 4.237536692759296,
+    "each_chip": [
+     69.2370893813052
+    ],
+    "same_top_word_pct": 42.07436442375183,
+    "group": "5. Everything together",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true,
+      "rotate": true
+     },
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   },
+   "everything, analog targets and a 400 ns read": {
+    "perplexity": 28.397711346480637,
+    "times_exact": 1.7978214206628504,
+    "nats_per_token": 3.346308555528376,
+    "each_chip": [
+     28.397711346480637
+    ],
+    "same_top_word_pct": 62.6223087310791,
+    "group": "5. Everything together",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true,
+      "rotate": true
+     },
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   },
+   "everything, analog targets, 400 ns, attention over the model's own score range": {
+    "perplexity": 29.036707428286398,
+    "times_exact": 1.8382754146334739,
+    "nats_per_token": 3.3685608029598826,
+    "each_chip": [
+     29.036707428286398
+    ],
+    "same_top_word_pct": 61.87866926193237,
+    "group": "5. Everything together",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     },
+     "attn": {
+      "mode": "own",
+      "chip": true,
+      "first_exact": true,
+      "rotate": true
+     },
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   }
+  }
+ },
+ "Qwen2.5-0.5B": {
+  "facts": {
+   "layers": 24,
+   "width": 896,
+   "weights_million": 494.0,
+   "start_token": false,
+   "score_spread_nats": {
+    "median": 14.4,
+    "p99": 56.3,
+    "max": 112.0
+   },
+   "score_size_nats_per_head": {
+    "median": 22.5,
+    "max": 1730.0,
+    "share_of_heads_over_16": 0.884
+   },
+   "share_of_scores_beyond_16_nats": 0.146,
+   "score_size_nats_per_head_without_first_token": {
+    "median": 22.5,
+    "max": 1730.0,
+    "share_of_heads_over_16": 0.878
+   },
+   "share_of_scores_beyond_16_nats_without_first_token": 0.146,
+   "input_peak_over_typical": {
+    "median": 28.7,
+    "max": 16100.0
+   },
+   "input_peak_over_typical_without_first_token": {
+    "median": 23.2,
+    "max": 145.0
+   },
+   "input_p999_over_typical": {
+    "median": 9.75
+   },
+   "input_kurtosis_median": 53.2,
+   "result_size_all_tokens_over_typical_token": {
+    "median": 1.02,
+    "max": 9.03
+   },
+   "list_peak_over_typical": {
+    "median": 2640.0,
+    "max": 4800.0
+   },
+   "list_peak_over_typical_rotated_without_first_token": {
+    "median": 5.41,
+    "max": 8.84
+   },
+   "list_peak_over_typical_without_first_token": {
+    "median": 22.9,
+    "max": 66.9
+   }
+  },
+  "windows": 4,
+  "tokens": 2044,
+  "chips_per_noisy_setting": 1,
+  "tuned": {
+   "rotated": [
+    2.5,
+    "rms/0.25"
+   ],
+   "rotated analog": [
+    3.0,
+    "rms/0.25"
+   ],
+   "plain": [
+    4.0,
+    "rms/0.12"
+   ]
+  },
+  "results": {
+   "exact model": {
+    "perplexity": 17.176335861679956,
+    "times_exact": 1.0,
+    "nats_per_token": 2.8435326145119864,
+    "each_chip": [
+     17.176335861679956
+    ],
+    "same_top_word_pct": 100.0,
+    "group": "Reference",
+    "on_tuning_text": false,
+    "setting": {}
+   },
+   "A. matrix error 8.4% on every matrix, attention exact": {
+    "perplexity": 20.31245108628568,
+    "times_exact": 1.182583482872056,
+    "nats_per_token": 3.011234052027275,
+    "each_chip": [
+     20.31245108628568
+    ],
+    "same_top_word_pct": 74.41291809082031,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084
+     }
+    }
+   },
+   "B. attention scores clipped to +-16 nats, nothing else": {
+    "perplexity": 1322.1311910161953,
+    "times_exact": 76.97399501635516,
+    "nats_per_token": 7.18700025226272,
+    "each_chip": [
+     1322.1311910161953
+    ],
+    "same_top_word_pct": 13.894325494766235,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0
+     }
+    }
+   },
+   "B. scores clipped to +-16 nats, the first token's score left exact": {
+    "perplexity": 308.84128432829806,
+    "times_exact": 17.980626765532485,
+    "nats_per_token": 5.732827501987525,
+    "each_chip": [
+     308.84128432829806
+    ],
+    "same_top_word_pct": 28.131115436553955,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "first_exact": true
+     }
+    }
+   },
+   "B. attention as the chip reads it, scores bounded to 16 nats": {
+    "perplexity": 1535.1710929755302,
+    "times_exact": 89.37710029299465,
+    "nats_per_token": 7.336397115031801,
+    "each_chip": [
+     1535.1710929755302
+    ],
+    "same_top_word_pct": 10.469667613506317,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true
+     }
+    }
+   },
+   "B. attention as the chip reads it, first token held digitally": {
+    "perplexity": 694.6059839483354,
+    "times_exact": 40.439706672130626,
+    "nats_per_token": 6.543344755228718,
+    "each_chip": [
+     694.6059839483354
+    ],
+    "same_top_word_pct": 18.63992214202881,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true
+     }
+    }
+   },
+   "B, part: keys and values stored at 32 levels": {
+    "perplexity": 521.0552231196656,
+    "times_exact": 30.335644768226082,
+    "nats_per_token": 6.255856030607877,
+    "each_chip": [
+     521.0552231196656
+    ],
+    "same_top_word_pct": 21.917808055877686,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv"
+     }
+    }
+   },
+   "B, part: keys and values at 32 levels, first token held digitally": {
+    "perplexity": 502.134498580322,
+    "times_exact": 29.23408709657183,
+    "nats_per_token": 6.218868009264922,
+    "each_chip": [
+     502.134498580322
+    ],
+    "same_top_word_pct": 20.69471627473831,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv",
+      "first_exact": true
+     }
+    }
+   },
+   "B, part: scores read with noise and a ramp, bounded to 16 nats": {
+    "perplexity": 1295.4529800315254,
+    "times_exact": 75.42079931737092,
+    "nats_per_token": 7.166615704500979,
+    "each_chip": [
+     1295.4529800315254
+    ],
+    "same_top_word_pct": 13.698630034923553,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": "score"
+     }
+    }
+   },
+   "B, part: scores read with noise and a ramp, first token digital": {
+    "perplexity": 315.7308086111651,
+    "times_exact": 18.381732352797894,
+    "nats_per_token": 5.75488997905455,
+    "each_chip": [
+     315.7308086111651
+    ],
+    "same_top_word_pct": 27.103719115257263,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": "score",
+      "first_exact": true
+     }
+    }
+   },
+   "B. what it would take: scores clipped to +-32 nats, nothing else": {
+    "perplexity": 47.12244940721613,
+    "times_exact": 2.743451792436437,
+    "nats_per_token": 3.8527495203186155,
+    "each_chip": [
+     47.12244940721613
+    ],
+    "same_top_word_pct": 52.00586915016174,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 32.0
+     }
+    }
+   },
+   "B. what it would take: scores clipped to +-64 nats, nothing else": {
+    "perplexity": 34.179571983890995,
+    "times_exact": 1.9899221963949192,
+    "nats_per_token": 3.531628155195083,
+    "each_chip": [
+     34.179571983890995
+    ],
+    "same_top_word_pct": 60.322898626327515,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 64.0
+     }
+    }
+   },
+   "B. what it would take: scores clipped to +-128 nats, nothing else": {
+    "perplexity": 24.677632392061597,
+    "times_exact": 1.436722744058404,
+    "nats_per_token": 3.205897262185054,
+    "each_chip": [
+     24.677632392061597
+    ],
+    "same_top_word_pct": 71.330726146698,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "clip",
+      "bound": 128.0
+     }
+    }
+   },
+   "B. what it would take: keys and values at 256 levels, first token digital": {
+    "perplexity": 125.48437764100113,
+    "times_exact": 7.305654631553528,
+    "nats_per_token": 4.832181269875244,
+    "each_chip": [
+     125.48437764100113
+    ],
+    "same_top_word_pct": 36.39921844005585,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": "kv",
+      "first_exact": true,
+      "kv_steps": 127
+     }
+    }
+   },
+   "B. the same, first token held digitally": {
+    "perplexity": 615.0214447690023,
+    "times_exact": 35.806323870337344,
+    "nats_per_token": 6.421657136741683,
+    "each_chip": [
+     615.0214447690023
+    ],
+    "same_top_word_pct": 19.178082048892975,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "own",
+      "chip": true,
+      "first_exact": true
+     }
+    }
+   },
+   "B. 16 x cosine in place of the scores, no retraining": {
+    "perplexity": 1606.73921008123,
+    "times_exact": 93.54376992975735,
+    "nats_per_token": 7.381962068860078,
+    "each_chip": [
+     1606.73921008123
+    ],
+    "same_top_word_pct": 9.148728102445602,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "attn": {
+      "mode": "cos",
+      "bound": 16.0
+     }
+    }
+   },
+   "C. both: matrix error 8.4% and attention as the chip reads it": {
+    "perplexity": 1409.1311668346978,
+    "times_exact": 82.03910183070184,
+    "nats_per_token": 7.250728599712573,
+    "each_chip": [
+     1409.1311668346978
+    ],
+    "same_top_word_pct": 13.502936065196991,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true
+     }
+    }
+   },
+   "C. both, first token held digitally in attention": {
+    "perplexity": 776.9553210898284,
+    "times_exact": 45.23405500140454,
+    "nats_per_token": 6.655382846899462,
+    "each_chip": [
+     776.9553210898284
+    ],
+    "same_top_word_pct": 16.536203026771545,
+    "group": "1. The two variables apart, then together (weights exact; the error is a set share of a typical result)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true
+     }
+    }
+   },
+   "matrix error 4%": {
+    "perplexity": 17.771473006852244,
+    "times_exact": 1.0346486672108006,
+    "nats_per_token": 2.8775945316322162,
+    "each_chip": [
+     17.771473006852244
+    ],
+    "same_top_word_pct": 87.67123222351074,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.04
+     }
+    }
+   },
+   "matrix error 17%": {
+    "perplexity": 40.93031813655355,
+    "times_exact": 2.3829481716102343,
+    "nats_per_token": 3.7118710631727008,
+    "each_chip": [
+     40.93031813655355
+    ],
+    "same_top_word_pct": 49.80430603027344,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.17
+     }
+    }
+   },
+   "8.4% of the result size averaged over all tokens, the first included": {
+    "perplexity": 22.037740847616334,
+    "times_exact": 1.2830292225935143,
+    "nats_per_token": 3.0927564766542317,
+    "each_chip": [
+     22.037740847616334
+    ],
+    "same_top_word_pct": 71.96673154830933,
+    "group": "2. How much error a trained model takes (same generic error)",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "rel": 0.084,
+      "ref": "matrix"
+     }
+    }
+   },
+   "8-bit inputs, full scale 3.3 x typical (as designed)": {
+    "perplexity": 70765.09753645452,
+    "times_exact": 4119.918130753949,
+    "nats_per_token": 11.167121185481898,
+    "each_chip": [
+     70765.09753645452
+    ],
+    "same_top_word_pct": 1.3209393247961998,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8
+     }
+    }
+   },
+   "8-bit inputs, full scale at the largest value seen": {
+    "perplexity": 118.4802301951659,
+    "times_exact": 6.8978757256076255,
+    "nats_per_token": 4.774746112860812,
+    "each_chip": [
+     118.4802301951659
+    ],
+    "same_top_word_pct": 36.203521490097046,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "max",
+      "in_bits": 8
+     }
+    }
+   },
+   "8-bit inputs as designed, first token exact": {
+    "perplexity": 146366.6444216424,
+    "times_exact": 8521.412576018807,
+    "nats_per_token": 11.893870015900196,
+    "each_chip": [
+     146366.6444216424
+    ],
+    "same_top_word_pct": 1.076320931315422,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true
+     }
+    }
+   },
+   "8-bit inputs, first token exact, top 1% of input channels computed exactly": {
+    "perplexity": 101.85721142784003,
+    "times_exact": 5.930089644735076,
+    "nats_per_token": 4.6235719445633565,
+    "each_chip": [
+     101.85721142784003
+    ],
+    "same_top_word_pct": 39.57925736904144,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "protect_in": 0.01
+     }
+    }
+   },
+   "8-bit inputs, first token exact, input channels rescaled to share the range": {
+    "perplexity": 364.3185158744323,
+    "times_exact": 21.210490922410248,
+    "nats_per_token": 5.898028528620352,
+    "each_chip": [
+     364.3185158744323
+    ],
+    "same_top_word_pct": 21.575342118740082,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "balance": 0.5
+     }
+    }
+   },
+   "8-bit inputs, first token exact, full scale at the 99.99th percentile": {
+    "perplexity": 19.437527553745678,
+    "times_exact": 1.1316457543841114,
+    "nats_per_token": 2.967205607494496,
+    "each_chip": [
+     19.437527553745678
+    ],
+    "same_top_word_pct": 81.36007785797119,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "p9999",
+      "in_bits": 8,
+      "first_exact": true
+     }
+    }
+   },
+   "8-bit inputs, first token exact, rotated layout": {
+    "perplexity": 18.116659927205625,
+    "times_exact": 1.0547453236300248,
+    "nats_per_token": 2.89683195289567,
+    "each_chip": [
+     18.116659927205625
+    ],
+    "same_top_word_pct": 89.23678994178772,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_range": "rms/0.3",
+      "in_bits": 8,
+      "first_exact": true,
+      "rotate": "all"
+     }
+    }
+   },
+   "16 levels, one scale per matrix, clipped at 2.5 sd (as designed)": {
+    "perplexity": 5202.113512132056,
+    "times_exact": 302.8651485406653,
+    "nats_per_token": 8.55682026663405,
+    "each_chip": [
+     5202.113512132056
+    ],
+    "same_top_word_pct": 4.5988257974386215,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "matrix",
+      "clip": 2.5
+     }
+    }
+   },
+   "16 levels, one scale per output, range at the largest weight": {
+    "perplexity": 52.28479747380324,
+    "times_exact": 3.0440018112622913,
+    "nats_per_token": 3.9567056495382826,
+    "each_chip": [
+     52.28479747380324
+    ],
+    "same_top_word_pct": 50.58708190917969,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": "max"
+     }
+    }
+   },
+   "16 levels per output, top 1% of weights kept exact": {
+    "perplexity": 23.904147044395184,
+    "times_exact": 1.3916907096422604,
+    "nats_per_token": 3.1740519603871085,
+    "each_chip": [
+     23.904147044395184
+    ],
+    "same_top_word_pct": 67.56359934806824,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": "max",
+      "protect_w": 0.01
+     }
+    }
+   },
+   "16 levels per output, rotated layout, clipped at 2.5 sd": {
+    "perplexity": 23.54761758053712,
+    "times_exact": 1.3709336944831965,
+    "nats_per_token": 3.1590246510365705,
+    "each_chip": [
+     23.54761758053712
+    ],
+    "same_top_word_pct": 68.1506872177124,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "levels": 16,
+      "scale": "row",
+      "clip": 2.5,
+      "rotate": "all"
+     }
+    }
+   },
+   "list between layers at 8 bits, range at the largest value": {
+    "perplexity": 82848.51853384735,
+    "times_exact": 4823.410487604673,
+    "nats_per_token": 11.324769141389433,
+    "each_chip": [
+     82848.51853384735
+    ],
+    "same_top_word_pct": 1.4677103608846664,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "stream": {
+      "bits": 8,
+      "range": "max"
+     }
+    }
+   },
+   "list at 8 bits, first token exact, rotated layout": {
+    "perplexity": 17.211688190852,
+    "times_exact": 1.0020581996915254,
+    "nats_per_token": 2.845588699012353,
+    "each_chip": [
+     17.211688190852
+    ],
+    "same_top_word_pct": 97.40704298019409,
+    "group": "3. Outliers: the chip's steps one at a time, without noise, and what rescues each",
+    "on_tuning_text": false,
+    "setting": {
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   },
+   "chip as designed": {
+    "perplexity": 188383.12514531543,
+    "times_exact": 10967.59673671695,
+    "nats_per_token": 12.14623306782045,
+    "each_chip": [
+     188383.12514531543
+    ],
+    "same_top_word_pct": 0.3913894295692444,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "matrix",
+      "clip": 2.5,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "chip as designed, first token exact": {
+    "perplexity": 162789.0091541541,
+    "times_exact": 9477.516652275819,
+    "nats_per_token": 12.000210218933464,
+    "each_chip": [
+     162789.0091541541
+    ],
+    "same_top_word_pct": 0.6849315017461777,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "matrix",
+      "clip": 2.5,
+      "in_range": "rms/0.3",
+      "first_exact": true
+     }
+    }
+   },
+   "tuning the plain layout: weights 2.5, inputs rms/0.2": {
+    "perplexity": 19819.363117563815,
+    "times_exact": 2570.2148390865696,
+    "nats_per_token": 9.894414674045988,
+    "each_chip": [
+     19819.363117563815
+    ],
+    "same_top_word_pct": 2.935420721769333,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 2.5,
+      "in_range": "rms/0.2"
+     }
+    }
+   },
+   "tuning the plain layout: weights 4.0, inputs rms/0.12": {
+    "perplexity": 2068.5826663902944,
+    "times_exact": 268.2579573065072,
+    "nats_per_token": 7.634618949516879,
+    "each_chip": [
+     2068.5826663902944
+    ],
+    "same_top_word_pct": 10.469667613506317,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "tuning the plain layout: weights 4.0, inputs p9999": {
+    "perplexity": 2255786.946168838,
+    "times_exact": 292534.9845234378,
+    "nats_per_token": 14.629009448385519,
+    "each_chip": [
+     2255786.946168838
+    ],
+    "same_top_word_pct": 0.978473573923111,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 4.0,
+      "in_range": "p9999"
+     }
+    }
+   },
+   "plain layout, ranges tuned to the model, first token exact": {
+    "perplexity": 11606.643819653369,
+    "times_exact": 675.7345637114344,
+    "nats_per_token": 9.359332956213308,
+    "each_chip": [
+     11606.643819653369
+    ],
+    "same_top_word_pct": 3.8160469383001328,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "plain layout tuned, top 1% of input channels computed exactly": {
+    "perplexity": 289.75260972402964,
+    "times_exact": 16.869291102444127,
+    "nats_per_token": 5.669027488992172,
+    "each_chip": [
+     289.75260972402964
+    ],
+    "same_top_word_pct": 26.223093271255493,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "protect_in": 0.01,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "plain layout tuned, top 1% of weights kept exact": {
+    "perplexity": 799.317009750235,
+    "times_exact": 46.5359443473328,
+    "nats_per_token": 6.683757625214041,
+    "each_chip": [
+     799.317009750235
+    ],
+    "same_top_word_pct": 14.726027846336365,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "protect_w": 0.01,
+      "clip": 4.0,
+      "in_range": "rms/0.12"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 2.5 sd, inputs rms/0.3": {
+    "perplexity": 11.27468967242654,
+    "times_exact": 1.4621244149105026,
+    "nats_per_token": 2.422560361500122,
+    "each_chip": [
+     11.27468967242654
+    ],
+    "same_top_word_pct": 77.39726305007935,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 2.5 sd, inputs rms/0.25": {
+    "perplexity": 11.188625059139788,
+    "times_exact": 1.450963382899649,
+    "nats_per_token": 2.414897642490215,
+    "each_chip": [
+     11.188625059139788
+    ],
+    "same_top_word_pct": 78.1800389289856,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning the rotated layout: weights 3.0 sd, inputs rms/0.3": {
+    "perplexity": 12.72938756578064,
+    "times_exact": 1.6507725611555903,
+    "nats_per_token": 2.543913301889677,
+    "each_chip": [
+     12.72938756578064
+    ],
+    "same_top_word_pct": 74.07044768333435,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 3.0,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "revised chip: rotated layout, first token exact, ranges tuned, 16 levels": {
+    "perplexity": 28.88157507688822,
+    "times_exact": 1.6814747516274646,
+    "nats_per_token": 3.363203851210861,
+    "each_chip": [
+     28.88157507688822
+    ],
+    "same_top_word_pct": 59.93150472640991,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, without the first token computed exactly": {
+    "perplexity": 118.0171354598647,
+    "times_exact": 6.870914519269412,
+    "nats_per_token": 4.770829829684442,
+    "each_chip": [
+     118.0171354598647
+    ],
+    "same_top_word_pct": 36.59491240978241,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": false,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, without rotating the feed-forward hidden values": {
+    "perplexity": 180.9270802792467,
+    "times_exact": 10.53350852802612,
+    "nats_per_token": 5.198094078705969,
+    "each_chip": [
+     180.9270802792467
+    ],
+    "same_top_word_pct": 31.36007785797119,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": true,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, 400 ns read": {
+    "perplexity": 25.371320102778395,
+    "times_exact": 1.477108989198405,
+    "nats_per_token": 3.2336194062652885,
+    "each_chip": [
+     25.371320102778395
+    ],
+    "same_top_word_pct": 64.62817788124084,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning analog targets: weights 2.5 sd, inputs rms/0.3": {
+    "perplexity": 9.471840748402181,
+    "times_exact": 1.228327343346064,
+    "nats_per_token": 2.2483232651204745,
+    "each_chip": [
+     9.471840748402181
+    ],
+    "same_top_word_pct": 83.65949392318726,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.3"
+     }
+    }
+   },
+   "tuning analog targets: weights 2.5 sd, inputs rms/0.25": {
+    "perplexity": 9.368358485001442,
+    "times_exact": 1.2149075554650326,
+    "nats_per_token": 2.237337892536081,
+    "each_chip": [
+     9.368358485001442
+    ],
+    "same_top_word_pct": 84.4422698020935,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "tuning analog targets: weights 3.0 sd, inputs rms/0.25": {
+    "perplexity": 9.333816718519413,
+    "times_exact": 1.210428109770751,
+    "nats_per_token": 2.23364401143591,
+    "each_chip": [
+     9.333816718519413
+    ],
+    "same_top_word_pct": 83.26810002326965,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": true,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 3.0,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, cells written to analog targets": {
+    "perplexity": 22.757540993850437,
+    "times_exact": 1.3249357241914461,
+    "nats_per_token": 3.12489656272933,
+    "each_chip": [
+     22.757540993850437
+    ],
+    "same_top_word_pct": 69.4716215133667,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 3.0,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, analog targets, 400 ns read": {
+    "perplexity": 19.967519775506478,
+    "times_exact": 1.162501707948876,
+    "nats_per_token": 2.9941069421936155,
+    "each_chip": [
+     19.967519775506478
+    ],
+    "same_top_word_pct": 76.02739930152893,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 3.0,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "revised chip, analog targets, thermal noise switched off": {
+    "perplexity": 19.208921265420695,
+    "times_exact": 1.118336379779077,
+    "nats_per_token": 2.955374820358366,
+    "each_chip": [
+     19.208921265420695
+    ],
+    "same_top_word_pct": 79.64774966239929,
+    "group": "4. The chip with its noise",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": false,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 3.0,
+      "in_range": "rms/0.25"
+     }
+    }
+   },
+   "everything: revised chip, attention as the chip reads it, 8-bit list": {
+    "perplexity": 1376.8438528509523,
+    "times_exact": 80.15934620390499,
+    "nats_per_token": 7.22754909567637,
+    "each_chip": [
+     1376.8438528509523
+    ],
+    "same_top_word_pct": 10.861057043075562,
+    "group": "5. Everything together",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": 16,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "clip": 2.5,
+      "in_range": "rms/0.25"
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true,
+      "rotate": true
+     },
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   },
+   "everything, analog targets and a 400 ns read": {
+    "perplexity": 617.5259247006703,
+    "times_exact": 35.95213377716709,
+    "nats_per_token": 6.425721050941781,
+    "each_chip": [
+     617.5259247006703
+    ],
+    "same_top_word_pct": 19.373777508735657,
+    "group": "5. Everything together",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 3.0,
+      "in_range": "rms/0.25"
+     },
+     "attn": {
+      "mode": "clip",
+      "bound": 16.0,
+      "chip": true,
+      "first_exact": true,
+      "rotate": true
+     },
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   },
+   "everything, analog targets, 400 ns, attention over the model's own score range": {
+    "perplexity": 558.7278884252845,
+    "times_exact": 32.52893358191689,
+    "nats_per_token": 6.325662571856654,
+    "each_chip": [
+     558.7278884252845
+    ],
+    "same_top_word_pct": 19.129158556461334,
+    "group": "5. Everything together",
+    "on_tuning_text": false,
+    "setting": {
+     "matrix": {
+      "in_bits": 8,
+      "scatter": true,
+      "thermal": true,
+      "adc_bits": 8,
+      "adc_range": "max",
+      "wires": true,
+      "levels": null,
+      "scale": "row",
+      "first_exact": true,
+      "rotate": "all",
+      "t_read": 4e-07,
+      "clip": 3.0,
+      "in_range": "rms/0.25"
+     },
+     "attn": {
+      "mode": "own",
+      "chip": true,
+      "first_exact": true,
+      "rotate": true
+     },
+     "stream": {
+      "bits": 8,
+      "range": "rot_p9999",
+      "rotate": true,
+      "first_exact": true
+     }
+    }
+   }
+  }
+ }
+}

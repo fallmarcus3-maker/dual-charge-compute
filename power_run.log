@@ -1,0 +1,30 @@
+Whole chip, revised design (100 ns read): 94,729 tokens per second over 11 conversations. mJ per token and watts: low / middle / high
+   Ion arrays: cells, column buffers, sum amplifiers, converters   0.0557  0.0557  0.0557 mJ     5.27   5.27   5.27 W
+   Conversation band: rows and converters                          0.0456  0.0456  0.0456 mJ     4.32   4.32   4.32 W
+   Input drivers: pulse makers, input wires, row buffers           0.0009  0.0016  0.0042 mJ     0.08   0.15   0.39 W
+   Digital arithmetic, control and clock                           0.0782  0.1954  0.5863 mJ     7.41  18.51  55.54 W
+   Moving numbers between blocks and to the conversation band      0.0045  0.0090  0.0270 mJ     0.43   0.85   2.55 W
+   Static draw: leakage and circuits that are always on            0.0062  0.0195  0.0562 mJ     0.58   1.85   5.33 W
+   Refreshing the conversations from outside memory                0.0102  0.0186  0.0510 mJ     0.97   1.76   4.83 W
+   References, clock source, links to other chips                  0.0021  0.0053  0.0106 mJ     0.20   0.50   1.00 W
+   Loss in power delivery                                          0.0102  0.0351  0.1255 mJ     0.96   3.32  11.89 W
+   TOTAL                                                            0.213   0.386   0.962 mJ     20.2   36.5   91.1 W
+   The analog arrays alone are 0.101 mJ and 9.6 W: 11-47% of the whole.
+
+If the read is made longer (thermal noise falls as one over the square root of the read time):
+   read      thermal noise   tokens/s, one conversation  analog mJ    whole chip mJ, low-mid-high  watts, middle
+   100 ns           x 1.00                        8,612      0.101             0.21 - 0.39 - 0.96           36.5
+   200 ns           x 0.71                        6,751      0.141             0.26 - 0.44 - 1.04           32.8
+   400 ns           x 0.50                        4,714      0.219             0.35 - 0.55 - 1.21           28.8
+
+Reloading the weights takes 0.91 MJ of heater energy (3D model). Averaged over time: monthly 0.4 W, weekly 1.5 W, daily 10.5 W. Not in the totals above.
+
+Against digital, mJ per token for 70.9 billion multiply-adds:
+   arithmetic alone, 8-bit: 16.3 at 45 nm (Horowitz 2014), 5.5 at 7 nm (Jouppi 2021)
+   this design, arrays alone: 0.10  -> 161 x less than 45 nm arithmetic (the paper's first figure), 54 x less than 7 nm arithmetic
+   this design, whole chip:   0.21 to 0.96 (middle 0.39)  -> 6 to 26 x less than 7 nm arithmetic alone
+   with a 400 ns read:        0.35 to 1.21 (middle 0.55)  -> 5 to 15 x less
+   A digital chip also has overheads, and it must fetch every weight for every token unless tokens are batched.
+   Measured on real servers: 151-209 mJ per token for a 32-billion-weight model on one current GPU with 128-512 requests batched (Chung 2026, preprint),
+   3-4 J per token for a 65-billion-weight model on older GPUs (Samsi 2023). Against the first, the whole-chip estimate is 157 to 707 x lower,
+   for a model more than twice the size. That comparison sets an unbuilt estimate against a measurement and should be read with that in mind.

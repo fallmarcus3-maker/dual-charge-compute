@@ -1,0 +1,26 @@
+A cell has 12,064 mobile ions. Its channel must conduct 0.0075 to 0.30 S/cm.
+One per cent of conductance noise on every cell becomes 3.0% on a matrix result (4.0% if the noise is worst at low conductance),
+because the result is the small difference between a column and its reference while the noise rides on the whole current.
+
+Electrons in the pillar (the count that sets slow noise), by assumed mobility:
+    0.01 cm2/V/s: lowest level 56.2, middle 1,151.7, top level 2,247.2;  screening length 0.5 to 3.0 nm (pillar radius 8 nm)
+    0.10 cm2/V/s: lowest level 5.6, middle 115.2, top level 224.7;  screening length 1.5 to 9.6 nm (pillar radius 8 nm)
+    1.00 cm2/V/s: lowest level 0.6, middle 11.5, top level 22.5;  screening length 4.8 to 30.3 nm (pillar radius 8 nm)
+   (mobility in amorphous tantalum oxide is not well known; electrons hop, which argues for the low end and the larger counts)
+
+Slow wander (1/f noise) of one cell, as a share of its own conductance, from Hooge's relation:
+   alpha 0.001 (quiet oxide): 0.01 cm2/V/s -> cell 0.5%, result 2.0%; 0.1 cm2/V/s -> cell 1.6%, result 6.5%; 1 cm2/V/s -> cell 5.1%, result 20.4%
+   alpha 0.002 (textbook value): 0.01 cm2/V/s -> cell 0.7%, result 2.9%; 0.1 cm2/V/s -> cell 2.3%, result 9.1%; 1 cm2/V/s -> cell 7.2%, result 28.9%
+   alpha 0.014 (noisy oxide (measured on IrO2 wires, Chien 2023)): 0.01 cm2/V/s -> cell 1.9%, result 7.7%; 0.1 cm2/V/s -> cell 6.1%, result 24.2%; 1 cm2/V/s -> cell 19.2%, result 76.5%
+   Per-column calibration cannot remove this: each cell wanders on its own, and only rewriting the cell resets it.
+
+Steps (random telegraph noise): one trap that fills and empties changes the conductance by about one electron's share
+    0.01 cm2/V/s: step 0.09% of the conductance at mid level (1.8% at the lowest); one active trap in every cell -> result 0.2%, in one cell of twenty -> 0.04%
+    0.10 cm2/V/s: step 0.87% of the conductance at mid level (17.8% at the lowest); one active trap in every cell -> result 1.7%, in one cell of twenty -> 0.39%
+    1.00 cm2/V/s: step 8.68% of the conductance at mid level (100.0% at the lowest); one active trap in every cell -> result 17.3%, in one cell of twenty -> 3.88%
+   For comparison, one ion entering or leaving moves the conductance by 0.008% of the window: that part is harmless.
+
+Measured on another analog memory (phase-change cells, Petropoulos 2020), over the same span: cell 3.9%, 11.0%, 18.2%; on this design's result that would be 12%, 33%, 55%
+Matrix error with this added to the 8.4%: 0.5% per cell -> 8.5%, 1% per cell -> 8.9%, 3% per cell -> 12.3%, 10% per cell -> 31.4%
+
+Unknown to within a factor of about 30. If the channel holds thousands of slow hopping electrons the term is under 1% per cell and the 8.4% stands. If it holds tens of fast ones, slow noise alone exceeds the whole error budget and single traps move a cell by several per cent. The 12,000 ions do not decide this; the electron count does, and that needs a noise spectrum measured on one scaled cell. Levers if it is bad: a wider or taller pillar (noise falls as the square root of volume), two to four cells per weight, or storing each weight as the difference of two cells so that small weights sit at low conductance (the reference-column scheme used here keeps every cell near mid-range, which is what multiplies cell noise by three; a pair halves the density).

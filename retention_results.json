@@ -1,0 +1,70 @@
+{
+ "anchor": "Li 2025: 10% of the worse end state in 24 h at 400 C; analog states shown for 12 h at 400 C only",
+ "half_level_pct_of_range": 3.3333333333333335,
+ "times_slower_at_85c_by_barrier_ev": {
+  "0.38": 317.93303037882265,
+  "0.6": 8934.212722450346,
+  "0.8": 185385.19651990425,
+  "1.0": 3846748.6902749273,
+  "1.1": 17522787.571669742,
+  "1.2": 79820156.9699936
+ },
+ "years_single_barrier": {
+  "0.38": 0.2753678636581339,
+  "0.6": 7.738092100456212,
+  "0.8": 160.56565578827548,
+  "1.0": 3331.742435218486,
+  "1.1": 15176.8206442617,
+  "1.2": 69133.76089138839
+ },
+ "barrier_needed_for_10_years_ev": 0.6169118479785083,
+ "A_two_paths_years": {
+  "0.38": {
+   "by_share_at_400c": {
+    "1e-06": 14384.061607858039,
+    "0.0001": 2330.817896204715,
+    "0.01": 27.487412003439918,
+    "0.1": 2.753229045895338
+   },
+   "largest_share_for_10_years": 0.027519141696835853
+  },
+  "0.6": {
+   "by_share_at_400c": {
+    "1e-06": 15147.127533221315,
+    "0.0001": 12689.317279758301,
+    "0.01": 736.6269412666819,
+    "0.1": 77.02746026585065
+   },
+   "largest_share_for_10_years": 0.7736938250077373
+  },
+  "0.8": {
+   "by_share_at_400c": {
+    "1e-06": 15175.401426084263,
+    "0.0001": 15036.20064564223,
+    "0.01": 7842.468482218598,
+    "0.1": 1466.0625239947951
+   },
+   "largest_share_for_10_years": 0.9999999999999999
+  }
+ },
+ "B": {
+  "times_faster_at_600c_if_1p1_ev": 76.9965470013014,
+  "loss_in_24h_at_600c_predicted_pct": 99.97002002769052,
+  "loss_in_24h_at_600c_reported_pct": 12.0,
+  "barrier_implied_by_400c_and_600c_points_ev": 0.04896072038689913,
+  "years_at_that_barrier": 0.0018196528530001006
+ },
+ "C": {
+  "pillar_nm": 16.0,
+  "interface_width_nm": 4.0,
+  "pillar_in_interface_widths": 4.0,
+  "separation_survives_above_widths": 2.5,
+  "widest_boundary_that_still_separates_nm": 6.4,
+  "measured_channel_area_over_pillar_area": 4351892975.169013,
+  "smallest_device_with_retention_data_for_this_oxide_um": 20,
+  "analog_levels_shown": "about 10 for 12 h at 400 C (Li 2025); 5 for 10 h at 200 C (Kim 2023, tungsten oxide); four devices of 20 to 60 um, one level each, for 22 h at 190 C (Lee 2026, a two-terminal memory in the same oxide)",
+  "solid_solution_barrier_ev": 1.3246773860194798,
+  "solid_solution_hold_s_at_85c": 15.315967115762792
+ },
+ "verdict": "The 15,000 years illustrates one assumption; it is not a prediction. The published mechanism does not license it, the measured point it starts from does not behave as a 1.1 eV process, and at 16 nm the outcome ranges from seconds (if the phases stop separating) to effectively forever (if they still do). What the arithmetic does support: ten years at 85 C needs a barrier of 0.62 eV or more, and survives a hidden 0.38 eV leak only if that leak is under 3% of the loss seen at 400 C. Ten years at 85 C is plausible and undemonstrated."
+}

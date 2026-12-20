@@ -1,0 +1,53 @@
+grid: 104 x 86 x 33 cells; contacts fill 7.5% of a staircase; cell layers conduct 17.4 / 10.2 / 5.8 W/m/K along rows / along columns / across layers
+
+as designed  (12 s, 1187 solver steps, residual 1e-11)
+   heater power for a 400 C average: 75 mW (1D model 112); 2674 stacks at once at 200 W; reload 1.3 h
+   paths: barrier under cells 21 mW, staircase contacts 34 mW, rest 20 mW
+   cells in the hot stack: 237 to 482 C; 12% within 10 C of 400, 32% within 25 C; 17% below 350 C, 17% above 450 C; coolest cell writes 419x slower, hottest 8x faster
+      by layer pair, bottom to top: 412, 402, 395, 390 C;  by distance from the edge: 0-1 um 346 C, 1-2 um 376 C, 2-4 um 414 C, over 4 um 450 C
+   logic wiring top: 162 C under the cells, 164 C under the staircases (1D model: 145 C)
+   silicon (transistors): 100 C under the hot stack; field average 87.4 C
+   neighbour cells, hottest: beside (x) 130 C; behind (+y) 141 C; in front (-y) 145 C; diagonal 103 C; two away 90 C; worst loss per reload 2.5e-07 half-levels at 1.1 eV; the exposure equals 3.2 h at 85 C for a 0.6 eV barrier, 33 h for 1.1 eV
+   stress estimates: stack 156 MPa, tungsten lines 550 MPa, barrier shear 30 MPa, peel energy 0.12 J/m2, zirconia shell 675 MPa, copper under staircase 247 MPa
+
+logic wiring conducts 0.65 W/m/K across (a reported measurement, not verified)  (11 s, 1195 solver steps, residual 1e-11)
+   heater power for a 400 C average: 68 mW (1D model 112); 2948 stacks at once at 200 W; reload 1.1 h
+   paths: barrier under cells 18 mW, staircase contacts 31 mW, rest 19 mW
+   cells in the hot stack: 245 to 478 C; 13% within 10 C of 400, 34% within 25 C; 16% below 350 C, 15% above 450 C; coolest cell writes 293x slower, hottest 7x faster
+      by layer pair, bottom to top: 412, 402, 395, 390 C;  by distance from the edge: 0-1 um 349 C, 1-2 um 378 C, 2-4 um 413 C, over 4 um 447 C
+   logic wiring top: 206 C under the cells, 188 C under the staircases (1D model: 145 C)
+   silicon (transistors): 98 C under the hot stack; field average 87.2 C
+   neighbour cells, hottest: beside (x) 136 C; behind (+y) 149 C; in front (-y) 154 C; diagonal 106 C; two away 90 C; worst loss per reload 4.8e-07 half-levels at 1.1 eV; the exposure equals 4.6 h at 85 C for a 0.6 eV barrier, 63 h for 1.1 eV
+   stress estimates: stack 156 MPa, tungsten lines 551 MPa, barrier shear 30 MPa, peel energy 0.12 J/m2, zirconia shell 675 MPa, copper under staircase 321 MPa
+
+line contacts end on top of the wiring (no metal path through it)  (11 s, 1195 solver steps, residual 1e-11)
+   heater power for a 400 C average: 70 mW (1D model 112); 2863 stacks at once at 200 W; reload 1.2 h
+   paths: barrier under cells 20 mW, staircase contacts 30 mW, rest 19 mW
+   cells in the hot stack: 249 to 475 C; 14% within 10 C of 400, 36% within 25 C; 15% below 350 C, 13% above 450 C; coolest cell writes 235x slower, hottest 7x faster
+      by layer pair, bottom to top: 412, 402, 395, 391 C;  by distance from the edge: 0-1 um 351 C, 1-2 um 378 C, 2-4 um 413 C, over 4 um 445 C
+   logic wiring top: 180 C under the cells, 184 C under the staircases (1D model: 145 C)
+   silicon (transistors): 98 C under the hot stack; field average 87.3 C
+   neighbour cells, hottest: beside (x) 141 C; behind (+y) 148 C; in front (-y) 152 C; diagonal 109 C; two away 90 C; worst loss per reload 4.1e-07 half-levels at 1.1 eV; the exposure equals 4.2 h at 85 C for a 0.6 eV barrier, 54 h for 1.1 eV
+   stress estimates: stack 157 MPa, tungsten lines 552 MPa, barrier shear 30 MPa, peel energy 0.12 J/m2, zirconia shell 675 MPa, copper under staircase 309 MPa
+
+barrier at 0.3 W/m/K (silica with 25% pores, Coquil 2009)  (11 s, 1181 solver steps, residual 1e-11)
+   heater power for a 400 C average: 83 mW (1D model 112); 2404 stacks at once at 200 W; reload 1.4 h
+   paths: barrier under cells 30 mW, staircase contacts 34 mW, rest 20 mW
+   cells in the hot stack: 240 to 479 C; 13% within 10 C of 400, 33% within 25 C; 17% below 350 C, 15% above 450 C; coolest cell writes 361x slower, hottest 7x faster
+      by layer pair, bottom to top: 412, 402, 395, 390 C;  by distance from the edge: 0-1 um 347 C, 1-2 um 377 C, 2-4 um 414 C, over 4 um 449 C
+   logic wiring top: 179 C under the cells, 172 C under the staircases (1D model: 145 C)
+   silicon (transistors): 101 C under the hot stack; field average 87.7 C
+   neighbour cells, hottest: beside (x) 130 C; behind (+y) 142 C; in front (-y) 147 C; diagonal 104 C; two away 90 C; worst loss per reload 2.8e-07 half-levels at 1.1 eV; the exposure equals 3.5 h at 85 C for a 0.6 eV barrier, 37 h for 1.1 eV
+   stress estimates: stack 155 MPa, tungsten lines 547 MPa, barrier shear 29 MPa, peel energy 0.12 J/m2, zirconia shell 675 MPa, copper under staircase 271 MPa
+
+heater also under the staircases  (11 s, 1187 solver steps, residual 1e-11)
+   heater power for a 400 C average: 93 mW (1D model 112); 2149 stacks at once at 200 W; reload 1.6 h
+   paths: barrier under cells 20 mW, staircase contacts 52 mW, rest 21 mW
+   cells in the hot stack: 264 to 474 C; 14% within 10 C of 400, 36% within 25 C; 14% below 350 C, 12% above 450 C; coolest cell writes 120x slower, hottest 7x faster
+      by layer pair, bottom to top: 410, 402, 396, 391 C;  by distance from the edge: 0-1 um 352 C, 1-2 um 378 C, 2-4 um 412 C, over 4 um 445 C
+   logic wiring top: 180 C under the cells, 184 C under the staircases (1D model: 145 C)
+   silicon (transistors): 103 C under the hot stack; field average 88.0 C
+   neighbour cells, hottest: beside (x) 138 C; behind (+y) 153 C; in front (-y) 146 C; diagonal 109 C; two away 91 C; worst loss per reload 4.5e-07 half-levels at 1.1 eV; the exposure equals 4.5 h at 85 C for a 0.6 eV barrier, 60 h for 1.1 eV
+   stress estimates: stack 154 MPa, tungsten lines 545 MPa, barrier shear 29 MPa, peel energy 0.12 J/m2, zirconia shell 675 MPa, copper under staircase 310 MPa
+
+whole die: 353 W/cm2 over the ion area during a reload; silicon rise 3.2 C through 100 um; hot stacks side by side would be 22 kW/cm2, so they must be scattered. A cold plate at 0.1-0.2 K cm2/W would rise 35-71 C; held to the 100 W/cm2 of air cooling, the reload takes 4.5 h

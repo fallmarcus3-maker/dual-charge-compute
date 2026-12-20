@@ -312,7 +312,7 @@ box([DX0, DX1], [DY0, DY1], [-50, 0], 'si', I('Silicon die', 'Thinned to 50 µm.
 }
 { // digital band
   const y0 = BY0 + NBY * BD + EBAND + 30, x0 = BX0, W = NBX * BW, parts = [
-    ['Normalisation, rotation and division engine', 0.36, 'Exact arithmetic the arrays cannot do: layer norm, the position rotation applied to keys and queries, adding up the three ramp results and dividing by the reference.'],
+    ['Normalisation, rotation and division engine', 0.36, 'Exact arithmetic the arrays cannot do: layer norm, the position rotation applied to keys and queries, adding up the three ramp results and dividing by the reference. After the test on trained models it also holds the rotation of the feed-forward values (about 1.1 mm² of adders, 34 million additions per token) and the first token of each conversation, which is kept and scored digitally.'],
     ['Conversation copy interface', 0.24, 'Sends each new token\'s keys and values to ordinary memory beside the chip, and reads them back about three times a second to top the electron cells up: about 2.5 GB/s per conversation, 0.3% of one stacked-memory link. Also parks a whole conversation and brings it back in about a millisecond.'],
     ['Working memory (SRAM)', 0.16, 'Scratch space for numbers in flight between blocks.'],
     ['Token input and output, control', 0.14, 'Feeds tokens in, reads results out, schedules which stacks read when.'],
@@ -374,17 +374,17 @@ const sysLabels = [];
 { const list = [];
   for (let i = 0; i < NSX; i++) for (let j = 0; j < NSY; j++) if (i || j) list.push({p:[SX0 + i * SPX + (SX1 - SX0) / 2, j * SPY + (SY1 - SY0) / 2, TOP / 2], s:[SX1 - SX0, SY1 - SY0, TOP]});
   inst(unit, 'near', list, I('Tile stack', `8 layers of 256 × 256 weights sharing one set of drivers. The 32 stacks in a line share sum lines and a bank of 16 converters. ${(WEIGHTS_STACK / 1e3).toFixed(0)} thousand weights.`, `${(SX1 - SX0).toFixed(2)} × ${(SY1 - SY0).toFixed(2)} × ${TOP.toFixed(2)} µm`, 'a'), undefined, nearStack);
-  box([BX0 + NSX * SPX + 2, BX0 + BW - 2], [BY0 + 2, BY0 + BD - 2], [0, 1.5], 'dig', I('Block digital strip', 'Turns each input number into a timed pulse for the rows, applies the activation, keeps one gain and offset per result, and passes results to the next block. The partial results of the stacks are added before conversion, as currents on the sum lines under the stacks.', `${CORE - 4} × ${BD - 4} µm`, 'a'));
+  box([BX0 + NSX * SPX + 2, BX0 + BW - 2], [BY0 + 2, BY0 + BD - 2], [0, 1.5], 'dig', I('Block digital strip', 'Turns each input number into a timed pulse for the rows, applies the activation, keeps one gain and offset per result (the per-output weight scale folds into that gain), and passes results to the next block. The partial results of the stacks are added before conversion, as currents on the sum lines under the stacks.', `${CORE - 4} × ${BD - 4} µm`, 'a'));
 }
 
 /* ---------------- inspected stack: everything below the cell layers ---------------- */
 const FX = [SX0, SX1], FY = [SY0, SY1], CA = [[0, AX], [0, AY]];
 box(FX, FY, Z.m1, 'beol', I('Local wiring, metal 1–4', 'Connects the transistors underneath.', nm(Z.m1[1] - Z.m1[0]) + ' tall', 'a'), 1);
 box(FX, FY, Z.m2, 'beol', I('Intermediate wiring, metal 5–8', 'Carries input pulses in from the block strip, and the sum lines: one line per column, shared by the 32 stacks in a line.', nm(Z.m2[1] - Z.m2[0]) + ' tall', 'a'), 2);
-box(FX, FY, Z.m3, 'beol', I('Upper wiring, metal 9–10', 'Signals only. Power for the logic would have to come in from the back of the wafer, because the ion layers cover the front. Under a stack that is being rewritten this level reaches about 145 °C.', nm(Z.m3[1] - Z.m3[0]) + ' tall', 'a'), 3);
+box(FX, FY, Z.m3, 'beol', I('Upper wiring, metal 9–10', 'Signals only. Power for the logic would have to come in from the back of the wafer, because the ion layers cover the front. Under a stack that is being rewritten this level reaches 160 to 210 °C in the three-dimensional heat model.', nm(Z.m3[1] - Z.m3[0]) + ' tall', 'a'), 3);
 box([-0.05, AX + 0.05], [0, AY + 0.05], Z.shield, 'shield', I('Grounded copper shield', 'A Faraday floor: fields from the logic below cannot pull on the ions above. It stops short of the staircases so the contacts can pass.', nm(0.06) + ' tall', 'a'), 4);
-box(...CA, Z.barrier, 'barrier', I('Thermal barrier', 'Porous oxide with air gaps. Lets the cells reach 400 °C for a rewrite while the transistors stay cool. About 0.02 W leaks down through it; three times that leaves along the metal lines.', nm(0.6) + ' tall', 'a'), 5);
-box(...CA, Z.heater, 'heater', I('Tungsten heater', 'On only during a weight reload. The oxide cells move oxygen at 400 °C and are frozen when cool. A stack needs about 0.11 W to stay hot and heats up in microseconds.', nm(0.05) + ' tall', 'a'), 6);
+box(...CA, Z.barrier, 'barrier', I('Thermal barrier', 'Porous oxide with air gaps. Lets the cells reach 400 °C for a rewrite while the transistors stay cool. About 0.02 W leaks down through it; more leaves along the metal lines and down the staircase contacts, 0.075 W in all.', nm(0.6) + ' tall', 'a'), 5);
+box(...CA, Z.heater, 'heater', I('Tungsten heater', 'On only during a weight reload. The oxide cells move oxygen at 400 °C and are frozen when cool. A stack needs about 0.075 W to stay hot and heats up in microseconds. In the three-dimensional heat model one flat heater leaves the cells between 237 and 482 °C, so it has to be redesigned, for example in zones.', nm(0.05) + ' tall', 'a'), 6);
 box(...CA, Z.base, 'sin', I('Nitride floor', 'Bottom of the sealed vault. Keeps oxygen in the cells and out of the logic.', nm(0.03) + ' tall', 'a'), 6.5);
 box(...CA, Z.cap, 'sin', I('Nitride cap', 'Top of the sealed vault. The measured oxide device needs a controlled atmosphere, so the seal matters.', nm(0.06) + ' tall', 'a'), 7 + NL + 0.4);
 
@@ -696,33 +696,33 @@ const t = (k, v, tag) => `<tr><td>${k}</td><td>${v}${tag ? ` <span class="tag ${
 const SPEC = [
   {title:'Die', rows:[
      ['Size', `${DIE_MM[0]} × ${DIE_MM[1]} mm`, 'a'], ['Ion tile blocks', `${NBX} × ${NBY} = ${NBX * NBY}`, 'a'],
-     ['Weights stored', `${(WEIGHTS_DIE / 1e9).toFixed(1)} billion, 16 levels each`, 's'],
+     ['Weights stored', `${(WEIGHTS_DIE / 1e9).toFixed(1)} billion, each written to its own value`, 's'],
      ['Electron tile blocks', `${NEX} × ${NEY} = ${NEX * NEY}`, 'a'], ['Conversation held', '92,160 tokens (11 × 8,192)', 'a'],
-     ['Speed, one conversation', '8,600 tokens/s', 'a'], ['If attention went through a memory link', '≈ 600 tokens/s', 'a'],
-     ['All 11 conversations together', '95,000 tokens/s', 'a'],
-     ['Energy per token', '0.06 mJ weights + 0.05 mJ attention', 'a'], ['Full weight reload', '≈ 2 hours at 200 W of heat', 's'],
+     ['Speed, one conversation', '8,600 tokens/s', 'a'], ['· with the 400 ns read trained models wanted', '4,700 tokens/s', 's'], ['If attention went through a memory link', '≈ 600 tokens/s', 'a'],
+     ['All 11 conversations together', '95,000 tokens/s (52,000 at 400 ns)', 'a'],
+     ['Energy per token, arrays', '0.06 mJ weights + 0.05 mJ attention', 'a'], ['Energy per token, whole chip', '0.2–0.96 mJ (20–91 W), estimated', 'a'], ['Full weight reload', '1.3 h with liquid cooling, 4.5 h with air', 's'], ['Heater', 'must be redesigned: a stack heats unevenly', 's'],
      ['Table stacks', '517 hold exact numbers (90 MB)', 'a'], ['Link ports', '3 short + 1 long, 2 Tbit/s each', 'a']],
-   note:'<b>Two kinds of charge.</b> Ions hold what rarely changes: the weights, written hot and frozen when cool. Electrons hold what changes with every token: the conversation, written in nanoseconds and topped up three times a second. <b>How it scales:</b> add ion blocks for a bigger model, electron blocks for more or longer conversations.'},
+   note:'<b>Two kinds of charge.</b> Ions hold what rarely changes: the weights, written hot and frozen when cool. Electrons hold what changes with every token: the conversation, written in nanoseconds and topped up three times a second. <b>How it scales:</b> add ion blocks for a bigger model, electron blocks for more or longer conversations. <b>Revised after a test on trained models:</b> the model is stored in a rotated form, its first token is held digitally, each output has its own weight scale, and each cell is written to its weight\'s own value instead of one of 16 levels. Small models then run at 1.8 to 2.0 times the exact perplexity with the 400 ns read; one of three fails on the attention bound.'},
   {title:'Block', rows:[
      ['Size', `${BW.toFixed(0)} × ${BD} µm`, 'a'], ['Tile stacks', `${NSX} × ${NSY} = ${NSX * NSY}`, 'a'], ['Weights', `${(WEIGHTS_BLOCK / 1e6).toFixed(0)} million`, 'a'],
      ['Digital strip', `${CORE} µm wide`, 'a'], ['Adder bus', '32 stacks in a line add their currents', 'a'], ['Calibration', '1 gain + offset per result', 's']],
-   note:'<b>The block</b> is the repeating unit. Its digital strip makes the input pulses, applies the activation and passes results on. <b>Modules:</b> the same cells are arranged for different jobs. Matrix tiles multiply. The adder bus adds the tiles\' results as currents before anything is converted. Table stacks hold exact numbers at 3 bits per cell, read one row at a time. <b>Tested and left out:</b> logic gates and adders made of cells work, but the logic underneath is hundreds of times faster; exact sums, residue numbers, paired cells and checksum columns cost more than they return.'},
+   note:'<b>The block</b> is the repeating unit. Its digital strip makes the input pulses, applies the activation and passes results on; the rotation a trained model needs is done in the digital band. <b>Modules:</b> the same cells are arranged for different jobs. Matrix tiles multiply. The adder bus adds the tiles\' results as currents before anything is converted. Table stacks hold exact numbers at 3 bits per cell, read one row at a time. <b>Tested and left out:</b> logic gates and adders made of cells work, but the logic underneath is hundreds of times faster; exact sums, residue numbers, paired cells and checksum columns cost more than they return.'},
   {title:'Tile stack', rows:[
      ['Footprint', `${(SX1 - SX0).toFixed(1)} × ${(SY1 - SY0).toFixed(1)} µm`, 'a'], ['Height above silicon', `${TOP.toFixed(2)} µm`, 'a'],
      ['Cell layers', `${NL}, read one at a time`, 'a'], ['Cells per layer', `${ROWS} × ${COLS}`, 's'], ['Weights', `${(WEIGHTS_STACK / 1e3).toFixed(0)} thousand`, 'a'],
      ['Circuits underneath', 'fill 91% of the footprint', 'a'], ['Converters', '16 per 32 stacks, 150 µm² each', 'a'],
-     ['Reference columns', '8, averaged', 's'], ['Time per read', '270 ns', 'a'],
-     ['Error of one result', '≈ 8% of its typical size', 's'], ['Signal lost in the wires', '1.9% (worst column 2.5%)', 's']],
-   note:'<b>Why 8 layers can share one set of circuits:</b> a network runs its layers one after another, so matrices that are never needed at the same moment go on different layers of the same stack. <b>Adder bus:</b> the 32 stacks that feed one result put their column currents on shared sum lines, so one conversion replaces 32. Converters of about today\'s size now fit; before, they had to be 100 times smaller. <b>Reference columns:</b> eight are averaged, because one alone added as much noise and error as the column it is subtracted from. <b>What is left:</b> each result is off by about 8% of its typical size, from thermal noise and cell error.'},
+     ['Reference columns', '8, averaged', 's'], ['Time per read', '270 ns (570 ns with the longer read)', 'a'],
+     ['Error of one result', '7–9% of its typical size', 's'], ['Signal lost in the wires', '1.9% (worst column 2.5%)', 's']],
+   note:'<b>Why 8 layers can share one set of circuits:</b> a network runs its layers one after another, so matrices that are never needed at the same moment go on different layers of the same stack. <b>Adder bus:</b> the 32 stacks that feed one result put their column currents on shared sum lines, so one conversion replaces 32. Converters of about today\'s size now fit; before, they had to be 100 times smaller. <b>Reference columns:</b> eight are averaged, because one alone added as much noise and error as the column it is subtracted from. <b>What is left:</b> each result is off by 7 to 9% of its typical size, from thermal noise and cell error: 9% with the 100 ns read, 7% with the 400 ns read. Slow noise in the cell, not yet measured, could add to this.'},
   {title:'Layers', rows:[
      ['Cell layer height', '200 nm', 'a'], ['Staircase step', '200 nm per layer', 'a'], ['Thermal barrier', '600 nm', 'a'],
-     ['Rewrite temperature', '400 °C', 'p'], ['Heat to keep a stack hot', '0.11 W', 'a'], ['Logic wiring below it', 'reaches ≈ 145 °C', 'a'],
-     ['Hold time when cool', 'years (extrapolated)', 'p']],
-   note:'<b>The vault:</b> nitride above, below and between the layers keeps oxygen in. The copper shield stops fields from the logic reaching the ions. Each layer\'s lines reach further out than the layer below, so every contact drops straight down.'},
+     ['Rewrite temperature', '400 °C', 'p'], ['Heat to keep a stack hot', '0.075 W', 's'], ['Logic wiring below it', 'reaches 160–210 °C', 's'],
+     ['Cells of one hot stack', '237–482 °C, not an even 400 °C', 's'], ['Transistors below it', '≈ 100 °C', 's'], ['Hold time when cool', 'not known', '']],
+   note:'<b>The vault:</b> nitride above, below and between the layers keeps oxygen in. The copper shield stops fields from the logic reaching the ions. Each layer\'s lines reach further out than the layer below, so every contact drops straight down. <b>Heat:</b> these figures come from a three-dimensional conduction model. The metal lines carry heat out to the staircases, so the edges of a hot stack run cool and its middle runs hot; the coolest cell writes about 400 times slower than intended.'},
   {title:'Cell', rows:[
      ['Pitch', '60 nm', 'a'], ['Channel pillar', '16 nm across, 60 nm tall', 'a'], ['Around it', '5 nm electrolyte, 4 nm reservoir, 4 nm tunnel barrier', 'a'],
-     ['Materials', 'TaOx on zirconia', 'p'], ['Movable oxygen sites', '≈ 12,000', 'a'], ['Levels', '16, spaced 7× the counting noise', 's'],
-     ['Conductance', '2.5–100 nS', 'a'], ['Write', '≈ 4.6 V on the gate at 400 °C', 'a'], ['Write step', '0.8 ms', 'p'], ['Read', '0.2 V for 100 ns', 'a']],
+     ['Materials', 'TaOx on zirconia', 'p'], ['Movable oxygen sites', '≈ 12,000', 'a'], ['Stored value', 'the weight\'s own value, in write steps of 1% of range', 's'], ['Counting noise', '0.9% of range (16 levels would sit 7× that apart)', 's'],
+     ['Conductance', '2.5–100 nS', 'a'], ['Write', '≈ 4.6 V on the gate at 400 °C', 'a'], ['Write step', '0.8 ms', 'p'], ['Read', '0.2 V for 100 ns (400 ns option)', 'a']],
    note:'<b>Nobody has built this cell.</b> The materials and how they behave come from a much larger flat device. The pillar shape, the separate reservoir ring and the tunnel barrier are my design. Untick materials under Show to peel a cell apart.'}];
 const SPEC_E = [null,
   {title:'Electron block', rows:[
@@ -738,7 +738,7 @@ const SPEC_E = [null,
      ['Per model layer', '8 queries in a row, 370 ns', 'a'],
      ['Find one token among 8,192', '100% right (software 100%)', 's'], ['Same, with 8 near-copies', '96% right (software 99%)', 's'],
      ['Majority among ≈ 1,000 tokens', '96% right (software 97%)', 's'], ['That task, scores not bounded', '48% right (software 97%)', 's']],
-   note:'<b>Attention in three moves.</b> 1: query pulses on the key columns charge and then discharge each token row\'s capacitor; what is left is its score. 2: a falling ramp switches each token on for a time that grows exponentially with its score. 3: every value column collects current from the tokens that are on; a reference column collects the total, and the ratio is the answer. <b>What the model must do:</b> keep its scores within a fixed range (16 nats here), a known method called query-key normalisation. The chip then reads a score to about 0.2 nats, which every test task tolerates. A model whose scores grow freely fails when it has to weigh a thousand tokens evenly.'},
+   note:'<b>Attention in three moves.</b> 1: query pulses on the key columns charge and then discharge each token row\'s capacitor; what is left is its score. 2: a falling ramp switches each token on for a time that grows exponentially with its score. 3: every value column collects current from the tokens that are on; a reference column collects the total, and the ratio is the answer. <b>What the model must do:</b> keep its scores within a fixed range (16 nats here), a known method called query-key normalisation. The chip then reads a score to about 0.2 nats, which every test task tolerates. A model whose scores grow freely fails when it has to weigh a thousand tokens evenly. <b>Tested on trained models:</b> of three small models run without retraining, two keep their scores inside this range and one does not, and that one fails.'},
   {title:'Electron layers', rows:[
      ['Cell layer height', '285 nm', 'a'], ['Staircase step', '200 nm per layer', 'a'], ['Under the cells', 'no heater, no thermal barrier', 'a'],
      ['Written at', 'operating temperature, under 10 ns', 'p'], ['Supply sag at the far end of a line', '7–11 mV', 'a'],
@@ -758,7 +758,7 @@ const SPEC_SYS = {title:'System: six chips, one model', rows:[
      ['All 41 conversations together', '181,000 tokens/s at 59 W', 'a'], ['Energy per token', '0.33 mJ', 'a'],
      ['1 trillion weights', '15 chips, 5,300 tokens/s', 'a'], ['10 trillion weights', '140 chips, 1,700 tokens/s', 'a'],
      ['One slab of uncut wafer', '468 chips, 33 trillion weights', 'a']],
-   note:'<b>The rule:</b> cut the model only between layers, where it is a single list of numbers per token. Weights, column currents and conversation memory never leave a chip, so every chip calibrates itself and any chip can take any layers. <b>The layout:</b> two rows face each other, so every hop is under a millimetre and the last chip sits beside the first. <b>What sets the speed:</b> depth. A wider model needs more chips but no more time per layer, up to a width of about 35,000; beyond that a chip needs extra reads. <b>Not tested:</b> a trained model at this depth. In a stack of random layers the error grows slowly with depth: 14% of the stream at 80 layers, 16% at 126, 19% at 320.'};
+   note:'<b>The rule:</b> cut the model only between layers, where it is a single list of numbers per token. Weights, column currents and conversation memory never leave a chip, so every chip calibrates itself and any chip can take any layers. <b>The layout:</b> two rows face each other, so every hop is under a millimetre and the last chip sits beside the first. <b>What sets the speed:</b> depth. A wider model needs more chips but no more time per layer, up to a width of about 35,000; beyond that a chip needs extra reads. <b>Not tested:</b> a trained model at this depth. These figures are for the first design and the 100 ns read. In a stack of random layers the error grows slowly with depth: 14% of the stream at 80 layers, 16% at 126, 19% at 320.'};
 let shown = '';
 function showSpec(l) {
   const sys = l === 's', e = !sys && l > 0 && inE(), id = l + (e ? 'e' : '');

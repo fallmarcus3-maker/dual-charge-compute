@@ -1,0 +1,242 @@
+{
+ "tokens_per_s": 94728.63033545078,
+ "tokens_per_s_one_conversation": 8611.693666859162,
+ "conversations": 11,
+ "inputs_per_token": 4268032,
+ "digital_operations_per_token": {
+  "calibrate_each_converted_result": 28649728,
+  "normalise": 2637824,
+  "add_to_list": 1310720,
+  "activation_and_gate": 11468800,
+  "rotate_positions": 1474560,
+  "pick_next_word": 384768,
+  "rotate_feed_forward_hidden_values": 8601600.0,
+  "score_and_mix_in_the_first_token": 1310720
+ },
+ "analog_mj_per_token": 0.10128504602623999,
+ "rows": [
+  {
+   "name": "Ion arrays: cells, column buffers, sum amplifiers, converters",
+   "mj_per_token": {
+    "low": 0.05567864602623999,
+    "mid": 0.05567864602623999,
+    "high": 0.05567864602623999
+   },
+   "watts": {
+    "low": 5.274361876998103,
+    "mid": 5.274361876998103,
+    "high": 5.274361876998103
+   },
+   "basis": "architecture.py (already counted)"
+  },
+  {
+   "name": "Conversation band: rows and converters",
+   "mj_per_token": {
+    "low": 0.0456064,
+    "mid": 0.0456064,
+    "high": 0.0456064
+   },
+   "watts": {
+    "low": 4.320231806530702,
+    "mid": 4.320231806530702,
+    "high": 4.320231806530702
+   },
+   "basis": "architecture.py (already counted)"
+  },
+  {
+   "name": "Input drivers: pulse makers, input wires, row buffers",
+   "mj_per_token": {
+    "low": 0.0008939083661312,
+    "mid": 0.0015755974541312,
+    "high": 0.0041535707021312
+   },
+   "watts": {
+    "low": 0.08467871516900924,
+    "mid": 0.14925418878987184,
+    "high": 0.39346206361434527
+   },
+   "basis": "[assumed] 4.3 million inputs per token at 20-200 fJ each to make a pulse; 5,426 m of wire at 0.2 fF/um and 0.7 V; 277 million row buffers at 1-10 fJ"
+  },
+  {
+   "name": "Digital arithmetic, control and clock",
+   "mj_per_token": {
+    "low": 0.07817420800000001,
+    "mid": 0.19543552000000003,
+    "high": 0.58630656
+   },
+   "watts": {
+    "low": 7.40533565139864,
+    "mid": 18.5133391284966,
+    "high": 55.5400173854898
+   },
+   "basis": "[paper] 56 million 16-bit operations per token at 0.35 pJ (7 nm, from Jouppi 2021) = 0.020 mJ bare; times 4, 10, 30 for registers, control and clock (arithmetic was 3-9% of chip power and the clock 33-45% in Eyeriss; a whole layer cost 3-9 times the array-plus-converter energy in Le Gallo 2023)"
+  },
+  {
+   "name": "Moving numbers between blocks and to the conversation band",
+   "mj_per_token": {
+    "low": 0.004492006399999999,
+    "mid": 0.008984012799999998,
+    "high": 0.026952038399999996
+   },
+   "watts": {
+    "low": 0.42552161373007896,
+    "mid": 0.8510432274601579,
+    "high": 2.553129682380474
+   },
+   "basis": "[assumed] 92 million bits moved one millimetre per token, at 0.10 pJ per bit per mm; half and three times that as the range"
+  },
+  {
+   "name": "Static draw: leakage and circuits that are always on",
+   "mj_per_token": {
+    "low": 0.006165711527040001,
+    "mid": 0.019495130811670595,
+    "high": 0.05621870707030589
+   },
+   "watts": {
+    "low": 0.5840694080000001,
+    "mid": 1.8467470400000003,
+    "high": 5.32552112
+   },
+   "basis": "[assumed] 21 mm2 of digital band and strips at 0.02-0.14 W/mm2, 77 mm2 of switches and buffers under the stacks at 0.002-0.03 W/mm2. The high end is the idle draw of a 7 nm accelerator, 55 W over under 400 mm2 (Jouppi 2021), which includes its clocks"
+  },
+  {
+   "name": "Refreshing the conversations from outside memory",
+   "mj_per_token": {
+    "low": 0.010205079617907849,
+    "mid": 0.01855532270313624,
+    "high": 0.05103003634043367
+   },
+   "watts": {
+    "low": 0.9667132146686359,
+    "mid": 1.7577203051003902,
+    "high": 4.834005448497561
+   },
+   "basis": "[paper] 27.5 GB/s for 11 conversations of 8,192 tokens; 3.9 pJ/bit for a whole access to stacked memory (O'Connor 2017) to 20 pJ/bit for board memory links (Jouppi 2021), plus 0.5-2 pJ/bit to receive. Rewriting the cells themselves (4.4e+10 writes per second at 2-20 fJ) adds under a milliwatt"
+  },
+  {
+   "name": "References, clock source, links to other chips",
+   "mj_per_token": {
+    "low": 0.0021112941176470593,
+    "mid": 0.005278235294117648,
+    "high": 0.010556470588235296
+   },
+   "watts": {
+    "low": 0.2,
+    "mid": 0.5,
+    "high": 1.0
+   },
+   "basis": "[assumed]"
+  },
+  {
+   "name": "Loss in power delivery",
+   "mj_per_token": {
+    "low": 0.010166362702748306,
+    "mid": 0.03506088650892957,
+    "high": 0.1254753643691019
+   },
+   "watts": {
+    "low": 0.9630456143247585,
+    "mid": 3.321269757337583,
+    "high": 11.886109407526646
+   },
+   "basis": "[assumed] 5-15% of everything above"
+  }
+ ],
+ "total_w": {
+  "low": 20.22395790081993,
+  "mid": 36.53396733071341,
+  "high": 91.12683879103763
+ },
+ "total_mj_per_token": {
+  "low": 0.21349361675771442,
+  "mid": 0.38566975159822525,
+  "high": 0.961977793496448
+ },
+ "analog_share_pct": {
+  "low": 47.44172100526286,
+  "mid": 26.26211819996569,
+  "high": 10.528834107293141
+ },
+ "longer_read": {
+  "200 ns": {
+   "thermal_error_times": 0.7071067811865476,
+   "tokens_per_s": 74263.52032914227,
+   "tokens_per_s_one_conversation": 6751.229120831115,
+   "analog_mj_per_token": 0.14051436085247998,
+   "total_mj_per_token": {
+    "low": 0.26003224242723605,
+    "mid": 0.44195629341141046,
+    "high": 1.044425194430325
+   },
+   "total_w": {
+    "low": 19.310909721727494,
+    "mid": 32.821230180350646,
+    "high": 77.5626916588448
+   }
+  },
+  "400 ns": {
+   "thermal_error_times": 0.5,
+   "tokens_per_s": 51857.15157263051,
+   "tokens_per_s_one_conversation": 4714.286506602773,
+   "analog_mj_per_token": 0.21897299050495994,
+   "total_mj_per_token": {
+    "low": 0.3531094937662793,
+    "mid": 0.554529377037781,
+    "high": 1.2093199962980787
+   },
+   "total_w": {
+    "low": 18.311252539972774,
+    "mid": 28.75631395652458,
+    "high": 62.711890347842434
+   }
+  }
+ },
+ "reload": {
+  "joules": 909959.750359678,
+  "heater_source": "3D model",
+  "average_w": {
+   "monthly": 0.35106471850296217,
+   "weekly": 1.5045630792984093,
+   "daily": 10.531941555088865
+  }
+ },
+ "comparison": {
+  "this_design_analog_only_mj": 0.10128504602623999,
+  "this_design_whole_chip_mj": {
+   "low": 0.21349361675771442,
+   "mid": 0.38566975159822525,
+   "high": 0.961977793496448
+  },
+  "digital_arithmetic_only_45nm_mj": 16.29940088832,
+  "digital_arithmetic_only_7nm_mj": 5.4567559495680005,
+  "measured_gpu_server_mj": {
+   "model_of_32_billion_weights_on_one_current_gpu": [
+    151,
+    209
+   ],
+   "model_of_65_billion_weights_on_older_gpus": [
+    3000,
+    4000
+   ]
+  },
+  "ratios": {
+   "analog_only_vs_45nm_arithmetic": 160.92603526188165,
+   "analog_only_vs_7nm_arithmetic": 53.87523789202125,
+   "whole_chip_vs_7nm_arithmetic": {
+    "low": 25.559340051654377,
+    "mid": 14.148778655715324,
+    "high": 5.672434422560451
+   },
+   "whole_chip_vs_measured_32b_server": {
+    "low": 707.281099515795,
+    "mid": 391.5266866904966,
+    "high": 156.96828037076466
+   },
+   "whole_chip_400ns_vs_7nm_arithmetic": {
+    "low": 15.453438794199593,
+    "mid": 9.840337005619492,
+    "high": 4.51225148535706
+   }
+  }
+ }
+}

@@ -1,3 +1,5 @@
 # Tested with Python 3.14, numpy 2.5.5 and scipy 1.18.1. Older versions probably work but were not tried.
 numpy>=2.0
 scipy>=1.13
+# llm_test.py alone also needs torch and transformers (tested with torch 2.16.0 for CPU and transformers 5.27.1),
+# three small open models and a test text. The README says where they go. Nothing else needs them.

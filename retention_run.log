@@ -1,0 +1,36 @@
+Single barrier (what the paper assumes): years to lose half a level at 85 C
+   0.38 eV:       318 x slower than at 400 C ->         0.28 years
+   0.60 eV:  8.93e+03 x slower than at 400 C ->         7.74 years
+   0.80 eV:  1.85e+05 x slower than at 400 C ->       160.57 years
+   1.00 eV:  3.85e+06 x slower than at 400 C ->     3,331.74 years
+   1.10 eV:  1.75e+07 x slower than at 400 C ->    15,176.82 years
+   1.20 eV:  7.98e+07 x slower than at 400 C ->    69,133.76 years
+   barrier needed for 10 years: 0.62 eV
+
+A. A second leak with a lower barrier, hidden under the measured loss at 400 C
+   low path 0.38 eV: 1e-06 of the 400 C loss -> 14,384.1 y, 0.0001 of the 400 C loss -> 2,330.8 y, 0.01 of the 400 C loss -> 27.5 y, 0.1 of the 400 C loss -> 2.8 y;  10 years needs its share below 2.8e-02
+   low path 0.60 eV: 1e-06 of the 400 C loss -> 15,147.1 y, 0.0001 of the 400 C loss -> 12,689.3 y, 0.01 of the 400 C loss -> 736.6 y, 0.1 of the 400 C loss -> 77.0 y;  10 years needs its share below 7.7e-01
+   low path 0.80 eV: 1e-06 of the 400 C loss -> 15,175.4 y, 0.0001 of the 400 C loss -> 15,036.2 y, 0.01 of the 400 C loss -> 7,842.5 y, 0.1 of the 400 C loss -> 1,466.1 y;  10 years needs its share below 1.0e+00
+   (0.38 eV was fitted to the drift of a tantalum-oxide resistive memory of another kind between 30 and 150 C, Lin 2017;
+    0.4-1.1 eV is reported for mixed oxygen-ion and proton conduction in porous zirconia films above 120 C, Scherrer 2013, abstract only)
+
+B. Is the measured loss thermally activated at all?
+   a 1.1 eV process runs 77 x faster at 600 C than at 400 C: the 10% lost in 24 h at 400 C would be 100% at 600 C
+   the same paper reports 12% at 600 C. Read as one activated process, the two points give 0.05 eV, and 0.7 days at 85 C.
+   So the measured loss is not the 1.1 eV process. Taken literally (a loss that barely depends on temperature) it would be fatal at 85 C,
+   but other cells contradict that reading: under 1% lost in two months (Gross 2025, abstract only), states steady for 24 h at 200 C (Kim 2023).
+   Kim 2023 project 15 to 35 years at 85 C for their tungsten-oxide cell, as a lower bound, by scaling with the 1.1-1.2 eV of its gate current:
+   the same kind of extrapolation as ours, made by people who built the cell, and equally untested at 85 C.
+   More likely it is a one-off settling after the write, or oxygen exchanged with the gas around the device.
+   Either way its rate cannot be scaled to 85 C with any barrier, in either direction.
+
+C. If the level is held by phase separation (the authors' own explanation)
+   The pillar is 16 nm across: 4 boundary widths, if the boundary is 4 nm wide as in the battery material the theory was written for.
+   That theory (Burch 2009) has the tendency to separate shrink as a particle nears the boundary width, and survive above about 2.5 widths.
+   So the pillar separates if the boundary in tantalum oxide is narrower than 6.4 nm. That width has not been measured.
+   The measured channel had 4.4e+09 times the area of this pillar. The smallest devices with retention data for this oxide are 20 um across (Lee 2026).
+   Inside the gap there is no driving force, so holding does not depend on a barrier at all: better than 15,000 years, in principle.
+   Outside it the cell is a solid solution and relaxes like the titanium-oxide cell quoted by Kim 2023: about a day at 25 C, 100 s at 70 C.
+   That cell's two points give 1.32 eV and about 15 s at 85 C: useless as weight storage.
+
+The 15,000 years illustrates one assumption; it is not a prediction. The published mechanism does not license it, the measured point it starts from does not behave as a 1.1 eV process, and at 16 nm the outcome ranges from seconds (if the phases stop separating) to effectively forever (if they still do). What the arithmetic does support: ten years at 85 C needs a barrier of 0.62 eV or more, and survives a hidden 0.38 eV leak only if that leak is under 3% of the loss seen at 400 C. Ten years at 85 C is plausible and undemonstrated.

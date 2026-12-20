@@ -6,6 +6,11 @@ Every number the 3D model shows is computed here. Each input is marked
   [assumed] my design choice or estimate
 Run:  .venv/bin/python architecture.py        (writes architecture.json)
       .venv/bin/python architecture.py --no-wires   (skips the 256 x 258 wire solve)
+
+Two designs are in this file. Everything down to "the revised chip" is the first design, kept as it was so that
+the scripts that tested it still reproduce. revised() then applies what the trained-model test (llm_test.py) kept,
+and heat3d() reports the three-dimensional heat model (thermal3d.py) in place of the one-dimensional heat().
+Both read the result files of those scripts when they are present; run thermal3d.py and llm_test.py first for the full output.
 """
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -63,6 +68,24 @@ PROGRAM_S    = 45.0 / 4    # [sim] chip.py: 45 s to write and verify 4 tiles, on
 HEAT_BUDGET  = 200.0       # [assumed] W the package can remove during a reload
 MODEL        = dict(layers=80, hidden=8192, heads=64, kv_heads=8, head_dim=128, mlp=28672, vocab=128256)   # [paper] published configuration of Llama 3 70B
 MODEL_STAGES = MODEL["layers"] * 4         # [assumed] 4 matrix reads in sequence per layer
+
+# ---------------------------------------------------------------- the revised chip (tested in llm_test.py)
+# Trained language models did not survive the first design: its ranges assumed bell-curve values, and trained models
+# carry a few values thousands of times larger (CORRECTIONS.md, 2026-12-19). These are the changes that test kept:
+#   1. the model is stored in a rotated form, so no value is outsized. Most of the rotation folds into the stored weights.
+#      The part inside each feed-forward block needs a digital transform on every token (sized below).
+#   2. the first token of a conversation carries the largest values and is held digitally, not in the arrays.
+#   3. one weight scale per output line, not per matrix. It folds into the gain already kept for each result.
+#   4. each cell is written to its weight's own value, not to the nearest of LEVELS. The write already moves in small steps.
+#   5. ranges come from sample text, not from a bell curve. A read four times longer is an option that halves thermal noise.
+REV_X_RMS    = 0.25        # [sim] llm_test.py, tuned on held-out text: the input range is 4 x a typical input (first design: 3.3 x)
+REV_W_CLIP   = 2.5         # [sim] same tuning: weights clipped at 2.5 standard deviations of their own output line
+READ_LONG    = 400e-9      # [sim] the longer read llm_test.py tried
+WRITE_STEP   = 0.01        # [paper] one write pulse moves a cell about 1% of its range (as in chip.py); the write stops within half a step
+ERR_WIRES, ERR_CONVERTER = 1.5, 1.2        # [sim] modules.py and llm_test.py: percent of a typical result
+ROT_STAGE_S  = 0.25e-9     # [assumed] one stage of add-and-subtract with its register
+ROT_ADDER_UM2 = 4.0        # [assumed] a 16-bit add-and-subtract with register and steering: about 1,150 transistors at 300 per um2
+FIRST_BITS   = 16          # [assumed] the first token's keys and values are kept as plain digital numbers
 
 # ---------------------------------------------------------------- conversation memory: electron tiles (see context.py)
 E_PX, E_PY   = 120 * nm, 60 * nm           # [assumed] cell: a read pillar and a write pillar side by side
@@ -187,15 +210,16 @@ def results_per_token():
     return M["layers"] * (3 * M["hidden"] + 2 * kv + 2 * M["mlp"]) + M["vocab"] + M["hidden"]
 
 
-def speed(g):
-    per_read = T_READ + math.ceil((ROWS + 2) / CONVERTERS) * T_ADC      # one bank converts its group's 256 totals, the reference and the calibration line
+def speed(g, t_read=None):
+    t_read = T_READ if t_read is None else t_read                       # read at call time: power.py changes T_READ to try a longer read
+    per_read = t_read + math.ceil((ROWS + 2) / CONVERTERS) * T_ADC      # one bank converts its group's 256 totals, the reference and the calibration line
     per_token = MODEL_STAGES * per_read
     conv_before = g["tile_layers"] * (ROWS + 2)                          # every column of every tile, as first designed (258 columns)
     conv = results_per_token()
     e_conv, e_amp = conv * E_ADC, conv * E_BUS_AMP
-    e_buf = g["tile_layers"] * COLS * I_BUFFER * V_BUFFER * T_READ
+    e_buf = g["tile_layers"] * COLS * I_BUFFER * V_BUFFER * t_read
     g_avg = (G_TOP / SPAN + G_TOP) / 2
-    e_cells = g["weights_die"] * V_READ**2 * g_avg * T_READ / 3          # mean square input of 1/3
+    e_cells = g["weights_die"] * V_READ**2 * g_avg * t_read / 3          # mean square input of 1/3
     analog = e_conv + e_amp + e_buf + e_cells
     streams = MODEL_STAGES // LAYERS                                     # tokens in flight before one stack is asked for two reads at once
     return dict(read_ns=per_read * 1e9, reads_in_sequence=MODEL_STAGES, token_us=per_token * 1e6, tokens_per_s_one_stream=1 / per_token,
@@ -235,6 +259,91 @@ def heat(g):
                 logic_wiring_top_c=wiring_top_c, warmup_us=cap * dT / total * 1e6, warmup_uj=cap * dT * 1e6,
                 program_s_per_layer=PROGRAM_S, hot_s_per_stack=hot_s, stacks_hot_at_once=HEAT_BUDGET / total,
                 reload_mj=energy / 1e6, reload_hours_at_budget=energy / HEAT_BUDGET / 3600, heat_budget_w=HEAT_BUDGET)
+
+
+def heat3d():
+    """The three-dimensional conduction model (thermal3d.py), where it has been run. It replaces the figures of heat(),
+    which took a hot stack to be evenly hot and its neighbours to stay cool."""
+    if not os.path.exists("thermal3d_results.json"): return None
+    t = json.load(open("thermal3d_results.json")); cases = t["cases"]; c0, die = cases[0], t["die"]; hc = c0["hot_cells_c"]
+    top = [max(c["wiring_top_c"]["under_cells_max"], c["wiring_top_c"]["under_staircases_max"]) for c in cases]
+    return dict(per_hot_stack_w=c0["heater_w"], stacks_hot_at_once=c0["stacks_hot_at_once_at_200w"], heat_budget_w=HEAT_BUDGET,
+                reload_hours_at_budget=c0["reload_hours"], w_per_cm2_over_ion_area=die["w_per_cm2_over_ion_area"],
+                reload_hours_if_air_cooled=die["reload_hours_if_held_to_100_w_per_cm2"],
+                hot_cells_c=[hc["coolest"], hc["hottest"]], share_of_cells_within_25c_pct=hc["share_within_25c_of_400"] * 100,
+                coolest_cell_writes_times_slower=hc["coolest_cell_writes_times_slower"],
+                logic_wiring_top_c=[c0["wiring_top_c"]["under_cells_max"], max(top)],                 # as designed; the worst of the cases tried
+                transistors_under_hot_stack_c=c0["silicon_top_c"]["under_hot_stack_max"],
+                neighbour_cells_hottest_c=max(v["hottest"] for v in c0["neighbour_cells_c"].values()),
+                copper_under_staircase_mpa=c0["stress"]["copper_stress_if_held_mpa"],
+                cases_tried=len(cases), one_flat_heater_writes_evenly=False)
+
+
+def revised(g, c):
+    """The chip after the trained-model test: what each kept change costs in error, speed, area and writing.
+    The error figures are the same formulas as wires() and modules.py, so the two designs can be set side by side;
+    what a trained model makes of them is measured in llm_test.py and copied in below when its results are present."""
+    M = MODEL; g_lo, g_hi = G_TOP / SPAN, G_TOP; g_avg = (g_lo + g_hi) / 2
+    refs = math.sqrt(1 + 1 / REFS)                                        # a column is read against the average of the reference columns
+
+    def error(x_rms, w_clip, t_read, levels, placing=True):
+        noise = math.sqrt(4 * KB * (T_OP + 273.15) * ROWS * g_avg / (2 * t_read))
+        typical = math.sqrt(ROWS) * V_READ * x_rms * (g_hi - g_lo) / (2 * w_clip)
+        parts = dict(thermal_pct=noise * refs / typical * 100, stored_pct=c["count_noise_pct"] * 2 * w_clip * refs,
+                     rounding_pct=100 / (levels - 1) / math.sqrt(12) * 2 * w_clip if levels else 0.0,
+                     write_placing_pct=WRITE_STEP / math.sqrt(12) * 2 * w_clip * 100 if placing else 0.0,   # the write stops within half a step of its target
+                     wires_pct=ERR_WIRES, converter_pct=ERR_CONVERTER)
+        return dict(parts, total_pct=math.sqrt(sum(v * v for v in parts.values())))
+
+    # --- the rotation inside each feed-forward block: a fast transform made of additions, done digitally for every token
+    stages = math.ceil(math.log2(M["mlp"])); t_rot = stages * ROT_STAGE_S
+    units = M["layers"] // LAYERS                                         # the layers that share a stack never need the transform at the same moment
+    band_mm2 = (BLOCKS_X * g["block_um"][0] * um) * DIGITAL_BAND / 1e-6
+    rot = dict(values_per_layer=M["mlp"], stages=stages, additions_per_token=M["layers"] * M["mlp"] * stages,
+               delay_ns_per_layer=t_rot * 1e9, units=units, adders_per_unit=M["mlp"],
+               mm2=units * M["mlp"] * ROT_ADDER_UM2 / 1e6, share_of_digital_band_pct=units * M["mlp"] * ROT_ADDER_UM2 / 1e6 / band_mm2 * 100,
+               note="a sizing, not a design: one stage of adders used once per stage of the transform")
+    # --- the first token: held as digital numbers, scored and mixed in digitally on every query
+    kv = M["layers"] * 2 * M["kv_heads"] * M["head_dim"]
+    first = dict(numbers_held=kv, megabytes=kv * FIRST_BITS / 8e6, multiply_adds_per_token=M["layers"] * M["heads"] * 2 * M["head_dim"],
+                 note="a constant table if every conversation opens with the same start token; otherwise the host must compute it once per conversation")
+    # --- writing a cell to its own value
+    write = dict(step_pct_of_range=WRITE_STEP * 100, placing_error_pct_of_range=WRITE_STEP / math.sqrt(12) * 100,
+                 counting_scatter_pct_of_range=c["count_noise_pct"], program_s_per_layer=PROGRAM_S,
+                 note="the write-and-check loop and its time are those of the first design; only the targets change")
+    # --- error, speed and energy for each read time
+    reads = {}
+    for t in (T_READ, READ_LONG):
+        sp = speed(g, t); el = electron(g, sp)
+        tok = el["speed"]["token_us"] * 1e-6 + M["layers"] * t_rot
+        n = el["speed"]["streams_by_memory"]
+        reads[f"{t * 1e9:.0f} ns"] = dict(
+            read_ns=sp["read_ns"], layer_ns=tok / M["layers"] * 1e9, token_us=tok * 1e6,
+            tokens_per_s_one_stream=1 / tok, conversations=n, tokens_per_s_all_streams=n / tok,
+            tokens_per_s_first_design=el["speed"]["tokens_per_s_one_stream"],
+            analog_mj_per_token=sp["analog_mj_per_token"] + el["energy"]["total_uj"] / 1e3,
+            error_16_levels=error(REV_X_RMS, REV_W_CLIP, t, LEVELS), error_own_value=error(REV_X_RMS, REV_W_CLIP, t, None))
+    base = reads[f"{T_READ * 1e9:.0f} ns"]; longer = reads[f"{READ_LONG * 1e9:.0f} ns"]
+    out = dict(changes=["model stored in a rotated form", "first token held digitally", "one weight scale per output line",
+                        "cells written to the weight's own value", "ranges set from sample text"],
+               input_range_times_typical=1 / REV_X_RMS, input_range_times_typical_first_design=1 / X_RMS,
+               error_first_design_as_published=error(X_RMS, W_CLIP, T_READ, None, placing=False),
+               error_first_design_with_rounding=error(X_RMS, W_CLIP, T_READ, LEVELS),
+               reads=reads, speed_lost_to_rotation_pct=(1 - base["tokens_per_s_one_stream"] / base["tokens_per_s_first_design"]) * 100,
+               speed_lost_to_longer_read_pct=(1 - longer["tokens_per_s_one_stream"] / base["tokens_per_s_one_stream"]) * 100,
+               rotation=rot, first_token=first, write=write)
+    # --- what three small trained models made of it (perplexity as a multiple of the exact model)
+    if os.path.exists("llm_results.json"):
+        L = json.load(open("llm_results.json"))
+        rows = [("first design, with its noise", "chip as designed"),
+                ("revised, 16 levels, 100 ns read", "revised chip: rotated layout, first token exact, ranges tuned, 16 levels"),
+                ("revised, 16 levels, 400 ns read", "revised chip, 400 ns read"),
+                ("revised, own value, 100 ns read", "revised chip, cells written to analog targets"),
+                ("revised, own value, 400 ns read", "revised chip, analog targets, 400 ns read"),
+                ("whole chip with the conversation band, 16 levels, 100 ns", "everything: revised chip, attention as the chip reads it, 8-bit list"),
+                ("whole chip with the conversation band, own value, 400 ns", "everything, analog targets and a 400 ns read")]
+        out["measured_perplexity_times_exact"] = {name: {m: L[m]["results"][key]["times_exact"] for m in L if key in L[m]["results"]} for name, key in rows}
+    return out
 
 
 def tunnel_current(thick, barrier_ev, m_rel, volts, area):
@@ -465,18 +574,28 @@ def main():
         old = json.load(open("architecture.json")).get("wires", {})
         w.update({k: old[k] for k in ("solved_loss_pct", "worst_column_loss_pct") if k in old})
     out = dict(geometry=g, cell=c, wires=w, speed=sp, heat=heat(g), isolation=isolation(c),
-               budget=budget(g), modules=modules(g, sp), compare=compare(g), context=context(g, sp), electron=electron(g, sp))
+               budget=budget(g), modules=modules(g, sp), compare=compare(g), context=context(g, sp), electron=electron(g, sp),
+               revised=revised(g, c))
+    h3 = heat3d()
+    if h3: out["heat3d"] = h3
     json.dump(out, open("architecture.json", "w"), indent=1)
 
     def p(title, d, keys=None):
         print(f"\n{title}")
         for k, v in d.items():
             if keys and k not in keys: continue
-            if isinstance(v, float): v = f"{v:,.4g}"
+            if isinstance(v, bool): v = "yes" if v else "no"
+            elif isinstance(v, float): v = f"{v:,.4g}"
             elif isinstance(v, int): v = f"{v:,}"
             elif isinstance(v, list) and v and isinstance(v[0], float): v = " x ".join(f"{x:.4g}" for x in v)
             if not isinstance(v, (dict, list)): print(f"  {k:38s} {v}")
-    p("Geometry", g); p("Cell", c); p("Wires", out["wires"]); p("Speed and energy", out["speed"]); p("Heat and reload", out["heat"])
+    p("Geometry", g); p("Cell", c); p("Wires", out["wires"]); p("Speed and energy", out["speed"])
+    p("Heat and reload, one-dimensional estimate (superseded by the three-dimensional model below)", out["heat"])
+    if h3:
+        p("Heat and reload, three-dimensional model (thermal3d.py)", h3)
+        print(f"  cells of one hot stack: {h3['hot_cells_c'][0]:.0f} to {h3['hot_cells_c'][1]:.0f} C;  logic wiring top: {h3['logic_wiring_top_c'][0]:.0f} C as designed, "
+              f"{h3['logic_wiring_top_c'][1]:.0f} C in the worst case tried")
+    else: print("\nHeat, three-dimensional model: run thermal3d.py, then this script again")
     iso = out["isolation"]; p("Isolation", iso)
     print("  electrolyte thickness -> seconds for a hot cell to drift half a level:", {k: f"{v:.3g}" for k, v in iso["electrolyte_seconds_to_half_level"].items()})
     b = out["budget"]; print("\nCircuits under one stack")
@@ -499,6 +618,30 @@ def main():
     b = e["budget"]; print("\nCircuits under one electron stack")
     for r in b["items"]: print(f"  {r['name']:38s} {r['count']:5d} x {r['each_um2']:5.2f} = {r['um2']:6.1f} um2")
     print(f"  {'total':38s} {b['used_um2']:.0f} of {b['footprint_um2']:.0f} um2 = {b['fill_pct']:.0f}%")
+
+    r = out["revised"]; print("\nThe revised chip (after the trained-model test): " + "; ".join(r["changes"]))
+    fmt = lambda e: (f"{e['total_pct']:5.1f}%  (thermal {e['thermal_pct']:.1f}, stored {e['stored_pct']:.1f}, rounding {e['rounding_pct']:.1f}, "
+                     f"placing {e['write_placing_pct']:.1f}, wires {e['wires_pct']:.1f}, converter {e['converter_pct']:.1f})")
+    print("  error of one result, as a share of a typical result:")
+    print(f"    {'first design, as published (no rounding)':44s} {fmt(r['error_first_design_as_published'])}")
+    print(f"    {'first design, rounding to 16 levels counted':44s} {fmt(r['error_first_design_with_rounding'])}")
+    for name, d in r["reads"].items():
+        print(f"    {'revised, 16 levels, ' + name + ' read':44s} {fmt(d['error_16_levels'])}")
+        print(f"    {'revised, own value, ' + name + ' read':44s} {fmt(d['error_own_value'])}")
+    print("  speed and analog energy:")
+    for name, d in r["reads"].items():
+        print(f"    {name + ' read':12s} {d['tokens_per_s_one_stream']:7,.0f} tokens/s for one conversation (first design {d['tokens_per_s_first_design']:,.0f}), "
+              f"{d['tokens_per_s_all_streams']:,.0f} for all {d['conversations']}; arrays {d['analog_mj_per_token']:.3f} mJ per token")
+    print(f"    the rotation costs {r['speed_lost_to_rotation_pct']:.2f}% of the speed; the longer read costs {r['speed_lost_to_longer_read_pct']:.0f}%")
+    ro, ft, wr = r["rotation"], r["first_token"], r["write"]
+    print(f"  rotation in the feed-forward blocks: {ro['additions_per_token'] / 1e6:.1f} million additions per token, {ro['stages']} stages, {ro['delay_ns_per_layer']:.2f} ns per layer; "
+          f"{ro['units']} units of {ro['adders_per_unit']:,} adders, {ro['mm2']:.2f} mm2 ({ro['share_of_digital_band_pct']:.0f}% of the digital band). {ro['note']}")
+    print(f"  first token: {ft['numbers_held']:,} keys and values held digitally ({ft['megabytes']:.2f} MB), {ft['multiply_adds_per_token'] / 1e6:.2f} million multiply-adds per token to score and mix it in. {ft['note']}")
+    print(f"  writing: steps of {wr['step_pct_of_range']:.0f}% of range, so a cell lands within {wr['placing_error_pct_of_range']:.2f}% of its target; ion counting adds {wr['counting_scatter_pct_of_range']:.2f}%. {wr['note']}")
+    if "measured_perplexity_times_exact" in r:
+        print("  what trained models made of it (llm_test.py; perplexity as a multiple of the exact model):")
+        for name, d in r["measured_perplexity_times_exact"].items():
+            print(f"    {name:58s} " + "   ".join(f"{m} {'over 100,000' if v > 1e5 else format(v, ',.0f') if v >= 100 else format(v, '.2f')}" for m, v in d.items()))
 
 
 if __name__ == "__main__":

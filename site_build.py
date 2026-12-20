@@ -28,7 +28,7 @@ FILES = [
         ("limits_results.json", "The limits as data."),
     ]),
     ("The chip", [
-        ("architecture.py", "The whole chip from one set of dimensions: cell, tile, stack, block, die, speed, energy, heat. Every input is marked as simulated, published or assumed."),
+        ("architecture.py", "The whole chip from one set of dimensions: cell, tile, stack, block, die, speed, energy, heat. It computes the first design and, beside it, the chip as revised after the trained-model test. Every input is marked as simulated, published or assumed."),
         ("architecture.json", "Every number the 3D model and the paper show."),
         ("modules.py", "Cells arranged for one job each: the adder bus, reference columns and table stacks that were kept, and five ideas that were dropped."),
         ("modules_run.log", "Output of modules.py."),
@@ -39,6 +39,23 @@ FILES = [
         ("context.py", "The conversation memory: attention computed inside arrays of charge-storing cells, tested on three small attention tasks."),
         ("context_run.log", "Output of context.py."),
         ("context_results.json", "Conversation memory tests as data."),
+    ]),
+    ("Answers to review", [
+        ("llm_test.py", "Three small trained language models run with the chip's error: matrix error and bounded attention apart and together, the outliers, and what rescues them. Needs PyTorch, the transformers library and the model files."),
+        ("llm_run.log", "Output of llm_test.py."),
+        ("llm_results.json", "Trained-model tests as data."),
+        ("thermal3d.py", "The write in three dimensions: one stack at 400 °C among cool neighbours, the heat reaching the logic, and hand estimates of stress."),
+        ("thermal3d_run.log", "Output of thermal3d.py."),
+        ("thermal3d_results.json", "Heat model results as data."),
+        ("retention.py", "How long a weight holds, if the loss does not follow one barrier."),
+        ("retention_run.log", "Output of retention.py."),
+        ("retention_results.json", "Retention tests as data."),
+        ("noise.py", "Slow and step-like noise of one cell, from the number of electrons that carry its current."),
+        ("noise_run.log", "Output of noise.py."),
+        ("noise_results.json", "Noise estimates as data."),
+        ("power.py", "Power of the whole chip: drivers, digital logic, clock, static draw and the refresh of conversations from outside memory, as low, middle and high estimates."),
+        ("power_run.log", "Output of power.py."),
+        ("power_results.json", "The power budget as data."),
     ]),
     ("Earlier steps", [
         ("sim.py", "First comparison: candidate ion chips against a conventional memory chip in the same area."),
@@ -141,6 +158,7 @@ th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);verti
 th{font:600 13px var(--sans);letter-spacing:.03em;color:var(--mute);background:color-mix(in srgb,var(--line) 30%,transparent);vertical-align:bottom}
 tr:last-child td{border-bottom:0}
 td.n,th.n{text-align:right}td.n{white-space:nowrap}
+@media (max-width:640px){.scroll td:first-child,.scroll th:first-child{min-width:11.5em}}
 tr.pick td{font-weight:600}
 code,pre{font-family:var(--mono);font-size:.88em}
 pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.5;margin:14px 0}
@@ -441,6 +459,25 @@ def table(head, rows, pick=None, num=None):
     return f'<div class="scroll"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
+def revision_cost(A):
+    """The revised chip beside the first design, from architecture.json."""
+    rv = A["revised"]; fast, slow = rv["reads"]["100 ns"], rv["reads"]["400 ns"]; ro, ft, wr = rv["rotation"], rv["first_token"], rv["write"]
+    first = fast["tokens_per_s_first_design"]; n = fast["conversations"]
+    row = lambda name, e, tok, all_, mj: [name, f"{e['total_pct']:.1f}%", f"{e['thermal_pct']:.1f}%", f"{e['rounding_pct']:.1f}%" if e["rounding_pct"] else "none", f"{tok:,.0f}", f"{all_:,.0f}", f"{mj:.2f} mJ"]
+    rows = [row("First design, rounding to 16 levels counted", rv["error_first_design_with_rounding"], first, first * n, fast["analog_mj_per_token"]),
+            row("Revised, 16 levels, 100 ns read", fast["error_16_levels"], fast["tokens_per_s_one_stream"], fast["tokens_per_s_all_streams"], fast["analog_mj_per_token"]),
+            row("Revised, cells at their own value, 100 ns read", fast["error_own_value"], fast["tokens_per_s_one_stream"], fast["tokens_per_s_all_streams"], fast["analog_mj_per_token"]),
+            row("Revised, cells at their own value, 400 ns read", slow["error_own_value"], slow["tokens_per_s_one_stream"], slow["tokens_per_s_all_streams"], slow["analog_mj_per_token"])]
+    pub = rv["error_first_design_as_published"]["total_pct"]
+    return (table(["Version", "Error of one result", "of which thermal noise", "of which rounding", "Tokens per second, one conversation", f"All {n} conversations", "Arrays, per token"], rows, pick=3, num=[False] + [True] * 6)
+            + f"<p class='src'>The first design's published error, {pub:.1f}% by these formulas, left rounding out as a property of the model. "
+            f"<b>Rotation:</b> {ro['additions_per_token'] / 1e6:.0f} million additions per token inside the feed-forward blocks; sized as {ro['units']} units of {ro['adders_per_unit']:,} adders it takes {ro['mm2']:.1f} mm² of the digital band and adds {ro['delay_ns_per_layer']:.2f} ns to each layer, {rv['speed_lost_to_rotation_pct']:.1f}% of the speed. "
+            f"<b>First token:</b> its {ft['numbers_held']:,} keys and values are held digitally, and every query scores and mixes them in with {ft['multiply_adds_per_token'] / 1e6:.1f} million multiply-adds per token. They are a fixed table if every conversation opens with the same start token; otherwise a host computer must work them out. "
+            f"<b>Writing:</b> the same steps of about {wr['step_pct_of_range']:.0f}% of the range and the same time; only the targets change. "
+            f"<b>Longer read:</b> halves thermal noise and costs {rv['speed_lost_to_longer_read_pct']:.0f}% of the speed. None of the digital circuits has been designed.</p>"
+            + src("architecture.py", "architecture.json"))
+
+
 def log_block(name, label=None):
     return f'<details><summary>{E(label or "Full output: " + name)}</summary><pre>{E((ROOT / name).read_text().rstrip())}</pre></details>'
 
@@ -469,6 +506,13 @@ def cond(lo, hi):
     return f"{lo / v:,.3g} to {hi / v:,.3g} {u}"
 
 
+def llm_numbers():
+    """The few trained-model figures quoted outside the findings tables, read from llm_results.json."""
+    LM = J("llm_results.json"); t = lambda m, n: LM[m]["results"][n]["times_exact"]
+    best = sorted(t(m, "everything, analog targets and a 400 ns read") for m in ("SmolLM2-135M", "SmolLM2-360M"))
+    return dict(best=f"{best[0]:.1f} to {best[-1]:.1f}", clip=f"{t('Qwen2.5-0.5B', 'B. attention scores clipped to +-16 nats, nothing else'):.0f}")
+
+
 def build_findings():
     A, M, N, L, C = J("architecture.json"), J("modules_results.json"), J("network_results.json"), J("limits_results.json"), J("context_results.json")
     S = []
@@ -484,10 +528,155 @@ def build_findings():
                ["Wire resistance left after calibration", f"{b['parts_pct']['wires']:.1f}%", "30 nm tungsten lines, 256 cells long"],
                ["8-bit converter", f"{b['parts_pct']['converter']:.1f}%", "rounding to 256 steps"],
                ["All four together", f"{b['root_sum_square_pct']:.1f}%", f"simulated: {b['simulated_pct']:.1f}%"]], pick=4, num=[False, True, False]),
-        "<p class='src'>Not modelled: slow noise inside the cells, for which no measurement exists. If each cell's conductance wandered by a share of itself, a result would be off by: "
+        "<p class='src'>Not in this budget: slow noise inside the cells, estimated separately <a href='#slow-and-step-like-noise'>below</a>. If each cell's conductance wandered by a share of itself, a result would be off by: "
         + "; ".join(f"{k.split(' of ')[0]} → {v['result_error_pct']:.1f}%" for k, v in b["slow_noise_what_if"].items()) + ".</p>",
         f"<p class='src'>Rounding the weights themselves to 16 levels changes a result by {M['bus']['level_step_error_pct']:.1f}%; that is a property of the model as stored, and the same on any chip that keeps 4-bit weights.</p>",
         src("modules.py", "limits.py"), log_block("limits_run.log"), log_block("modules_run.log"))
+
+
+    # ---- trained language models on the simulated chip
+    LM = J("llm_results.json"); order = ("SmolLM2-135M", "SmolLM2-360M", "Qwen2.5-0.5B"); models = [m for m in order if m in LM] + [m for m in LM if m not in order]
+    short = {"SmolLM2-135M": "SmolLM2, 135 million weights", "SmolLM2-360M": "SmolLM2, 362 million", "Qwen2.5-0.5B": "Qwen2.5, 494 million"}
+    def times(m, name):
+        r = LM[m]["results"].get(name)
+        if r is None: return "not run"
+        t = r["times_exact"]
+        return "over 100,000" if t > 1e5 else f"{t:,.0f}" if t >= 100 else f"{t:.1f}" if t >= 10 else f"{t:.2f}"
+    mhead = [short.get(m, m) for m in models]
+    def mtable(first, rows, pick=None): return table([first] + mhead, [[label] + [times(m, name) for m in models] for label, name in rows], pick=pick)
+    f = {m: LM[m]["facts"] for m in models}
+    pc = lambda v: f"{v * 100:.0f}%" if v >= 0.095 else f"{v * 100:.1f}%"
+    facts = table(["Measured on the exact model"] + mhead,
+        [["Layers, width"] + [f"{f[m]['layers']}, {f[m]['width']}" for m in models],
+         ["Perplexity on the test text"] + [f"{LM[m]['results']['exact model']['perplexity']:.1f}" for m in models],
+         ["Tokens of test text scored"] + [f"{LM[m]['tokens']:,}" for m in models],
+         ["Attention heads whose scores go beyond 16 nats"] + [pc(f[m]["score_size_nats_per_head"]["share_of_heads_over_16"]) for m in models],
+         ["Share of all attention scores beyond 16 nats"] + [pc(f[m]["share_of_scores_beyond_16_nats"]) for m in models],
+         ["The same, leaving out the first token"] + [pc(f[m]["share_of_scores_beyond_16_nats_without_first_token"]) for m in models],
+         ["Largest input to a matrix over a typical one: median matrix, worst matrix"] + [f"{f[m]['input_peak_over_typical']['median']:,.0f}, {f[m]['input_peak_over_typical']['max']:,.0f}" for m in models],
+         ["The same, leaving out the first token"] + [f"{f[m]['input_peak_over_typical_without_first_token']['median']:,.0f}, {f[m]['input_peak_over_typical_without_first_token']['max']:,.0f}" for m in models],
+         ["Kurtosis of matrix inputs (3 for a bell curve)"] + [f"{f[m]['input_kurtosis_median']:.0f}" for m in models],
+         ["Largest value in the list between layers over a typical one"] + [f"{f[m]['list_peak_over_typical']['median']:,.0f}" for m in models],
+         ["The same, rotated and leaving out the first token"] + [f"{f[m]['list_peak_over_typical_rotated_without_first_token']['median']:.1f}" for m in models]])
+    groups = []
+    for r in LM[models[0]]["results"].values():
+        if r["group"] not in groups: groups.append(r["group"])
+    def group_table(g):
+        names = [n for n, r in LM[models[0]]["results"].items() if r["group"] == g]
+        return "<details><summary>" + E(g if g != "Reference" else "Reference") + f" ({len(names)} settings)</summary>" + mtable("Setting", [(n + (" (on held-out text)" if LM[models[0]]["results"][n].get("on_tuning_text") else ""), n) for n in names]) + "</details>"
+    n0 = LM[models[0]]
+    add("Trained language models on the simulated chip",
+        f"Three small open language models were run with the chip's errors in place of exact arithmetic, and nothing was retrained. As first drawn, the chip turns all three into noise. Revised, it leaves the two SmolLM2 models at {llm_numbers()['best']} times the exact perplexity. The third, Qwen2.5, fails on the bound the chip puts on attention scores: {llm_numbers()['clip']} times the exact perplexity from that bound alone.",
+        "<h3 style='font:600 18px var(--sans);margin:26px 0 4px'>The two variables apart, then together</h3><p class='lead'>Weights are exact here; the only errors are the ones named. Every figure on this page is perplexity divided by that of the exact model: 1.00 is no loss, 2 means the model is as unsure as if it were choosing among twice as many words.</p>",
+        mtable("Error applied", [("A. Every matrix result off by 8.4% of a typical result, attention exact", "A. matrix error 8.4% on every matrix, attention exact"),
+                                 ("B. Attention scores clipped to ±16 nats, nothing else", "B. attention scores clipped to +-16 nats, nothing else"),
+                                 ("B. Attention as the chip reads it: 32-level keys and values, noisy scores, 16 nats", "B. attention as the chip reads it, scores bounded to 16 nats"),
+                                 ("C. Both together", "C. both: matrix error 8.4% and attention as the chip reads it")]),
+        "<h3 style='font:600 18px var(--sans);margin:26px 0 4px'>Outliers, and what rescues them</h3><p class='lead'>One step of the chip at a time, with no noise. The design set its ranges as if every value followed a bell curve. Trained models do not: a few values, most of them on the first token, are thousands of times larger than the rest.</p>",
+        mtable("Step", [("Inputs as 8-bit pulses, full scale 3.3 times typical (as designed)", "8-bit inputs, full scale 3.3 x typical (as designed)"),
+                        ("  full scale at the largest value seen", "8-bit inputs, full scale at the largest value seen"),
+                        ("  as designed, with the first token computed digitally", "8-bit inputs as designed, first token exact"),
+                        ("  and the top 1% of input channels computed exactly", "8-bit inputs, first token exact, top 1% of input channels computed exactly"),
+                        ("  and input channels rescaled to share the range", "8-bit inputs, first token exact, input channels rescaled to share the range"),
+                        ("  and the rotated layout", "8-bit inputs, first token exact, rotated layout"),
+                        ("Weights at 16 levels, one scale per matrix, clipped at 2.5 sd (as designed)", "16 levels, one scale per matrix, clipped at 2.5 sd (as designed)"),
+                        ("  one scale per output, range at the largest weight", "16 levels, one scale per output, range at the largest weight"),
+                        ("  and the top 1% of weights kept exact", "16 levels per output, top 1% of weights kept exact"),
+                        ("  rotated layout, clipped at 2.5 sd", "16 levels per output, rotated layout, clipped at 2.5 sd"),
+                        ("List between layers at 8 bits, range at the largest value", "list between layers at 8 bits, range at the largest value"),
+                        ("  rotated layout, first token digital", "list at 8 bits, first token exact, rotated layout")]),
+        "<h3 style='font:600 18px var(--sans);margin:26px 0 4px'>The chip with its noise</h3><p class='lead'>Rounding, write scatter, thermal noise, wires and converters together. Ranges for the tuned rows were picked on held-out training text, never on the test text.</p>",
+        mtable("Chip", [("As designed", "chip as designed"),
+                        ("As designed, first token computed digitally", "chip as designed, first token exact"),
+                        ("Same layout, ranges tuned to the model", "plain layout, ranges tuned to the model, first token exact"),
+                        ("  and the top 1% of input channels computed exactly", "plain layout tuned, top 1% of input channels computed exactly"),
+                        ("  and the top 1% of weights kept exact", "plain layout tuned, top 1% of weights kept exact"),
+                        ("Revised: rotated layout, first token digital, ranges tuned, 16 levels", "revised chip: rotated layout, first token exact, ranges tuned, 16 levels"),
+                        ("  with a 400 ns read", "revised chip, 400 ns read"),
+                        ("Revised, cells written to analog targets instead of 16 levels", "revised chip, cells written to analog targets"),
+                        ("  with a 400 ns read", "revised chip, analog targets, 400 ns read"),
+                        ("Everything: revised chip, attention as the chip reads it, 8-bit list", "everything: revised chip, attention as the chip reads it, 8-bit list"),
+                        ("Everything, analog targets and a 400 ns read", "everything, analog targets and a 400 ns read"),
+                        ("  with attention over the model's own score range", "everything, analog targets, 400 ns, attention over the model's own score range")], pick=5),
+        "<h3 style='font:600 18px var(--sans);margin:26px 0 4px'>What the revision costs</h3>"
+        "<p class='lead'>The revised chip keeps every part and changes how a model is stored and read. The error of one result is worked out with the same formulas for both versions; what trained models made of each is in the table above.</p>",
+        revision_cost(A),
+        "<h3 style='font:600 18px var(--sans);margin:26px 0 4px'>What the models look like inside</h3>", facts,
+        f"<p class='src'>No model was retrained. The first model ran every setting on {n0['tokens']:,} tokens with {n0['chips_per_noisy_setting']} simulated chips per noisy setting; the other two ran the main settings on fewer tokens with one chip. "
+        "These models are 150 to 500 times smaller than the 70-billion-weight target, and nothing here says how a model of that size would behave. The rotated layout follows published methods for rounding language models, which find a fast structured rotation better than the random one used here.</p>",
+        "<h3 style='font:600 18px var(--sans);margin:26px 0 4px'>Every setting</h3>" + "".join(group_table(g) for g in groups),
+        src("llm_test.py", "llm_results.json"), log_block("llm_run.log"))
+
+    # ---- answers to review: heat, holding, slow noise, whole-chip power
+    T3, RT, NZ, PW = J("thermal3d_results.json"), J("retention_results.json"), J("noise_results.json"), J("power_results.json")
+    c0 = T3["cases"][0]; hc = c0["hot_cells_c"]; st = c0["stress"]; die = T3["die"]
+    case_name = {"as designed": "As designed", "heater also under the staircases": "Heater also under the staircases"}
+    def case_label(c):
+        n = c["case"]
+        if n.startswith("logic wiring conducts"): return "Logic wiring conducts three times worse across its layers"
+        if n.startswith("line contacts end"): return "Line contacts end on top of the wiring"
+        if n.startswith("barrier at 0.3"): return "Heat barrier conducts 0.3 W/m/K instead of 0.2"
+        return case_name.get(n, n)
+    add("The write in three dimensions",
+        f"A conduction model of one stack held at an average of 400 °C among 80 cool ones. The logic underneath survives, by a smaller margin than first estimated. The stack itself is far from evenly hot: its cells span {hc['coolest']:.0f} to {hc['hottest']:.0f} °C, so one flat heater cannot write it evenly.",
+        table(["Case", "Heater power", "Cells in the hot stack", "Within 25 °C of 400 °C", "Coolest cell writes", "Top of the logic wiring", "Hottest neighbour cell"],
+              [[case_label(c), f"{c['heater_w'] * 1e3:.0f} mW", f"{c['hot_cells_c']['coolest']:.0f} to {c['hot_cells_c']['hottest']:.0f} °C", f"{c['hot_cells_c']['share_within_25c_of_400'] * 100:.0f}%",
+                f"{c['hot_cells_c']['coolest_cell_writes_times_slower']:.0f} times slower", f"{max(c['wiring_top_c']['under_cells_max'], c['wiring_top_c']['under_staircases_max']):.0f} °C",
+                f"{max(v['hottest'] for v in c['neighbour_cells_c'].values()):.0f} °C"] for c in T3["cases"]], pick=0),
+        f"<p class='src'>The one-dimensional model used before gave {c0['heater_w_1d'] * 1e3:.0f} mW per stack, {c0['wiring_top_c']['one_d_model']:.0f} °C at the wiring and an evenly hot stack. "
+        f"In the three-dimensional model the tungsten lines carry heat out to the staircases: cells within 1 µm of the edge average {hc['mean_by_distance_from_edge_um']['0-1']:.0f} °C and cells more than 4 µm in average {hc['mean_by_distance_from_edge_um']['over 4']:.0f} °C. "
+        f"The transistors under the hot stack reach {c0['silicon_top_c']['under_hot_stack_max']:.0f} °C. Slower writing is worked out for a 1.1 eV barrier.</p>",
+        table(["Stress, estimated by hand from these temperatures", "Estimate", "Compare with"],
+              [["Tungsten lines, if the stack is held in place", f"{st['tungsten_line_stress_mpa']:.0f} MPa", "The strength of thin tungsten lines, which we did not check against a source"],
+               ["Shear in the porous barrier at the stack edge", f"{st['barrier_shear_at_edge_mpa']:.0f} MPa", "Tens of MPa, poorly known"],
+               ["Energy available to peel the stack off", f"{st['peel_energy_j_per_m2']:.2f} J/m²", "6 J/m² taken for porous dielectrics in a packaging study"],
+               ["Copper wiring under the staircases", f"{st['copper_stress_if_held_mpa']:.0f} MPa", "146 to 234 MPa, calculated for fine-grained copper in vias: past yield"],
+               ["Zirconia shell of a cell", f"{st['zirconia_shell_stress_mpa']:.0f} MPa", "Stiffness and expansion are those of the bulk ceramic, not of a 5 nm film"]], num=[False, True, False]),
+        f"<p class='src'>Whole die: {die['w_per_cm2_over_ion_area']:.0f} W/cm² over the ion area during a reload at 200 W, beyond air cooling. Held to 100 W/cm², a reload takes {die['reload_hours_if_held_to_100_w_per_cm2']:.1f} hours. "
+        f"Hot stacks must be scattered: side by side they would dissipate {die['if_hot_stacks_were_side_by_side_w_per_cm2'] / 1e3:.0f} kW/cm². No stress simulation has been run, and the model is steady conduction on a coarse grid.</p>",
+        src("thermal3d.py", "thermal3d_results.json"), log_block("thermal3d_run.log"))
+
+    yrs = RT["years_single_barrier"]; slow = RT["times_slower_at_85c_by_barrier_ev"]; B_, C_ = RT["B"], RT["C"]
+    fmt_y = lambda y: f"{y * 365:.0f} days" if y < 1 else f"{y:,.0f} years" if y >= 10 else f"{y:.1f} years"
+    add("How long a weight holds",
+        f"The first draft gave about 15,000 years at 85 °C. That came from one assumption: a single 1.1 eV barrier, scaled from hours at 400 °C. Three tests show the assumption is not supported, in either direction. Ten years needs a barrier of {RT['barrier_needed_for_10_years_ev']:.2f} eV or more.",
+        table(["If the loss follows one barrier of", "Ions move slower at 85 °C than at 400 °C by", "Time to lose half a level at 85 °C"],
+              [[f"{k} eV", f"{slow[k]:,.0f} times", fmt_y(yrs[k])] for k in yrs], pick=list(yrs).index("1.1")),
+        table(["If a second, easier path exists with a barrier of", "and carries one millionth of the 400 °C loss", "one ten-thousandth", "one hundredth", "one tenth", "Ten years needs its share under"],
+              [[f"{k} eV"] + [fmt_y(v["by_share_at_400c"][x]) for x in ("1e-06", "0.0001", "0.01", "0.1")] + [("any share" if v["largest_share_for_10_years"] > 0.99 else f"{v['largest_share_for_10_years'] * 100:.0f}%")] for k, v in RT["A_two_paths_years"].items()]),
+        f"<p class='src'><b>The measured loss is not a 1.1 eV process.</b> Such a process would run {B_['times_faster_at_600c_if_1p1_ev']:.0f} times faster at 600 °C than at 400 °C and erase the cell within a day; the same paper reports {B_['loss_in_24h_at_600c_reported_pct']:.0f}% lost. "
+        f"So that loss cannot be scaled to 85 °C with any barrier. <b>The authors credit phase separation,</b> which holds a level without any barrier, in principle for longer than 15,000 years. "
+        f"<b>It may not survive the shrink.</b> Theory has the tendency to separate survive only above about {C_['separation_survives_above_widths']} boundary widths; the {C_['pillar_nm']:.0f} nm pillar separates if that boundary is narrower than {C_['widest_boundary_that_still_separates_nm']:.1f} nm in tantalum oxide, which has not been measured. "
+        f"The measured channel had {C_['measured_channel_area_over_pillar_area'] / 1e9:.1f} billion times the pillar's area. If the phases do not separate, a comparable cell holds for about {C_['solid_solution_hold_s_at_85c']:.0f} s at 85 °C.</p>",
+        src("retention.py", "retention_results.json"), log_block("retention_run.log"))
+
+    hg = NZ["hooge"]["0.002"]; tg = NZ["telegraph"]; month = "since the weights were written a month ago"
+    add("Slow and step-like noise",
+        "Not modelled in the first draft. The slow noise of a cell is set by the electrons that carry its current, perhaps a few hundred, and not by its 12,000 ions. How many electrons there are depends on a mobility nobody has measured for this oxide, so the answer spans a factor of about 30.",
+        table(["Electron mobility, cm²/V·s", "Electrons in a mid-level cell", "Slow noise of one cell over a month", "Added to the error of a result", "One trapped electron shifts a mid-level cell by"],
+              [[m, f"{hg[m]['electrons_mid_level']:,.0f}", f"{hg[m]['cell_noise'][month] * 100:.1f}%", f"{hg[m]['result_error'][month] * 100:.0f}%" if hg[m]['result_error'][month] >= 0.095 else f"{hg[m]['result_error'][month] * 100:.1f}%", f"{tg[m]['step_mid_level'] * 100:.2g}%"] for m in hg]),
+        table(["Extra noise per cell", "Error of one matrix result"], [[f"{float(k) * 100:g}%", f"{v:.1f}%"] for k, v in NZ["matrix_error_with_extra_cell_noise_pct"].items()]),
+        "<p class='src'>The slow noise uses the usual constant for 1/f noise in metals and semiconductors, 0.002, which is confirmed here only second-hand and varies by orders of magnitude between materials. "
+        "Noise measured on phase-change memory, a different kind of cell, would be worse: "
+        + ", ".join(f"{v * 100:.0f}%" for v in NZ["phase_change_memory_measured"]["result_error"].values()) + " on a result across its measured range. "
+        "The 8.4% holds only at the favourable end. A noise spectrum measured on one scaled cell would settle it. If it is bad, the levers are a larger pillar, several cells per weight, or storing each weight as the difference of two cells.</p>",
+        src("noise.py", "noise_results.json"), log_block("noise_run.log"))
+
+    tw, tm, cmp_ = PW["total_w"], PW["total_mj_per_token"], PW["comparison"]
+    rows = [[r["name"]] + [f"{r['mj_per_token'][k]:.3f}" for k in ("low", "mid", "high")] for r in PW["rows"]]
+    rows.append(["Whole chip, mJ per token"] + [f"{tm[k]:.2f}" for k in ("low", "mid", "high")])
+    rows.append(["Whole chip, watts"] + [f"{tw[k]:.0f}" for k in ("low", "mid", "high")])
+    lr = PW["longer_read"]
+    add("Power of the whole chip",
+        f"The first draft quoted the analog arrays alone: {PW['analog_mj_per_token']:.2f} mJ per token, {PW['analog_mj_per_token'] * PW['tokens_per_s'] / 1e3:.1f} W. With digital logic, clock, drivers, static draw, the refresh of conversations from outside memory and delivery loss, the chip uses {tw['low']:.0f} to {tw['high']:.0f} W. The spread is wide because the digital side has not been designed.",
+        table(["Energy per token, mJ", "Low", "Middle", "High"], rows, pick=len(rows) - 2),
+        table(["Read time", "Thermal noise", "Tokens per second, one conversation", "Analog energy per token", "Whole chip, mJ per token", "Whole chip, watts"],
+              [["100 ns (as designed)", "as designed", f"{PW['tokens_per_s_one_conversation']:,.0f}", f"{PW['analog_mj_per_token']:.2f} mJ", f"{tm['low']:.2f} to {tm['high']:.2f}", f"{tw['low']:.0f} to {tw['high']:.0f}"]] +
+              [[k, f"× {v['thermal_error_times']:.2f}", f"{v['tokens_per_s_one_conversation']:,.0f}", f"{v['analog_mj_per_token']:.2f} mJ", f"{v['total_mj_per_token']['low']:.2f} to {v['total_mj_per_token']['high']:.2f}", f"{v['total_w']['low']:.0f} to {v['total_w']['high']:.0f}"] for k, v in lr.items()]),
+        f"<p class='src'>Against digital arithmetic alone for the same model ({cmp_['digital_arithmetic_only_45nm_mj']:.0f} mJ per token at 45 nm, {cmp_['digital_arithmetic_only_7nm_mj']:.1f} mJ at 7 nm), the arrays alone looked {cmp_['ratios']['analog_only_vs_45nm_arithmetic']:.0f} times better. "
+        f"The whole chip is {cmp_['ratios']['whole_chip_vs_7nm_arithmetic']['high']:.0f} to {cmp_['ratios']['whole_chip_vs_7nm_arithmetic']['low']:.0f} times better than 7 nm arithmetic alone. Measured servers use far more because they also move every weight; setting an unbuilt estimate against a measurement flatters the estimate. "
+        f"Reloading the weights costs {PW['reload']['joules'] / 1e6:.1f} MJ of heater energy, {PW['reload']['average_w']['monthly']:.1f} W averaged over a month or {PW['reload']['average_w']['daily']:.0f} W if done daily; that is not in the totals.</p>",
+        src("power.py", "power_results.json"), log_block("power_run.log"))
 
     toy = M["toy"]
     add("Accuracy on a small test network",
@@ -634,6 +823,7 @@ def build_files():
     body = ('<p class="kicker">Code and results</p><h1 class="page">Every script, log and result file</h1>'
             '<p class="intro">The scripts need Python with numpy and scipy and run on a laptop. Each one states at its top what it tests and how to run it; inputs are marked as simulated, published or assumed. '
             'Run <code>architecture.py</code> first, then <code>modules.py</code>, <code>network.py</code> and <code>limits.py</code>. '
+            'One script needs more: <code>llm_test.py</code> uses PyTorch and the transformers library, and expects three small open models and a test text in a folder beside it, which it does not download itself; its first lines say which. '
             f'The same files are in the <a href="{META["repo"]}">repository</a>, where you can change them and send the change back.</p>' + "".join(groups))
     write("files/index.html", page("Files · Dual charge compute", body, "files", "Source code, run logs and result files for the dual charge inference chip design study."))
 
@@ -651,9 +841,13 @@ def build_model():
 def build_home(nrefs):
     A, N = J("architecture.json"), J("network_results.json")
     g, e = A["geometry"], A["electron"]
-    tok = 1e9 / (e["speed"]["layer_ns"] * 80)
+    rv = A["revised"]["reads"]; fast, slow = rv["100 ns"], rv["400 ns"]
+    tok = fast["tokens_per_s_one_stream"]
+    e_lo, e_hi = slow["error_own_value"]["total_pct"], fast["error_own_value"]["total_pct"]
     mj = A["speed"]["analog_mj_per_token"] + e["energy"]["total_uj"] / 1e3
     err = J("modules_results.json")["bus"]["rows"]["adder bus, 8 reference columns"]
+    PW, T3 = J("power_results.json"), J("thermal3d_results.json")
+    tm, hot = PW["total_mj_per_token"], T3["cases"][0]["hot_cells_c"]
     body = f"""<div class="hero">
 <p class="kicker">Design study · {META['date']} · {E(META['author'])}</p>
 <h1>An inference chip that reads its weights in place</h1>
@@ -663,9 +857,9 @@ def build_home(nrefs):
 </div>
 <div class="stats">
 <div class="stat"><b>{g['weights_die'] / 1e9:.1f} billion</b><span>weights on one {e['geometry']['die_with_memory_mm2']:.1f} mm² die, in 8-layer stacks of 60 nm cells</span></div>
-<div class="stat"><b>{tok:,.0f}</b><span>tokens per second for one conversation with a 70-billion-weight model</span></div>
-<div class="stat"><b>{mj:.2f} mJ</b><span>per token in the analog parts: reading weights and computing attention</span></div>
-<div class="stat"><b>{err:.0f}%</b><span>error in one matrix result, set by thermal noise and by counting ions</span></div>
+<div class="stat"><b>{tok:,.0f}</b><span>tokens per second for one conversation with a 70-billion-weight model, or {slow['tokens_per_s_one_stream']:,.0f} with the longer read that trained models wanted</span></div>
+<div class="stat"><b>{tm['low']:.1f} to {tm['high']:.2f} mJ</b><span>per token for the whole chip, estimated; the analog parts alone use {mj:.2f} mJ</span></div>
+<div class="stat"><b>{e_lo:.0f} to {e_hi:.0f}%</b><span>error in one matrix result, set by thermal noise and by counting ions; the first design's figure was {err:.1f}%</span></div>
 </div>
 <section><h2>Two ways to read a stored number</h2>
 <p class="lead">Ordinary working memory keeps a bit as charge on a tiny capacitor. Reading it drains the capacitor, so every read is followed by a write, and the charge leaks away unless it is topped up many times a second. Here the stored ions set how easily current passes, and the read only measures that.</p>
@@ -674,7 +868,7 @@ def build_home(nrefs):
 <p class="lead">The same block repeats at every scale. Add ion blocks for a larger model, electron blocks for longer conversations, and chips for models that do not fit on one.</p>
 <figure>{figure_svg('scale')}<figcaption>{E(META['fig_scale'])}</figcaption></figure>
 <div class="cards">
-<div class="card i"><h3>Ions hold the weights</h3><p>Each weight is the number of oxygen ions in a 16 nm oxide pillar, one of 16 levels. Ions are frozen at 85 °C and move only when a stack is heated to 400 °C for a rewrite. A full reload takes about {A['heat']['reload_hours_at_budget']:.1f} hours.</p></div>
+<div class="card i"><h3>Ions hold the weights</h3><p>Each weight is the number of oxygen ions in a 16 nm oxide pillar, written to within about 1% of its range. Ions are frozen at 85 °C and move only when a stack is heated to 400 °C for a rewrite. A full reload takes hours, and the heater must be redesigned first: in a three-dimensional heat model the cells of one hot stack span {hot['coolest']:.0f} to {hot['hottest']:.0f} °C.</p></div>
 <div class="card e"><h3>Electrons hold the conversation</h3><p>Keys and values of the last {e['capacity']['tokens_on_die']:,} tokens sit as charge in two-transistor cells, written in 10 ns. Attention is computed inside those arrays, with a falling ramp doing the work of the exponential.</p></div>
 <div class="card"><h3>Many chips, one model</h3><p>Models are cut between layers, so only one short list of numbers per token crosses a link. Six chips hold a 405-billion-weight model; {N['slab']['chips']} chips on one uncut slab hold {N['slab']['weights'] / 1e12:.0f} trillion weights.</p></div>
 </div></section>
@@ -686,15 +880,16 @@ def build_home(nrefs):
 <div class="two">
 <div class="card"><h3>Worked out in simulation</h3><ul>
 <li><b>Error budget:</b> thermal noise and ion counting dominate; converters and wires do not.</li>
-<li><b>Speed and energy:</b> from read time, conversions and attention, layer by layer.</li>
+<li><b>Speed and energy:</b> from read time, conversions and attention, layer by layer. The whole-chip figure is an estimate with a wide range, because the digital side is not designed.</li>
 <li><b>Modules:</b> three arrangements of cells kept, five dropped after testing.</li>
 <li><b>Scaling:</b> from one chip to hundreds, with what links cost.</li>
+<li><b>Trained models:</b> three small language models run with the chip's errors and no retraining. As first drawn they fail. Revised, two of three run at {llm_numbers()['best']} times the exact perplexity, and the third fails on bounded attention.</li>
 </ul></div>
 <div class="card"><h3>Only a build can answer</h3><ul>
 <li><b>The cell at 60 nm:</b> the published device is thousands of times larger and more conductive.</li>
-<li><b>Holding at 85 °C:</b> extrapolated from 400 °C over seven orders of magnitude.</li>
-<li><b>Noise beyond thermal:</b> slow fluctuations in the cell are not modelled.</li>
-<li><b>400 °C above logic:</b> the heat barrier is a one-dimensional estimate.</li>
+<li><b>Holding at 85 °C:</b> the first figure, 15,000 years, rested on one assumption. The outcome ranges from seconds to millennia.</li>
+<li><b>Noise beyond thermal:</b> slow noise is estimated only to within a factor of 30.</li>
+<li><b>400 °C above logic:</b> a three-dimensional model keeps the logic cool enough but finds each stack unevenly hot, and stress is a hand estimate.</li>
 </ul></div>
 </div>
 <p class="src">The paper lists all of them, with {nrefs} references. <a href="/paper/#5-what-only-a-physical-build-can-answer">Go to that section</a>.</p></section>
@@ -716,16 +911,19 @@ def build_contribute():
     go = lambda q: f'<a class="go" href="{new("challenge", "Open question: " + q)}">Answer this</a>'
     questions = [
         ("Does the cell work at 60 nm?", "The published device is 500 µm wide and conducts thousands of times more. A 16 nm pillar holding 12,000 mobile ions is an extrapolation."),
-        ("Do weights hold for years at 85 °C?", "Measured for hours at 400 °C. The rest is one formula stretched over seven orders of magnitude, and the cell's authors credit a different mechanism."),
-        ("How noisy is a read beyond thermal noise?", "Slow noise in the cell is not modelled, and we found no measurement for this cell family. At 3% of a cell's conductance the error of a result rises from 8.4% to 12.2%."),
+        ("Do weights hold for years at 85 °C?", "Measured for hours at 400 °C in a device four billion times larger. The loss reported there does not follow one barrier, its authors credit phase separation, and nobody knows whether the phases still separate in a 16 nm pillar. The outcome ranges from seconds to millennia."),
+        ("How noisy is a read beyond thermal noise?", "Our estimate spans a factor of 30, because the number of conduction electrons in a cell depends on a mobility nobody has measured for this oxide. At the bad end, slow noise alone exceeds the whole error budget."),
         ("Is there a converter small enough?", "The design assumes 150 µm². The smallest published ones are 313 µm² and 1,600 µm²."),
-        ("Can 400 °C sit above logic?", "The heat model is one-dimensional and puts the logic wiring at 145 °C."),
+        ("Can 400 °C sit above logic?", "A three-dimensional heat model keeps the logic cool enough, but finds the cells of one hot stack spread over about 250 °C and, on a hand estimate, the copper under the staircases stressed past yield. No stress simulation has been run."),
+        ("What does the digital side cost?", f"The whole chip is estimated at {J('power_results.json')['total_w']['low']:.0f} to {J('power_results.json')['total_w']['high']:.0f} W, against 9.6 W for the arrays alone. The digital logic, the clock and the control have not been designed."),
         ("Does the attention circuit work at this size?", "It exists only as a published simulation with 3-bit cells and 1,024 tokens. The design asks for 32 levels and 8,192 tokens."),
-        ("Does a real language model survive 8% error in every matrix result?", "Not tested. The depth result uses random layers, and the nearest published evidence is for models of 1 to 4 billion weights."),
+        ("Does a real language model survive the chip's errors?", f"Three small models were tested without retraining. As first drawn, none survives. With the model stored in a rotated form, its first token computed digitally, cells written to analog targets and a longer read, two run at {llm_numbers()['best']} times the exact perplexity, and the third fails on the bound on attention scores. Nobody has retrained a model for this chip's noise, or tried one above half a billion weights."),
     ]
+    refs_ = J("references.json")
+    thin = sum(1 for r in refs_ if any(w in r.get("note", "") for w in ("Abstract only", "Citation details only", "page summary")))
     ways = [
         ("Challenge a claim", "Pick any claim in the paper or on this site and say why it is wrong, overstated or already known. You do not need a fix.", new("challenge"), "Open a challenge"),
-        ("Correct a number or a source", "A wrong figure, unit, formula or citation. Eighteen of the 66 references were checked from the abstract or citation record only.", new("correction"), "Send a correction"),
+        ("Correct a number or a source", "A wrong figure, unit, formula or citation. " + f"{thin} of the {len(refs_)} references were checked only from an abstract, a citation record or a summary of the page.", new("correction"), "Send a correction"),
         ("Share a measurement or a paper", "Read noise, retention, scatter or write behaviour of small electrochemical cells would settle what simulation cannot. So would work we missed.", new("evidence"), "Share evidence"),
         ("Run the simulations and break them", "Every number comes from a script. Change an assumption, see what moves, and send the change back as a pull request.", R, "Open the repository"),
         ("Propose a better design", "A different cell, a different read-out, a different way to hold the conversation. Open-ended ideas go in the discussions.", R + "/discussions", "Start a discussion"),
@@ -743,7 +941,7 @@ def build_contribute():
 <div class="card"><h3>It is not</h3><ul>
 <li><b>A result.</b> Nothing has been built or measured.</li>
 <li><b>A claim to the parts.</b> Computing in memory arrays, electrochemical cells and attention computed in memory are other people's work, cited in the paper.</li>
-<li><b>Settled.</b> Our own checks have already overturned or weakened {n} of its first claims.</li>
+<li><b>Settled.</b> Checks so far have overturned or weakened {n} of its first claims.</li>
 </ul></div>
 </div></section>
 <section><h2>Where we think it is most likely wrong</h2>
@@ -762,7 +960,7 @@ def build_contribute():
 </ol>
 <p class="lead">Criticise the work as hard as you like, and be decent to people. Evidence decides: a citation, a calculation or a measurement.</p></section>
 <section id="corrections"><h2>Corrections so far</h2>
-<p class="lead">Every claim that has been withdrawn, weakened or fixed, newest first. All {n} were found by our own checks. The next should be yours.</p>
+<p class="lead">Every claim that has been withdrawn, weakened or fixed, newest first. There are {n}. The newest answer review notes passed on by the author; the rest came from our own checks. None has come from a reader yet. The next should be yours.</p>
 {corrections}
 <h3 style="font:600 18px var(--sans);margin:26px 0 4px">Known loose ends</h3>
 <p class="lead">Things we know are shaky and have not fixed.</p>

@@ -1,0 +1,670 @@
+{
+ "inputs": {
+  "k_si": 110.0,
+  "k_oxide": 1.2,
+  "k_nitride": 2.0,
+  "k_copper_film": 200.0,
+  "k_top": 0.8,
+  "k_line": 60.0,
+  "via_fill": 0.07500000000000001,
+  "k_cells": [
+   17.4,
+   10.2,
+   5.776173285198555
+  ],
+  "silicon_um": 100.0,
+  "field": "9 x 9 stacks, one hot, sides mirrored",
+  "base": {
+   "beol_kz": 2.0,
+   "beol_kxy": 4.0,
+   "barrier_k": 0.2,
+   "contacts_through_wiring": true,
+   "heater_under_stairs": false,
+   "stair": 2e-07
+  }
+ },
+ "cases": [
+  {
+   "case": "as designed",
+   "cells": 295152,
+   "residual": 1.0553658436227064e-11,
+   "solver_steps": 1187,
+   "seconds": 11.509910106658936,
+   "heater_w": 0.07480072127193796,
+   "heater_w_1d": 0.11249293068196028,
+   "hot_cells_c": {
+    "mean": 400.0,
+    "coolest": 237.39911500035623,
+    "hottest": 482.33354313676693,
+    "share_within_10c_of_400": 0.12222977448753788,
+    "share_within_25c_of_400": 0.32393758735150247,
+    "share_below_350c": 0.17292094325064056,
+    "share_above_450c": 0.1676436841224086,
+    "mean_by_layer_pair_bottom_to_top": [
+     412.4311386093313,
+     402.37850268454173,
+     395.1039166984437,
+     390.0864420076833
+    ],
+    "mean_by_distance_from_edge_um": {
+     "0-1": 346.09706238492674,
+     "1-2": 376.3771455096905,
+     "2-4": 413.6942403391831,
+     "over 4": 449.671296483808
+    },
+    "coolest_cell_writes_times_slower": 418.71596458143864,
+    "hottest_cell_writes_times_faster": 7.892103877980258
+   },
+   "wiring_top_c": {
+    "under_cells_max": 162.34188274133527,
+    "under_staircases_max": 164.3843934832863,
+    "one_d_model": 144.59459459459458
+   },
+   "shield_c": {
+    "under_cells_max": 171.37522906707545,
+    "under_staircases_max": 175.40758209049
+   },
+   "silicon_top_c": {
+    "under_hot_stack_max": 99.56462812321926,
+    "under_staircases_max": 99.56462812321926,
+    "field_mean": 87.44494551485258,
+    "far_corner": 86.43715453513583
+   },
+   "neighbour_cells_c": {
+    "beside (x)": {
+     "hottest": 129.5411976025542,
+     "mean": 106.4445313125893,
+     "half_levels_lost_per_reload": 7.787704047986561e-08,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 1.7161765359282979,
+      "0.8": 3.5134945262541493,
+      "1.1": 10.292130005484037
+     }
+    },
+    "behind (+y)": {
+     "hottest": 141.4456482642042,
+     "mean": 109.37856748384186,
+     "half_levels_lost_per_reload": 1.934443710743706e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 2.8190092481319433,
+      "0.8": 6.809554011876436,
+      "1.1": 25.565360517792897
+     }
+    },
+    "in front (-y)": {
+     "hottest": 144.95249458709966,
+     "mean": 109.71914685586046,
+     "half_levels_lost_per_reload": 2.5041991433565316e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 3.2452556767773015,
+      "0.8": 8.215901536601693,
+      "1.1": 33.095175399880105
+     }
+    },
+    "diagonal": {
+     "hottest": 103.37128682661081,
+     "mean": 93.20711775712024,
+     "half_levels_lost_per_reload": 8.608080055662466e-09,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.5162177975395997,
+      "0.8": 0.7081098455400417,
+      "1.1": 1.1376328438340946
+     }
+    },
+    "two away": {
+     "hottest": 89.60317143953003,
+     "mean": 89.01204807903329,
+     "half_levels_lost_per_reload": 2.378385879179415e-09,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.25593458952548953,
+      "0.8": 0.27786167392178374,
+      "1.1": 0.3143244340166044
+     }
+    }
+   },
+   "heat_paths_w": {
+    "down_through_barrier_under_cells": 0.021102459065875774,
+    "down_through_staircase_contacts": 0.034188168410642,
+    "rest": 0.019510093795420187
+   },
+   "stacks_hot_at_once_at_200w": 2673.7710091444196,
+   "reload_hours": 1.2638329866106637,
+   "stress": {
+    "stack_expansion_ppm_per_k": 3.2473915776241356,
+    "stack_modulus_gpa": 159.1,
+    "mismatch_strain_pct": 0.09792344625819448,
+    "edge_would_move_nm_if_free": 7.784913977526463,
+    "stack_stress_if_held_mpa": 155.79620299678743,
+    "tungsten_line_stress_mpa": 549.522446252137,
+    "tungsten_yield_mpa": "1,000-2,000 in thin films",
+    "barrier_shear_at_edge_mpa": 29.514215807964373,
+    "shear_lag_length_um": 6.90869017976635,
+    "barrier_strength_mpa": "tens (porous low-k, not well known)",
+    "peel_energy_j_per_m2": 0.1220488088910934,
+    "barrier_fracture_energy_j_per_m2": "2-6 (a packaging study, D. Li 2025, takes 6 for low-k and 14 for oxide from earlier work)",
+    "zirconia_shell_stress_mpa": 674.9694531741044,
+    "copper_under_staircase_strain_pct": 0.1349534689215867,
+    "copper_stress_if_held_mpa": 247.41469302290895,
+    "copper_yield_mpa": "146-234 (calculated from grain size for the copper of through-silicon vias, T. Liu 2025)",
+    "vertical_growth_nm": 1.6366853551225644,
+    "cycles_per_stack": "one per reload, plus partial warming when the 8 neighbours are written"
+   }
+  },
+  {
+   "case": "logic wiring conducts 0.65 W/m/K across (a reported measurement, not verified)",
+   "cells": 295152,
+   "residual": 1.0421461035414347e-11,
+   "solver_steps": 1195,
+   "seconds": 11.277788400650024,
+   "heater_w": 0.06785102098035886,
+   "heater_w_1d": 0.11249293068196028,
+   "hot_cells_c": {
+    "mean": 400.0,
+    "coolest": 244.80621528668888,
+    "hottest": 477.78308934226976,
+    "share_within_10c_of_400": 0.13124176530107154,
+    "share_within_25c_of_400": 0.34203072225133946,
+    "share_below_350c": 0.15835780995224782,
+    "share_above_450c": 0.14780147187281625,
+    "mean_by_layer_pair_bottom_to_top": [
+     411.87465120676075,
+     402.3150606006935,
+     395.3333934329136,
+     390.47689475963233
+    ],
+    "mean_by_distance_from_edge_um": {
+     "0-1": 349.03253766161816,
+     "1-2": 377.5562375963114,
+     "2-4": 412.8872446396487,
+     "over 4": 447.15286315791747
+    },
+    "coolest_cell_writes_times_slower": 292.88280355778505,
+    "hottest_cell_writes_times_faster": 7.124305505601203
+   },
+   "wiring_top_c": {
+    "under_cells_max": 206.22789084144603,
+    "under_staircases_max": 188.15139117972484,
+    "one_d_model": 144.59459459459458
+   },
+   "shield_c": {
+    "under_cells_max": 222.65346087223494,
+    "under_staircases_max": 202.30540745505266
+   },
+   "silicon_top_c": {
+    "under_hot_stack_max": 98.14989571355221,
+    "under_staircases_max": 98.14989571355221,
+    "field_mean": 87.21778676198845,
+    "far_corner": 86.31156905714708
+   },
+   "neighbour_cells_c": {
+    "beside (x)": {
+     "hottest": 135.86132840901016,
+     "mean": 110.25399283902156,
+     "half_levels_lost_per_reload": 1.2707466308721923e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 2.241571578972716,
+      "0.8": 5.016415296703631,
+      "1.1": 16.794024847861056
+     }
+    },
+    "behind (+y)": {
+     "hottest": 149.15286007578246,
+     "mean": 114.2226551869442,
+     "half_levels_lost_per_reload": 3.392364174536948e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 3.829641825411657,
+      "0.8": 10.245524864665274,
+      "1.1": 44.83305078768073
+     }
+    },
+    "in front (-y)": {
+     "hottest": 154.03074636075695,
+     "mean": 114.64540257886382,
+     "half_levels_lost_per_reload": 4.79013015136601e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 4.622657422168869,
+      "0.8": 13.167771484351146,
+      "1.1": 63.30574705621249
+     }
+    },
+    "diagonal": {
+     "hottest": 106.46791389090355,
+     "mean": 94.44465876933906,
+     "half_levels_lost_per_reload": 1.1349228563881248e-08,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.6002335559028223,
+      "0.8": 0.8657988991871491,
+      "1.1": 1.499899522653511
+     }
+    },
+    "two away": {
+     "hottest": 89.936255663312,
+     "mean": 89.22899551879921,
+     "half_levels_lost_per_reload": 2.4563873847714168e-09,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.26047933805555007,
+      "0.8": 0.28445989202610455,
+      "1.1": 0.32463301317202253
+     }
+    }
+   },
+   "heat_paths_w": {
+    "down_through_barrier_under_cells": 0.017554282648084153,
+    "down_through_staircase_contacts": 0.031008086415919574,
+    "rest": 0.019288651916355135
+   },
+   "stacks_hot_at_once_at_200w": 2947.634348168392,
+   "reload_hours": 1.1464108504841435,
+   "stress": {
+    "stack_expansion_ppm_per_k": 3.2473915776241356,
+    "stack_modulus_gpa": 159.1,
+    "mismatch_strain_pct": 0.0983478659810946,
+    "edge_would_move_nm_if_free": 7.818655345497023,
+    "stack_stress_if_held_mpa": 156.4714547759215,
+    "tungsten_line_stress_mpa": 551.2201251437374,
+    "tungsten_yield_mpa": "1,000-2,000 in thin films",
+    "barrier_shear_at_edge_mpa": 29.64213629864851,
+    "shear_lag_length_um": 6.90869017976635,
+    "barrier_strength_mpa": "tens (porous low-k, not well known)",
+    "peel_energy_j_per_m2": 0.12310906931335384,
+    "barrier_fracture_energy_j_per_m2": "2-6 (a packaging study, D. Li 2025, takes 6 for low-k and 14 for oxide from earlier work)",
+    "zirconia_shell_stress_mpa": 674.9694531741044,
+    "copper_under_staircase_strain_pct": 0.17535736500553223,
+    "copper_stress_if_held_mpa": 321.48850251014244,
+    "copper_yield_mpa": "146-234 (calculated from grain size for the copper of through-silicon vias, T. Liu 2025)",
+    "vertical_growth_nm": 1.6366853551225644,
+    "cycles_per_stack": "one per reload, plus partial warming when the 8 neighbours are written"
+   }
+  },
+  {
+   "case": "line contacts end on top of the wiring (no metal path through it)",
+   "cells": 295152,
+   "residual": 1.0502544081538654e-11,
+   "solver_steps": 1195,
+   "seconds": 11.3161940574646,
+   "heater_w": 0.06985073889845836,
+   "heater_w_1d": 0.11249293068196028,
+   "hot_cells_c": {
+    "mean": 400.0,
+    "coolest": 249.4438957809306,
+    "hottest": 474.8360400111596,
+    "share_within_10c_of_400": 0.13973715386967156,
+    "share_within_25c_of_400": 0.355531533892383,
+    "share_below_350c": 0.15062106008327508,
+    "share_above_450c": 0.13242578761938043,
+    "mean_by_layer_pair_bottom_to_top": [
+     411.6739201525011,
+     402.2873799019019,
+     395.4187105910989,
+     390.6199893544984
+    ],
+    "mean_by_distance_from_edge_um": {
+     "0-1": 350.57777550421804,
+     "1-2": 378.41329536020487,
+     "2-4": 412.60044159926645,
+     "over 4": 445.41236361571003
+    },
+    "coolest_cell_writes_times_slower": 235.36675420457402,
+    "hottest_cell_writes_times_faster": 6.66294575439839
+   },
+   "wiring_top_c": {
+    "under_cells_max": 179.99130101130717,
+    "under_staircases_max": 184.1389127356261,
+    "one_d_model": 144.59459459459458
+   },
+   "shield_c": {
+    "under_cells_max": 192.2543956590738,
+    "under_staircases_max": 202.11265770041445
+   },
+   "silicon_top_c": {
+    "under_hot_stack_max": 97.6713855453947,
+    "under_staircases_max": 96.84631700042341,
+    "field_mean": 87.28314978619049,
+    "far_corner": 86.34829698076209
+   },
+   "neighbour_cells_c": {
+    "beside (x)": {
+     "hottest": 140.69430296082413,
+     "mean": 112.0416568800898,
+     "half_levels_lost_per_reload": 1.829315745729436e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 2.734385382257146,
+      "0.8": 6.538372104543245,
+      "1.1": 24.176002786076623
+     }
+    },
+    "behind (+y)": {
+     "hottest": 148.2173716223768,
+     "mean": 113.46875888464771,
+     "half_levels_lost_per_reload": 3.172258140467691e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 3.692044385858085,
+      "0.8": 9.757664601230038,
+      "1.1": 41.924157609828086
+     }
+    },
+    "in front (-y)": {
+     "hottest": 151.81921839325057,
+     "mean": 113.8080208254899,
+     "half_levels_lost_per_reload": 4.100503209603458e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 4.24686042047824,
+      "0.8": 11.760180424984476,
+      "1.1": 54.19172564994233
+     }
+    },
+    "diagonal": {
+     "hottest": 108.77091170602486,
+     "mean": 94.84178228212218,
+     "half_levels_lost_per_reload": 1.3899334761275255e-08,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.6704020983592283,
+      "0.8": 1.0033146524180097,
+      "1.1": 1.8369182941636497
+     }
+    },
+    "two away": {
+     "hottest": 90.18796525332259,
+     "mean": 89.40891368928924,
+     "half_levels_lost_per_reload": 2.516926365139077e-09,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.2639615840765065,
+      "0.8": 0.28954159962213877,
+      "1.1": 0.3326337673417255
+     }
+    }
+   },
+   "heat_paths_w": {
+    "down_through_barrier_under_cells": 0.020261429865203885,
+    "down_through_staircase_contacts": 0.030235008301415078,
+    "rest": 0.019354300731839396
+   },
+   "stacks_hot_at_once_at_200w": 2863.248165359266,
+   "reload_hours": 1.1801980844283526,
+   "stress": {
+    "stack_expansion_ppm_per_k": 3.2473915776241356,
+    "stack_modulus_gpa": 159.1,
+    "mismatch_strain_pct": 0.09849141903154185,
+    "edge_would_move_nm_if_free": 7.830067813007578,
+    "stack_stress_if_held_mpa": 156.6998476791831,
+    "tungsten_line_stress_mpa": 551.7943373455264,
+    "tungsten_yield_mpa": "1,000-2,000 in thin films",
+    "barrier_shear_at_edge_mpa": 29.685403318679857,
+    "shear_lag_length_um": 6.90869017976635,
+    "barrier_strength_mpa": "tens (porous low-k, not well known)",
+    "peel_energy_j_per_m2": 0.12346872287959364,
+    "barrier_fracture_energy_j_per_m2": "2-6 (a packaging study, D. Li 2025, takes 6 for low-k and 14 for oxide from earlier work)",
+    "zirconia_shell_stress_mpa": 674.9694531741044,
+    "copper_under_staircase_strain_pct": 0.16853615165056435,
+    "copper_stress_if_held_mpa": 308.9829446927013,
+    "copper_yield_mpa": "146-234 (calculated from grain size for the copper of through-silicon vias, T. Liu 2025)",
+    "vertical_growth_nm": 1.6366853551225644,
+    "cycles_per_stack": "one per reload, plus partial warming when the 8 neighbours are written"
+   }
+  },
+  {
+   "case": "barrier at 0.3 W/m/K (silica with 25% pores, Coquil 2009)",
+   "cells": 295152,
+   "residual": 1.0660324847378515e-11,
+   "solver_steps": 1181,
+   "seconds": 11.187448024749756,
+   "heater_w": 0.08318418507319172,
+   "heater_w_1d": 0.11249293068196028,
+   "hot_cells_c": {
+    "mean": 400.0,
+    "coolest": 240.47467388761225,
+    "hottest": 479.4548194047138,
+    "share_within_10c_of_400": 0.13316372583275102,
+    "share_within_25c_of_400": 0.3315972222222222,
+    "share_below_350c": 0.16622081003959932,
+    "share_above_450c": 0.15478549746680648,
+    "mean_by_layer_pair_bottom_to_top": [
+     412.35921745876004,
+     402.3707135365033,
+     395.1331455796832,
+     390.1369234250536
+    ],
+    "mean_by_distance_from_edge_um": {
+     "0-1": 346.9439335527592,
+     "1-2": 376.8976041322278,
+     "2-4": 413.5697513596696,
+     "over 4": 448.6245291398063
+    },
+    "coolest_cell_writes_times_slower": 360.5151697498666,
+    "hottest_cell_writes_times_faster": 7.398351823733011
+   },
+   "wiring_top_c": {
+    "under_cells_max": 178.77253199278664,
+    "under_staircases_max": 171.9972596666438,
+    "one_d_model": 144.59459459459458
+   },
+   "shield_c": {
+    "under_cells_max": 190.200888086926,
+    "under_staircases_max": 183.8463603269167
+   },
+   "silicon_top_c": {
+    "under_hot_stack_max": 101.25170613290696,
+    "under_staircases_max": 101.25170613290696,
+    "field_mean": 87.71896843697493,
+    "far_corner": 86.59560263491545
+   },
+   "neighbour_cells_c": {
+    "beside (x)": {
+     "hottest": 129.78459354532885,
+     "mean": 106.1274477051281,
+     "half_levels_lost_per_reload": 7.938205496389356e-08,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 1.7341883648472585,
+      "0.8": 3.56274734876893,
+      "1.1": 10.49103079362784
+     }
+    },
+    "behind (+y)": {
+     "hottest": 141.99523896179068,
+     "mean": 109.3606793622828,
+     "half_levels_lost_per_reload": 2.0148907248381496e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 2.8823620917096897,
+      "0.8": 7.014359996187478,
+      "1.1": 26.628537960735258
+     }
+    },
+    "in front (-y)": {
+     "hottest": 146.54194031627054,
+     "mean": 109.72992413462644,
+     "half_levels_lost_per_reload": 2.811032759771507e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 3.4564408104594224,
+      "0.8": 8.936391094554319,
+      "1.1": 37.150249206918524
+     }
+    },
+    "diagonal": {
+     "hottest": 103.83372270856978,
+     "mean": 93.35349268839673,
+     "half_levels_lost_per_reload": 8.973477685130875e-09,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.528057088813749,
+      "0.8": 0.7298458970821803,
+      "1.1": 1.1859233269214273
+     }
+    },
+    "two away": {
+     "hottest": 89.75370712067209,
+     "mean": 89.17658954666825,
+     "half_levels_lost_per_reload": 2.413344396957633e-09,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.25797969312182945,
+      "0.8": 0.28082603220640917,
+      "1.1": 0.31894450698747573
+     }
+    }
+   },
+   "heat_paths_w": {
+    "down_through_barrier_under_cells": 0.0295234493302932,
+    "down_through_staircase_contacts": 0.03378314764229509,
+    "rest": 0.01987758810060343
+   },
+   "stacks_hot_at_once_at_200w": 2404.303171618799,
+   "reload_hours": 1.4054799909966476,
+   "stress": {
+    "stack_expansion_ppm_per_k": 3.2473915776241356,
+    "stack_modulus_gpa": 159.1,
+    "mismatch_strain_pct": 0.09741732285528817,
+    "edge_would_move_nm_if_free": 7.7446771669954115,
+    "stack_stress_if_held_mpa": 154.99096066276348,
+    "tungsten_line_stress_mpa": 547.4979526405117,
+    "tungsten_yield_mpa": "1,000-2,000 in thin films",
+    "barrier_shear_at_edge_mpa": 29.361669753779847,
+    "shear_lag_length_um": 6.90869017976635,
+    "barrier_strength_mpa": "tens (porous low-k, not well known)",
+    "peel_energy_j_per_m2": 0.12079043563628561,
+    "barrier_fracture_energy_j_per_m2": "2-6 (a packaging study, D. Li 2025, takes 6 for low-k and 14 for oxide from earlier work)",
+    "zirconia_shell_stress_mpa": 674.9694531741044,
+    "copper_under_staircase_strain_pct": 0.14789534143329447,
+    "copper_stress_if_held_mpa": 271.1414592943732,
+    "copper_yield_mpa": "146-234 (calculated from grain size for the copper of through-silicon vias, T. Liu 2025)",
+    "vertical_growth_nm": 1.6366853551225644,
+    "cycles_per_stack": "one per reload, plus partial warming when the 8 neighbours are written"
+   }
+  },
+  {
+   "case": "heater also under the staircases",
+   "cells": 295152,
+   "residual": 1.0925878600834343e-11,
+   "solver_steps": 1187,
+   "seconds": 11.193327188491821,
+   "heater_w": 0.09308777718060826,
+   "heater_w_1d": 0.11249293068196028,
+   "hot_cells_c": {
+    "mean": 400.0,
+    "coolest": 264.20402506198263,
+    "hottest": 474.22219486853203,
+    "share_within_10c_of_400": 0.14366069218786393,
+    "share_within_25c_of_400": 0.3623299375436758,
+    "share_below_350c": 0.14485836317842998,
+    "share_above_450c": 0.12351980149371072,
+    "mean_by_layer_pair_bottom_to_top": [
+     410.3318661523071,
+     402.2178663952997,
+     395.9922512349976,
+     391.45801621739554
+    ],
+    "mean_by_distance_from_edge_um": {
+     "0-1": 351.50504873994464,
+     "1-2": 378.171177035322,
+     "2-4": 412.2845435964327,
+     "over 4": 445.32299505929757
+    },
+    "coolest_cell_writes_times_slower": 120.3551815172705,
+    "hottest_cell_writes_times_faster": 6.570237768156735
+   },
+   "wiring_top_c": {
+    "under_cells_max": 179.84064194409916,
+    "under_staircases_max": 184.46419926387574,
+    "one_d_model": 144.59459459459458
+   },
+   "shield_c": {
+    "under_cells_max": 190.3558878971483,
+    "under_staircases_max": 198.11478819693406
+   },
+   "silicon_top_c": {
+    "under_hot_stack_max": 103.37581787797274,
+    "under_staircases_max": 103.37581787797274,
+    "field_mean": 88.04267845864614,
+    "far_corner": 86.77190969642425
+   },
+   "neighbour_cells_c": {
+    "beside (x)": {
+     "hottest": 137.87224249261914,
+     "mean": 110.62713947034008,
+     "half_levels_lost_per_reload": 1.4802925113281076e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 2.436183605003378,
+      "0.8": 5.60535801574866,
+      "1.1": 19.5633563870115
+     }
+    },
+    "behind (+y)": {
+     "hottest": 153.18429568684502,
+     "mean": 114.62862122151816,
+     "half_levels_lost_per_reload": 4.514304926927217e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 4.475512267703016,
+      "0.8": 12.61189473650677,
+      "1.1": 59.660476189184735
+     }
+    },
+    "in front (-y)": {
+     "hottest": 145.54539717203693,
+     "mean": 110.66161403978248,
+     "half_levels_lost_per_reload": 2.6147981511736843e-07,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 3.3226662632681903,
+      "0.8": 8.478238522046507,
+      "1.1": 34.55683773311423
+     }
+    },
+    "diagonal": {
+     "hottest": 108.53331704502956,
+     "mean": 95.02913871809014,
+     "half_levels_lost_per_reload": 1.3613241786618673e-08,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.6628397889715107,
+      "0.8": 0.988252895078344,
+      "1.1": 1.7991086127649023
+     }
+    },
+    "two away": {
+     "hottest": 90.52476261759512,
+     "mean": 89.81277407407539,
+     "half_levels_lost_per_reload": 2.600133093254651e-09,
+     "same_as_hours_at_85c_by_barrier_ev": {
+      "0.6": 0.26868616765848496,
+      "0.8": 0.29647204337473426,
+      "1.1": 0.34363026204439584
+     }
+    }
+   },
+   "heat_paths_w": {
+    "down_through_barrier_under_cells": 0.020028744625057708,
+    "down_through_staircase_contacts": 0.05196621868390951,
+    "rest": 0.02109281387164104
+   },
+   "stacks_hot_at_once_at_200w": 2148.5097835343236,
+   "reload_hours": 1.5728110832435571,
+   "stress": {
+    "stack_expansion_ppm_per_k": 3.2473915776241356,
+    "stack_modulus_gpa": 159.1,
+    "mismatch_strain_pct": 0.09678008933176845,
+    "edge_would_move_nm_if_free": 7.694017101875594,
+    "stack_stress_if_held_mpa": 153.9771221268436,
+    "tungsten_line_stress_mpa": 544.9490185464327,
+    "tungsten_yield_mpa": "1,000-2,000 in thin films",
+    "barrier_shear_at_edge_mpa": 29.16960698993838,
+    "shear_lag_length_um": 6.90869017976635,
+    "barrier_strength_mpa": "tens (porous low-k, not well known)",
+    "peel_energy_j_per_m2": 0.11921535707587634,
+    "barrier_fracture_energy_j_per_m2": "2-6 (a packaging study, D. Li 2025, takes 6 for low-k and 14 for oxide from earlier work)",
+    "zirconia_shell_stress_mpa": 674.9694531741044,
+    "copper_under_staircase_strain_pct": 0.16908913874858877,
+    "copper_stress_if_held_mpa": 309.99675437241274,
+    "copper_yield_mpa": "146-234 (calculated from grain size for the copper of through-silicon vias, T. Liu 2025)",
+    "vertical_growth_nm": 1.6366853551225644,
+    "cycles_per_stack": "one per reload, plus partial warming when the 8 neighbours are written"
+   }
+  }
+ ],
+ "die": {
+  "w_per_cm2_over_ion_area": 352.6342767851828,
+  "silicon_rise_100um_c": 3.205766152592571,
+  "silicon_rise_full_wafer_775um_c": 24.844687682592426,
+  "cold_plate_rise_c": [
+   35.26342767851828,
+   70.52685535703657
+  ],
+  "cold_plate_basis": "0.1-0.2 K cm2/W [assumed]; water in silicon microchannels removed 790 W/cm2 at a 71 K rise (Tuckerman and Pease 1981, as tabulated in the review by Hua 2026); air cooling stops near 100 W/cm2",
+  "reload_hours_if_held_to_100_w_per_cm2": 4.45670831210709,
+  "if_hot_stacks_were_side_by_side_w_per_cm2": 21807.79045829095
+ }
+}

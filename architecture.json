@@ -51,15 +51,15 @@
   "ohm_per_segment": 8.333333333333332,
   "row_line_ohm": 2208.333333333333,
   "estimate_loss_pct": 1.931555555555555,
-  "solved_loss_pct": 1.9125270054240584,
-  "worst_column_loss_pct": 2.4536867423573745,
   "column_full_scale_ua": 5.12,
   "thermal_noise_pct_of_full": 0.022250576685600685,
   "converter_step_pct": 0.390625,
   "typical_column_signal_na": 18.72,
   "thermal_noise_na": 1.1392295263027552,
   "thermal_noise_pct_of_typical": 6.454783039876734,
-  "thermal_noise_pct_of_typical_one_reference": 8.606377386502313
+  "thermal_noise_pct_of_typical_one_reference": 8.606377386502313,
+  "solved_loss_pct": 1.9125270054240584,
+  "worst_column_loss_pct": 2.4536867423573745
  },
  "speed": {
   "read_ns": 270.0,
@@ -952,5 +952,178 @@
     }
    }
   }
+ },
+ "revised": {
+  "changes": [
+   "model stored in a rotated form",
+   "first token held digitally",
+   "one weight scale per output line",
+   "cells written to the weight's own value",
+   "ranges set from sample text"
+  ],
+  "input_range_times_typical": 4.0,
+  "input_range_times_typical_first_design": 3.3333333333333335,
+  "error_first_design_as_published": {
+   "thermal_pct": 6.454783039876734,
+   "stored_pct": 4.828427525289869,
+   "rounding_pct": 0.0,
+   "write_placing_pct": 0.0,
+   "wires_pct": 1.5,
+   "converter_pct": 1.2,
+   "total_pct": 8.286611880549081
+  },
+  "error_first_design_with_rounding": {
+   "thermal_pct": 6.454783039876734,
+   "stored_pct": 4.828427525289869,
+   "rounding_pct": 9.622504486493764,
+   "write_placing_pct": 1.4433756729740645,
+   "wires_pct": 1.5,
+   "converter_pct": 1.2,
+   "total_pct": 12.780604930314649
+  },
+  "reads": {
+   "100 ns": {
+    "read_ns": 270.0,
+    "layer_ns": 1451.514705882353,
+    "token_us": 116.12117647058824,
+    "tokens_per_s_one_stream": 8611.693666859162,
+    "conversations": 11,
+    "tokens_per_s_all_streams": 94728.63033545078,
+    "tokens_per_s_first_design": 8633.999674955305,
+    "analog_mj_per_token": 0.10128504602623999,
+    "error_16_levels": {
+     "thermal_pct": 7.745739647852081,
+     "stored_pct": 4.828427525289869,
+     "rounding_pct": 9.622504486493764,
+     "write_placing_pct": 1.4433756729740645,
+     "wires_pct": 1.5,
+     "converter_pct": 1.2,
+     "total_pct": 13.478728463219758
+    },
+    "error_own_value": {
+     "thermal_pct": 7.745739647852081,
+     "stored_pct": 4.828427525289869,
+     "rounding_pct": 0.0,
+     "write_placing_pct": 1.4433756729740645,
+     "wires_pct": 1.5,
+     "converter_pct": 1.2,
+     "total_pct": 9.438407089791045
+    }
+   },
+   "400 ns": {
+    "read_ns": 570.0,
+    "layer_ns": 2651.514705882353,
+    "token_us": 212.12117647058827,
+    "tokens_per_s_one_stream": 4714.286506602773,
+    "conversations": 11,
+    "tokens_per_s_all_streams": 51857.15157263051,
+    "tokens_per_s_first_design": 4720.963298675908,
+    "analog_mj_per_token": 0.21897299050495994,
+    "error_16_levels": {
+     "thermal_pct": 3.8728698239260404,
+     "stored_pct": 4.828427525289869,
+     "rounding_pct": 9.622504486493764,
+     "write_placing_pct": 1.4433756729740645,
+     "wires_pct": 1.5,
+     "converter_pct": 1.2,
+     "total_pct": 11.69096912005073
+    },
+    "error_own_value": {
+     "thermal_pct": 3.8728698239260404,
+     "stored_pct": 4.828427525289869,
+     "rounding_pct": 0.0,
+     "write_placing_pct": 1.4433756729740645,
+     "wires_pct": 1.5,
+     "converter_pct": 1.2,
+     "total_pct": 6.639741438744968
+    }
+   }
+  },
+  "speed_lost_to_rotation_pct": 0.25835081000576965,
+  "speed_lost_to_longer_read_pct": 45.25715046338663,
+  "rotation": {
+   "values_per_layer": 28672,
+   "stages": 15,
+   "additions_per_token": 34406400,
+   "delay_ns_per_layer": 3.7500000000000004,
+   "units": 10,
+   "adders_per_unit": 28672,
+   "mm2": 1.14688,
+   "share_of_digital_band_pct": 7.37145207733443,
+   "note": "a sizing, not a design: one stage of adders used once per stage of the transform"
+  },
+  "first_token": {
+   "numbers_held": 163840,
+   "megabytes": 0.32768,
+   "multiply_adds_per_token": 1310720,
+   "note": "a constant table if every conversation opens with the same start token; otherwise the host must compute it once per conversation"
+  },
+  "write": {
+   "step_pct_of_range": 1.0,
+   "placing_error_pct_of_range": 0.2886751345948129,
+   "counting_scatter_pct_of_range": 0.9104570254933991,
+   "program_s_per_layer": 11.25,
+   "note": "the write-and-check loop and its time are those of the first design; only the targets change"
+  },
+  "measured_perplexity_times_exact": {
+   "first design, with its noise": {
+    "SmolLM2-135M": 560888.9702231585,
+    "SmolLM2-360M": 40730.9145275291,
+    "Qwen2.5-0.5B": 10967.59673671695
+   },
+   "revised, 16 levels, 100 ns read": {
+    "SmolLM2-135M": 3.5195930535684097,
+    "SmolLM2-360M": 2.7745339227766985,
+    "Qwen2.5-0.5B": 1.6814747516274646
+   },
+   "revised, 16 levels, 400 ns read": {
+    "SmolLM2-135M": 2.7096530419327736,
+    "SmolLM2-360M": 2.2501527015622913,
+    "Qwen2.5-0.5B": 1.477108989198405
+   },
+   "revised, own value, 100 ns read": {
+    "SmolLM2-135M": 1.9641413904313687,
+    "SmolLM2-360M": 1.68936435110595,
+    "Qwen2.5-0.5B": 1.3249357241914461
+   },
+   "revised, own value, 400 ns read": {
+    "SmolLM2-135M": 1.593213342407853,
+    "SmolLM2-360M": 1.4606503593715452,
+    "Qwen2.5-0.5B": 1.162501707948876
+   },
+   "whole chip with the conversation band, 16 levels, 100 ns": {
+    "SmolLM2-135M": 4.815438120465411,
+    "SmolLM2-360M": 4.383308248870039,
+    "Qwen2.5-0.5B": 80.15934620390499
+   },
+   "whole chip with the conversation band, own value, 400 ns": {
+    "SmolLM2-135M": 2.0061275042906797,
+    "SmolLM2-360M": 1.7978214206628504,
+    "Qwen2.5-0.5B": 35.95213377716709
+   }
+  }
+ },
+ "heat3d": {
+  "per_hot_stack_w": 0.07480072127193796,
+  "stacks_hot_at_once": 2673.7710091444196,
+  "heat_budget_w": 200.0,
+  "reload_hours_at_budget": 1.2638329866106637,
+  "w_per_cm2_over_ion_area": 352.6342767851828,
+  "reload_hours_if_air_cooled": 4.45670831210709,
+  "hot_cells_c": [
+   237.39911500035623,
+   482.33354313676693
+  ],
+  "share_of_cells_within_25c_pct": 32.39375873515024,
+  "coolest_cell_writes_times_slower": 418.71596458143864,
+  "logic_wiring_top_c": [
+   162.34188274133527,
+   206.22789084144603
+  ],
+  "transistors_under_hot_stack_c": 99.56462812321926,
+  "neighbour_cells_hottest_c": 144.95249458709966,
+  "copper_under_staircase_mpa": 247.41469302290895,
+  "cases_tried": 5,
+  "one_flat_heater_writes_evenly": false
  }
 }

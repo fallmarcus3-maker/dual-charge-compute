@@ -7,7 +7,7 @@ You do not need to be polite about the ideas, and you do not need to fix what yo
 ## What helps most
 
 1. **Show that a claim fails.** Pick any claim in the paper or on the site and say why it is wrong, overstated or already known. The weakest points we know of are in section 5 of the paper and on the [Contribute page](https://dual-charge-compute.vercel.app/contribute/).
-2. **Point to work we missed or misread.** The paper cites 66 sources, and 18 of them were checked from the abstract or the citation record only.
+2. **Point to work we missed or misread.** The paper cites 86 sources, and 22 of them were checked only from an abstract, a citation record or a summary of the page.
 3. **Share a measurement.** Read noise, retention, cell-to-cell scatter or write behaviour of electrochemical cells at small sizes would settle questions that simulation cannot.
 4. **Run the simulations and break them.** Every number comes from a script in this repository. Change an assumption and see what happens to the result.
 5. **Propose a better design.** A different cell, a different read-out, a different way to hold the conversation.
@@ -30,7 +30,7 @@ python3 -m venv .venv
 .venv/bin/python architecture.py
 ```
 
-- Run `architecture.py` first. `modules.py`, `network.py`, `context.py`, `limits.py` and `site_build.py` read what it writes. Each script says at its top what it tests, how to run it and which files it writes.
+- Run `architecture.py` first. `modules.py`, `network.py`, `context.py`, `limits.py`, `thermal3d.py`, `retention.py`, `noise.py`, `power.py` and `site_build.py` read what it writes. `llm_test.py` also needs PyTorch, the transformers library and model files; the README says which. Each script says at its top what it tests, how to run it and which files it writes.
 - Every input is a named constant near the top of its script, marked as simulated, published or assumed. Keep it that way, and give a source for anything marked published.
 - If a change moves a number in the paper, say so in the pull request: old value, new value, and why.
 - Commit the regenerated result files together with the script, so the code and the numbers never disagree.
